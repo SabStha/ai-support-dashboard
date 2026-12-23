@@ -1,0 +1,105 @@
+/* システム設定 only (page=aisd-config). Same tokens as Management Dashboard V2 (.aisd-app); no shared selectors. */
+.aisd-settings {
+  --blue:hsl(217 80% 42%); --paper:#fff; --canvas:#f0f0f1;
+  --ink:hsl(220 18% 20%); --muted:hsl(220 12% 34%); --line:hsl(220 20% 92%);
+  --success:hsl(155 75% 42%); --warning:hsl(28 92% 52%); --error:hsl(358 76% 54%);
+  --sm:8px; --md:12px; --lg:16px; --pad:18px; --gap:16px;
+  max-width:none; min-width:0; color:var(--ink);
+  font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;
+  overflow-wrap:anywhere; container-type:inline-size;
+}
+.aisd-settings *,.aisd-settings *::before,.aisd-settings *::after {box-sizing:border-box}
+.aisd-settings :is(h1,h2,h3,p) {color:inherit;line-height:1.55}
+.aisd-settings p {font-size:13px;margin:8px 0}
+.aisd-settings a,.aisd-settings summary {color:var(--blue)}
+.aisd-settings :focus-visible {outline:3px solid #669af1;outline-offset:2px}
+.aisd-settings small,.aisd-settings .aisd-set-sub,.aisd-settings .aisd-set-hint,.aisd-settings .aisd-set-label>span {font-size:12px;color:var(--muted)}
+
+/* Header */
+.aisd-settings .aisd-set-head {background:var(--blue);color:#fff;border-radius:var(--lg);padding:16px 22px;margin-top:16px}
+.aisd-settings .aisd-set-brand {display:flex;align-items:center;gap:6px;font-weight:600;font-size:12px;letter-spacing:.04em}
+.aisd-settings .aisd-set-brand .dashicons {font-size:17px;width:17px;height:17px}
+.aisd-settings h1 {margin:3px 0 0;padding:0;font-size:24px;font-weight:700;line-height:1.3;color:#fff}
+.aisd-settings .aisd-set-head p {margin:4px 0 0;opacity:.92}
+.aisd-settings hr.wp-header-end {display:none}
+
+/* Sections */
+.aisd-settings .aisd-set-section {margin-top:var(--gap);background:var(--paper);border:1px solid var(--line);border-radius:var(--md);padding:var(--pad);box-shadow:0 1px 3px rgb(15 23 42 / 5%);min-width:0}
+.aisd-settings .aisd-set-label,.aisd-settings .aisd-set-advanced>summary {display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-bottom:12px}
+.aisd-settings h2 {display:flex;align-items:center;gap:10px;margin:0;border:0;padding:0;font-size:19px;font-weight:700;color:var(--ink)}
+.aisd-settings h2::before {content:"";width:4px;height:19px;background:var(--blue);border-radius:4px}
+.aisd-settings h3 {font-size:15px;margin:0 0 8px}
+.aisd-settings .aisd-set-advanced>summary {cursor:pointer;list-style:none;margin:0}
+.aisd-settings .aisd-set-advanced>summary::-webkit-details-marker {display:none}
+.aisd-settings .aisd-set-advanced>summary h2::after {content:"▸";color:var(--muted);font-size:14px;transition:transform .15s}
+.aisd-settings .aisd-set-advanced[open]>summary {margin-bottom:12px}
+.aisd-settings .aisd-set-advanced[open]>summary h2::after {transform:rotate(90deg)}
+
+/* Messages */
+.aisd-settings .aisd-set-msg,.aisd-settings .notice.inline,.aisd-settings .aisd-security-warn {margin:12px 0 0;padding:9px 14px;border-radius:var(--sm);border:0;border-left:4px solid var(--warning);background:#fff7e9;color:#734007;box-shadow:none;font-size:13px}
+.aisd-settings .aisd-set-ok {border-color:var(--success);background:#eafaf2;color:#0d5c3f}
+.aisd-settings .aisd-set-error,.aisd-settings .aisd-security-warn {border-color:var(--error);background:#fff1f2;color:#841a23}
+.aisd-settings .aisd-set-section .notice.inline,.aisd-settings .aisd-set-section .aisd-security-warn,.aisd-settings .aisd-set-section .aisd-set-msg {margin:0 0 10px}
+
+/* Status summary */
+.aisd-settings .aisd-set-states {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
+.aisd-settings .aisd-set-state {border:1px solid var(--line);border-radius:var(--sm);padding:10px 12px;min-width:0;position:relative}
+.aisd-settings .aisd-set-state dt {display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
+.aisd-settings .aisd-set-state dt::before {content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#919aaa}
+.aisd-settings .aisd-set-state[data-tone=ok] dt::before {background:var(--success)}
+.aisd-settings .aisd-set-state[data-tone=warn] dt::before {background:var(--warning)}
+.aisd-settings .aisd-set-state[data-tone=crit] {border-color:#f2b8bd;background:#fff7f8}
+.aisd-settings .aisd-set-state[data-tone=crit] dt::before {background:var(--error)}
+.aisd-settings .aisd-set-state dd {margin:3px 0 0}
+.aisd-settings .aisd-set-state strong {display:block;font-size:14px;font-weight:600}
+.aisd-settings .aisd-set-state small {display:block;margin-top:2px;line-height:1.45}
+.aisd-settings .aisd-set-collect {display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.aisd-settings .aisd-set-collect p {margin:0}
+
+/* Forms */
+.aisd-settings .button,.aisd-settings select,.aisd-settings input[type=number] {border-radius:var(--sm);font-size:13px;min-height:34px;line-height:1.4;box-shadow:none;border-color:#ccd4df;max-width:100%}
+.aisd-settings .button {display:inline-flex;align-items:center;gap:6px;padding:6px 14px;color:var(--blue);background:#fff}
+.aisd-settings .button:hover {background:#eff5ff;border-color:var(--blue);color:var(--blue)}
+.aisd-settings .button-primary {background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.aisd-settings .button-primary:hover {background:hsl(217 80% 36%);color:#fff}
+.aisd-settings label.setting {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.aisd-settings input[type=number] {width:150px}
+.aisd-settings textarea {width:100%;border-radius:var(--sm);border-color:#ccd4df;margin-top:4px}
+.aisd-settings .aisd-set-two {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+.aisd-settings .aisd-set-card {border:1px solid var(--line);border-radius:var(--md);padding:var(--pad);min-width:0}
+.aisd-settings .aisd-set-check {margin:10px 0}
+.aisd-settings .aisd-set-actions {margin:var(--gap) 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.aisd-settings details:not(.aisd-set-advanced) {margin:10px 0 0;min-width:0}
+.aisd-settings details:not(.aisd-set-advanced)>summary {cursor:pointer;font-size:13px;font-weight:600;width:fit-content;max-width:100%;padding:4px 0}
+.aisd-settings .aisd-set-facts {display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0;font-size:12px}
+.aisd-settings .aisd-set-facts div {display:flex;gap:6px}
+.aisd-settings .aisd-set-facts dt {color:var(--muted)}
+.aisd-settings .aisd-set-facts dd {margin:0;font-weight:600}
+.aisd-settings .aisd-set-inline {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.aisd-settings .lab-note {padding:9px 14px;border-radius:var(--sm);background:#f6f8fb;border-left:4px solid #919aaa;font-size:13px;margin:8px 0}
+
+/* Advanced groups */
+.aisd-settings .aisd-set-group {border:1px solid var(--line);border-radius:var(--md);margin:10px 0 0!important;padding:0}
+.aisd-settings .aisd-set-group>summary {display:flex!important;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;width:auto!important;padding:12px 14px!important;color:var(--ink)!important}
+.aisd-settings .aisd-set-group-title {font-size:14px;font-weight:600}
+.aisd-settings .aisd-set-group[open]>summary {border-bottom:1px solid var(--line)}
+.aisd-settings .aisd-set-body {padding:4px var(--pad) var(--pad)}
+.aisd-settings .aisd-set-body h3 {margin-top:10px}
+.aisd-settings .aisd-set-body .aisd-setup-checks {border-radius:var(--sm);border-color:var(--line)!important;overflow-x:auto}
+.aisd-settings .aisd-set-body .aisd-setup-checks h2 {font-size:15px}
+.aisd-settings .aisd-set-body .aisd-setup-checks h2::before {display:none}
+.aisd-settings .aisd-set-divider {margin:22px 0 0;font-size:12px;font-weight:600;color:#841a23;display:flex;align-items:center;gap:10px}
+.aisd-settings .aisd-set-divider::after {content:"";flex:1;border-top:1px dashed #eac2bf}
+.aisd-settings .aisd-set-danger {border-color:#eac2bf;background:#fffafa}
+.aisd-settings .aisd-set-danger>summary .aisd-set-group-title {color:#981e19}
+.aisd-settings .aisd-set-destroy {color:#981e19!important;border-color:#e3a8a4!important}
+
+@container (max-width:1100px) { .aisd-settings .aisd-set-states {grid-template-columns:repeat(2,minmax(0,1fr))} }
+@container (max-width:760px) { .aisd-settings .aisd-set-two {grid-template-columns:minmax(0,1fr)} }
+@container (max-width:520px) {
+  .aisd-settings .aisd-set-states {grid-template-columns:minmax(0,1fr)}
+  .aisd-settings label.setting {grid-template-columns:minmax(0,1fr)}
+  .aisd-settings input[type=number] {width:100%}
+  .aisd-settings .aisd-set-head {padding:14px 16px}
+  .aisd-settings {--pad:14px}
+}

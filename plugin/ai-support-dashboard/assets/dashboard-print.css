@@ -1,0 +1,30 @@
+@page {size:A4 portrait;margin:12mm}
+.aisd-app .aisd-sensitive,.aisd-app .aisd-controls,.aisd-app [data-ad-switch],.aisd-app details,.aisd-app #aisd-candidates .ad-review-head a {display:none!important}
+.aisd-app .aisd-print-only {display:inline!important}
+.aisd-app.aisd-overview {margin:0;background:white;--pad:10px;--gap:8px;color:#111}
+.aisd-app .ad-head {margin:0;padding:0 0 8px;background:white;color:#111;border-bottom:2px solid var(--blue);border-radius:0}
+.aisd-app h1 {font-size:17pt}
+.aisd-app h2 {font-size:12pt;margin-bottom:6px;break-after:avoid}
+.aisd-app > section {margin-top:12px;break-inside:auto}
+.aisd-app .aisd-kpis,.aisd-app .ad-split,.aisd-app .ad-classes,.aisd-app .aisd-status {break-inside:avoid}
+.aisd-app .aisd-kpis strong {font-size:17pt}
+.aisd-app p,.aisd-app small,.aisd-app .aisd-kpis>div>span {font-size:9pt}
+.aisd-app .aisd-chart {--plot:70px;--offset:0px}
+.aisd-app .aisd-axis,.aisd-app .aisd-bar small {display:none}
+.aisd-app .ad-trends .aisd-chart h3 {display:none}
+.aisd-app .ad-trends .ad-line {display:none}
+.aisd-app .ad-trends::before {content:'質問受付の推移';font-weight:700}
+.aisd-app .ad-trends:has(#ad-saved:not([hidden]))::before {content:'保存質問の推移'}
+.aisd-app .aisd-bars {print-color-adjust:exact}
+.aisd-app > section:last-child:has(>details) {display:none}
+html,body,#wpwrap,#wpcontent,#wpbody,#wpbody-content {background:#fff!important}
+html {padding-top:0!important}
+
+.aisd-app .ad-primary {grid-template-columns:repeat(5,minmax(0,1fr))}
+.aisd-app .ad-secondary {grid-template-columns:repeat(3,minmax(0,1fr))}
+.aisd-app .ad-glance .aisd-kpis>div {padding:6px}
+.aisd-app .ad-glance .aisd-kpis strong {font-size:13pt}
+.aisd-app .ad-glance .aisd-kpis :is(span,small,i) {font-size:8pt}
+.aisd-app #aisd-candidates {break-before:page}
+.aisd-app .ad-review-head .button,.aisd-app .ad-brand .dashicons {display:none}
+.aisd-app .ad-resources>section {break-inside:avoid}

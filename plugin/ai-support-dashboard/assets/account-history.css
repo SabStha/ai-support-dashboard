@@ -1,0 +1,89 @@
+/* 利用傾向分析 → 会話を見る popup (page=aisd-accounts only). */
+.aisd-trends .at-accounts[data-history] tbody tr[data-account] {cursor:pointer}
+.aisd-trends .at-accounts[data-history] tbody tr[data-account]:hover td {background:#f3f7ff}
+.aisd-trends .at-view {white-space:nowrap;min-height:28px !important;padding:2px 10px !important;font-size:12px !important}
+
+html.ah-lock, html.ah-lock body {overflow:hidden}
+.ah-overlay {
+  --blue:hsl(217 80% 42%); --ink:hsl(220 18% 20%); --muted:hsl(220 12% 40%); --line:hsl(220 20% 90%); --soft:hsl(220 30% 97%);
+  position:fixed; inset:0; z-index:100000; background:rgb(15 23 42 / 55%); display:flex; align-items:center; justify-content:center; padding:24px;
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif; color:var(--ink);
+}
+.ah-overlay[hidden] {display:none}
+.ah-overlay *, .ah-overlay *::before, .ah-overlay *::after {box-sizing:border-box}
+.ah-overlay :focus-visible {outline:3px solid #669af1; outline-offset:2px}
+.ah-dialog {background:#fff; width:min(1180px,100%); height:min(820px,100%); border-radius:16px; box-shadow:0 24px 60px rgb(15 23 42 / 35%); display:flex; flex-direction:column; overflow:hidden; outline:none}
+
+.ah-head {display:flex; justify-content:space-between; align-items:flex-start; gap:12px; background:var(--blue); color:#fff; padding:16px 20px}
+.ah-title {margin:0; font-size:20px; font-weight:700; line-height:1.35; color:#fff}
+.ah-sub {margin:2px 0 0; font-size:12.5px; opacity:.9}
+.ah-close {flex:none; width:36px; height:36px; border-radius:10px; border:1px solid #ffffff70; background:transparent; color:#fff; font-size:22px; line-height:1; cursor:pointer}
+.ah-close:hover {background:#ffffff26}
+
+.ah-stats {display:flex; flex-wrap:wrap; gap:8px; padding:12px 20px 0}
+.ah-stat {background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:6px 12px; min-width:96px}
+.ah-stat span {display:block; font-size:11px; color:var(--muted)}
+.ah-stat strong {font-size:15px; font-variant-numeric:tabular-nums}
+.ah-notice {margin:10px 20px 0; font-size:12px; color:#3c4a5c; background:#eef6ff; border-left:3px solid var(--blue); padding:6px 10px; border-radius:6px}
+
+.ah-body {flex:1; min-height:0; display:grid; grid-template-columns:330px 1fr; gap:0; margin-top:12px; border-top:1px solid var(--line)}
+.ah-side {display:flex; flex-direction:column; min-height:0; border-right:1px solid var(--line); background:var(--soft)}
+.ah-search {margin:12px; padding:8px 12px; border:1px solid #ccd4df; border-radius:10px; font-size:13.5px; background:#fff}
+.ah-list {list-style:none; margin:0; padding:0 8px 8px; overflow:auto; flex:1}
+.ah-item {background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:0 0 8px; cursor:pointer; transition:border-color .12s, box-shadow .12s}
+.ah-item:hover {border-color:#9db8e8}
+.ah-item.is-active {border-color:var(--blue); box-shadow:0 0 0 2px hsl(217 80% 42% / 18%)}
+.ah-item-top {display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--muted)}
+.ah-badge {background:hsl(217 80% 42% / 10%); color:var(--blue); font-weight:700; border-radius:999px; padding:1px 8px; font-size:11.5px}
+.ah-item-q {margin-top:4px; font-size:13.5px; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere}
+.ah-item-bot {margin-top:3px; font-size:11.5px; color:var(--muted)}
+.ah-none, .ah-list-info {font-size:12px; color:var(--muted); padding:6px 12px; margin:0}
+.ah-none {list-style:none; text-align:center}
+
+.ah-main {display:flex; flex-direction:column; min-height:0; min-width:0}
+.ah-conv-head {display:flex; align-items:center; gap:12px; padding:12px 18px; border-bottom:1px solid var(--line)}
+.ah-conv-meta {flex:1; min-width:0; display:flex; flex-direction:column}
+.ah-conv-meta span {font-size:12px; color:var(--muted)}
+.ah-copy, .ah-back, .ah-more {border:1px solid #ccd4df; background:#fff; color:var(--blue); border-radius:8px; padding:5px 12px; font-size:12.5px; cursor:pointer; white-space:nowrap}
+.ah-copy:hover, .ah-back:hover, .ah-more:hover {background:#eff5ff; border-color:var(--blue)}
+.ah-back {display:none}
+
+.ah-thread {flex:1; overflow:auto; padding:16px 20px 28px; background:#fbfcfe; outline:none}
+.ah-day {text-align:center; font-size:11.5px; color:var(--muted); margin:6px 0 12px}
+.ah-day::before, .ah-day::after {content:""; display:inline-block; width:60px; height:1px; background:var(--line); vertical-align:middle; margin:0 10px}
+.ah-msg {display:flex; flex-direction:column; max-width:78%; margin:0 0 14px}
+.ah-msg.is-user {margin-left:auto; align-items:flex-end}
+.ah-msg.is-bot {margin-right:auto; align-items:flex-start}
+.ah-msg.is-out {opacity:.6}
+.ah-who {display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--muted); margin:0 4px 3px}
+.ah-role {font-weight:700; color:var(--ink)}
+.ah-kb {background:#e7f6ec; color:#1d6b35; border-radius:999px; padding:0 7px}
+.ah-outtag {background:#f1f1f1; border-radius:999px; padding:0 7px}
+.ah-bubble {border-radius:14px; padding:10px 14px; white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px; line-height:1.7; max-width:100%}
+.is-user .ah-bubble {background:var(--blue); color:#fff; border-bottom-right-radius:4px}
+.is-bot .ah-bubble {background:#fff; border:1px solid var(--line); border-bottom-left-radius:4px}
+.ah-bubble.is-long:not(.is-open) .ah-text {max-height:9.5em; overflow:hidden; -webkit-mask-image:linear-gradient(#000 70%, transparent)}
+.ah-more {margin-top:8px; font-size:12px}
+.is-user .ah-more {background:#ffffff26; color:#fff; border-color:#ffffff80}
+.ah-mask {display:inline-block; font-size:11.5px; font-weight:600; border-radius:6px; padding:0 6px; margin:0 2px; background:#eceff4; color:#4b5563; border:1px dashed #b6bfcc; white-space:nowrap}
+.is-user .ah-mask {background:#ffffff2e; color:#fff; border-color:#ffffff90}
+.ah-hit {background:#ffe58a; color:#1f2937; border-radius:3px; padding:0 1px}
+
+.ah-loading, .ah-empty, .ah-error {margin:auto; padding:40px 20px; text-align:center; color:var(--muted)}
+.ah-error {color:#841a23; background:#fff1f2; border-radius:10px; margin:24px; padding:16px}
+
+@media (max-width:760px) {
+  .ah-overlay {padding:0}
+  .ah-dialog {border-radius:0; height:100%}
+  .ah-body {grid-template-columns:1fr}
+  .ah-side {border-right:0}
+  .ah-body.ah-show-main .ah-side {display:none}
+  .ah-body:not(.ah-show-main) .ah-main {display:none}
+  .ah-back {display:inline-block}
+  .ah-msg {max-width:92%}
+  .ah-stats {padding:10px 14px 0; flex-wrap:nowrap; overflow-x:auto; gap:6px}
+  .ah-stat {flex:none; min-width:0; padding:4px 10px}
+  .ah-stat strong {font-size:13.5px}
+  .ah-title {font-size:17px}
+  .ah-notice {margin:8px 14px 0}
+}
