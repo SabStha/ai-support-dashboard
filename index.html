@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Support Dashboard ダウンロード</title>
+<style>
+  body { margin: 0; font-family: "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #f3f6fa; color: #1b2a3a; line-height: 1.7; }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .ver { color: #4a5d72; margin: 0 0 28px; }
+  .dl { display: block; text-align: center; background: #0f5bd8; color: #fff; text-decoration: none; font-size: 1.25rem; font-weight: 700; padding: 18px; border-radius: 10px; }
+  .dl:hover, .dl:focus-visible { background: #0b47aa; }
+  .dl:focus-visible { outline: 3px solid #f4b400; outline-offset: 3px; }
+  .size { text-align: center; color: #4a5d72; font-size: .9rem; margin: 8px 0 32px; }
+  section { background: #fff; border: 1px solid #dbe3ec; border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; }
+  h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  ol, ul { margin: 0; padding-left: 1.3em; }
+  code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: .9em; word-break: break-all; }
+  .note { color: #4a5d72; font-size: .9rem; }
+  a { color: #0b47aa; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI Support Dashboard</h1>
+  <p class="ver">WordPress プラグイン · v0.9.2 +「会話を見る」ポップアップ（2026-12-24）</p>
+
+  <a class="dl" href="https://github.com/SabStha/ai-support-dashboard/releases/latest/download/ai-support-dashboard.zip">ZIP をダウンロード</a>
+  <p class="size">ai-support-dashboard.zip · 約 131 KB</p>
+
+  <section>
+    <h2>インストール</h2>
+    <ol>
+      <li>WordPress 管理画面 → プラグイン → 新規追加 → プラグインのアップロード</li>
+      <li>ダウンロードした ZIP を選んで「今すぐインストール」→「有効化」</li>
+      <li>v0.9.2 が入っている場合は「アップロードしたもので現在のものを置き換える」を選択</li>
+      <li><code>wp-config.php</code> に <code>define('AISD_HMAC_SECRET', '...');</code> を設定し、システム設定で会話データへのアクセスを許可</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>このバージョンの内容</h2>
+    <ul>
+      <li>利用傾向分析 → アカウント別利用詳細で、アカウントの会話をポップアップで表示</li>
+      <li>メール・電話番号・カード番号・パスワード等はサーバー側でマスク</li>
+      <li>閲覧には <code>aisd_view_conversations</code> 権限が必要で、閲覧は監査ログに記録</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>状態と確認</h2>
+    <p class="note">ローカル検証環境でのみテスト済み（本番・社内テスト環境では未実施）。AI を利用して開発。</p>
+    <p class="note">SHA-256: <code>68119b4cf019ad6a9a400f282c130222c0c4bec7e7692ea12e64a0917e5329cb</code></p>
+    <p class="note"><a href="https://github.com/SabStha/ai-support-dashboard">ソースコード（GitHub）</a> · <a href="https://github.com/SabStha/ai-support-dashboard/releases">すべてのリリース</a></p>
+  </section>
+</main>
+</body>
+</html>
