@@ -24,7 +24,7 @@ final class AISD_Discussions {
             $match='%'.$wpdb->esc_like($filter['login']).'%';
             $where.=$wpdb->prepare(" AND userId IN (SELECT ID FROM `{$wpdb->users}` WHERE user_login LIKE %s)",$match);
         }
-        $r=['questions'=>0,'started'=>0,'active'=>0,'prior'=>0,'prior_started'=>0,'missing'=>0,'undated'=>0,
+        $r=['questions'=>0,'sessions'=>0,'started'=>0,'active'=>0,'prior'=>0,'prior_started'=>0,'missing'=>0,'undated'=>0,
             'days'=>[],'hours'=>array_fill(0,24,0),'bots'=>[],'accounts'=>[],'list'=>[],'faq'=>[],
             'classes'=>['登録'=>0,'ゲスト'=>0,'判別不能'=>0],'seen'=>0,'limited'=>false];
         $last=0;
@@ -57,6 +57,7 @@ final class AISD_Discussions {
                 $search=$filter['search'] ?? '';
                 $found=$search==='' || stripos((string)$row['title'],$search)!==false;
                 $byDay=[];
+                $times=[];
                 foreach ($messages as $m) {
                     if (!$found && stripos($m['text'],$search)!==false) $found=true;
                     if ($m['role']!=='user') continue;
@@ -69,6 +70,7 @@ final class AISD_Discussions {
                     }
                     if ($ts>=$to) continue;
                     $count++;
+                    $times[]=strtotime($ts.' UTC');
                     $local=AISD_Native::jst($ts);
                     $day=substr($local,0,10);
                     $byDay[$day]=($byDay[$day] ?? 0)+1;
@@ -80,7 +82,7 @@ final class AISD_Discussions {
                         if ($mode==='overview') {
                             if (!isset($terms[$hash])) {
                                 if (count($terms)>=20000) { $r['limited']=true; break 3; }
-                                $terms[$hash]=['n'=>0,'text'=>$detail ? wp_html_excerpt($m['text'],100,'…') : ''];
+                                $terms[$hash]=['n'=>0,'text'=>$detail ? wp_html_excerpt($m['text'],100,'…') : '','loose'=>mb_substr(AISD_Native::loose($m['text']),0,200,'UTF-8')];
                             }
                             $terms[$hash]['n']++;
                         }
@@ -92,6 +94,13 @@ final class AISD_Discussions {
                 if ($isNew) $r['started']++;
                 $r['active']++;
                 $r['questions']+=$count;
+                // Sessions from Discussions: same conversation, a new session after a gap of 30 minutes or more.
+                if ($times) {
+                    sort($times,SORT_NUMERIC);
+                    $sessions=1;
+                    for ($k=1;$k<count($times);$k++) if ($times[$k]-$times[$k-1]>=1800) $sessions++;
+                    $r['sessions']+=$sessions;
+                }
                 $class=match ($account) {'guest'=>'ゲスト','unknown'=>'判別不能',default=>'登録'};
                 $r['classes'][$class]+=$count;
                 $r['bots'][$bot]=($r['bots'][$bot] ?? 0)+$count;
@@ -113,13 +122,62 @@ final class AISD_Discussions {
         } while (count($batch)===64);
         if ($mode==='overview' && !$r['limited']) {
             $settings=aisd_lab_settings();
+            if ($settings['match']!=='exact') $terms=aisd_merge_similar($terms,'n',['n']);
             $terms=array_filter($terms,fn($v)=>$v['n']>=$settings['minimum']);
             uasort($terms,fn($a,$b)=>$b['n']<=>$a['n']);
-            $r['faq']=array_slice($terms,0,$settings['faq'],true);
+            $r['faq']=array_map(fn($v)=>array_diff_key($v,['loose'=>1]),array_slice($terms,0,$settings['faq'],true));
+            if (isset($quality) && !$quality->limited) $r['unanswered']=$quality->unanswered($settings);
         }
         ksort($r['days']);
         arsort($r['bots']);
         if (isset($quality)) $r['quality']=$quality;
         return $r;
     }
+}
+
+/** Character pairs of a loose string, for a similarity score. */
+function aisd_pairs(string $s): array {
+    $out=[];
+    $n=mb_strlen($s,'UTF-8');
+    for ($i=0;$i<$n-1;$i++) $out[mb_substr($s,$i,2,'UTF-8')]=true;
+    return $out;
+}
+
+/**
+ * Partial match: merge question groups that say nearly the same thing.
+ * Two groups merge when the shorter loose text (4+ characters) is inside the longer one and is at least half
+ * its length, or when their character pairs overlap 75% or more (Dice). The most asked wording is kept as the
+ * label. Only the 800 largest groups are compared, so the cost stays bounded.
+ */
+function aisd_merge_similar(array $items,string $key,array $sum): array {
+    uasort($items,fn($a,$b)=>$b[$key]<=>$a[$key]);
+    $pool=array_slice($items,0,800,true);
+    $rest=array_slice($items,800,null,true);
+    $roots=[];
+    foreach ($pool as $hash=>$item) {
+        $l=$item['loose'] ?? '';
+        $len=mb_strlen($l,'UTF-8');
+        $pairs=aisd_pairs($l);
+        $target=null;
+        if ($len>=2) foreach ($roots as $rh=>$root) {
+            $rl=$root['loose'];
+            $rlen=mb_strlen($rl,'UTF-8');
+            [$short,$long,$sl,$ll]=$len<=$rlen ? [$l,$rl,$len,$rlen] : [$rl,$l,$rlen,$len];
+            if ($sl>=4 && 2*$sl>=$ll && str_contains($long,$short)) { $target=$rh; break; }
+            $rp=$root['pairs'];
+            if ($pairs && $rp) {
+                $common=count(array_intersect_key($pairs,$rp));
+                if (2*$common>=0.75*(count($pairs)+count($rp))) { $target=$rh; break; }
+            }
+        }
+        if ($target===null) {
+            $roots[$hash]=$item+['pairs'=>$pairs,'variants'=>1];
+            continue;
+        }
+        foreach ($sum as $field) $roots[$target][$field]+=$item[$field];
+        $roots[$target]['variants']++;
+    }
+    foreach ($roots as &$root) unset($root['pairs']);
+    unset($root);
+    return $roots+$rest;
 }

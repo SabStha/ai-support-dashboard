@@ -2,7 +2,7 @@
 defined('ABSPATH') || exit;
 function aisd_lab_settings(){
     return (array)get_option('aisd_lab_settings',[])+[
-        'faq'=>3,'minimum'=>2,'limit'=>20,'fallback'=>1,'repeat'=>1,'learn'=>1,
+        'faq'=>3,'minimum'=>2,'limit'=>20,'match'=>'partial','fallback'=>1,'repeat'=>1,'learn'=>1,
         'ru'=>1000000,'wu'=>2000000,'gb'=>2,'alert'=>80,'plan'=>'Starter'
     ];
 }
@@ -41,6 +41,7 @@ function aisd_lab_save($op){
     if($analysis){
         if(!AISD_Effectiveness::can_edit() || !is_string($data['terms']??null)) wp_die('権限または入力を確認してください。');
         foreach(['fallback','repeat','learn'] as $key) $s[$key]=(int)(($data[$key]??'')==='1');
+        $s['match']=($data['match']??'')==='exact'?'exact':'partial';
         $rules=array_values(array_unique(array_filter(array_map('trim',explode("\n",sanitize_textarea_field($data['terms']))),'strlen')));
         if(count($rules)>40 || strlen(implode('',$rules))>4000) wp_die('40行、合計4,000バイト以内で入力してください。');
         update_option('aisd_fallback_terms',$rules,false);
@@ -109,6 +110,7 @@ function aisd_lab_analysis(){
     echo '<div class="aisd-set-two"><div class="aisd-set-card"><h3>頻出質問</h3>';
     aisd_lab_number('faq','表示件数（1～20）',1,20);
     aisd_lab_number('minimum','最低出現回数（2～100）',2,100);
+    echo '<label class="setting">質問・回答不能表現の一致方法<select name="match"><option value="partial">部分一致（似た表現をまとめる）</option><option value="exact" '.selected($s['match'],'exact',false).'>完全一致</option></select></label>';
     echo '</div><div class="aisd-set-card"><h3>改善候補ランキング</h3>';
     aisd_lab_number('limit','表示件数（1～100）',1,100);
     foreach(['repeat'=>'同じ会話での再送を候補に含める','fallback'=>'回答に回答不能表現が含まれる場合に候補に加える','learn'=>'同数の候補を並べるときに過去の評価を使う'] as $key=>$title)

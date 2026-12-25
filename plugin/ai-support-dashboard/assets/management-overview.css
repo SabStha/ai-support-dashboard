@@ -321,3 +321,10 @@
   }
   .aisd-app .ad-secondary .ad-pinecone strong {color:var(--blue)}
 }
+/* 回答できなかった質問 (dropdown under 頻出質問) */
+.aisd-app .ad-faq>.ad-unans {border-top:1px solid var(--line);padding-top:10px;margin:12px 0 0}
+.aisd-app .ad-unans>summary {cursor:pointer;font-weight:600;font-size:14px}
+.aisd-app .ad-unans-n {display:inline-block;margin-inline-start:6px;padding:0 8px;border-radius:10px;background:#fdecea;color:#a3261b;font-weight:600;font-size:12px}
+.aisd-app .ad-unans .aisd-topics {border:0;padding:6px 0 0;margin:0;box-shadow:none}
+.aisd-app .ad-unans li::before {color:#a3261b;background:#fdecea}
+.aisd-app .aisd-topics li small {color:#465e64;font-weight:400}

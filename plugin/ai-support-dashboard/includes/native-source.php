@@ -151,6 +151,11 @@ final class AISD_Native {
         $normalized=preg_replace('/[?？。]+$/u','',trim(preg_replace('/[\s　]+/u',' ',$text)));
         return $normalized!=='' ? $normalized : $text;
     }
+    /** Loose form for partial matching: normalized, lower case, no spaces, punctuation or symbols. */
+    public static function loose(string $text): string {
+        $text=mb_strtolower(self::normalized($text),'UTF-8');
+        return (string)preg_replace('/[\s\p{P}\p{S}ー～]+/u','',$text);
+    }
     public static function jst(string $utc): string {
         return gmdate('Y-m-d H:i',strtotime($utc.' UTC')+32400);
     }

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Support Dashboard 使用技術と脆弱性チェック</title>
+<style>
+  body { margin: 0; font-family: "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #f3f6fa; color: #1b2a3a; line-height: 1.7; }
+  main { max-width: 920px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 1.55rem; margin: 0 0 4px; }
+  .ver { color: #4a5d72; margin: 0 0 24px; }
+  section { background: #fff; border: 1px solid #dbe3ec; border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; }
+  h2 { font-size: 1.1rem; margin: 0 0 10px; }
+  ul, ol { margin: 0; padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 720px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #e4eaf1; }
+  th { background: #f6f9fc; font-weight: 600; white-space: nowrap; }
+  td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
+  .ok, .up, .low { display: inline-block; padding: 0 8px; border-radius: 10px; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+  .ok { background: #e3f4e8; color: #17663a; }
+  .up { background: #fdecea; color: #a3261b; }
+  .low { background: #fff4d6; color: #7a5600; }
+  .flow { font-size: .95rem; background: #f6f9fc; border-radius: 8px; padding: 12px 14px; margin: 0; white-space: pre-wrap; font-family: inherit; }
+  code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: .9em; word-break: break-all; }
+  .note { color: #4a5d72; font-size: .9rem; }
+  a { color: #0b47aa; }
+  a:focus-visible { outline: 3px solid #f4b400; outline-offset: 2px; }
+  @media print { body { background: #fff; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>使用技術と脆弱性チェック</h1>
+  <p class="ver">AI Support Dashboard v0.9.3 · 2026-12-25 に各公式サイトで確認 · 対象：ローカルラボ環境</p>
+
+  <section>
+    <h2>全体の構成</h2>
+<pre class="flow">利用者のブラウザ
+  → WordPress（Apache + PHP、データは MySQL）
+      ├ AI Engine Pro … チャットボット本体。会話を Discussions、API 利用を Insights に保存
+      │    → OpenAI API（回答生成）／ Pinecone（ナレッジ検索）
+      └ AI Support Dashboard（本プラグイン）… 上記の保存データを WordPress 内で読み取り、管理画面に集計表示
+           → ECB データ API（円換算レート）／ Pinecone（利用量の読み取り）</pre>
+    <p class="note">本プラグインは AI Engine のテーブルを読むだけで、書き込みません。外部への通信は上記の宛先だけです。</p>
+  </section>
+
+  <section>
+    <h2>使用技術とバージョン</h2>
+    <div class="scroll" role="region" aria-label="使用技術の一覧" tabindex="0">
+    <table>
+      <thead><tr><th>技術</th><th>ラボのバージョン</th><th>最新（確認日 12-25）</th><th>状態</th><th>脆弱性メモ</th></tr></thead>
+      <tbody>
+        <tr><td>WordPress（本体）</td><td>7.2</td><td>7.2（12-08）</td><td><span class="ok">最新</span></td>
+          <td>悪用が確認された CVE-2026-119977（更新処理の競合、CISA KEV 登録）は 7.1.4 で修正済み。7.2 は 7.1.5 までの修正を含む。</td></tr>
+        <tr><td>AI Engine Pro（Meow Apps）</td><td>4.0.0</td><td>4.0.4（12-22）</td><td><span class="up">要更新</span></td>
+          <td>4.0.2（12-15）：訪問者が細工した検索でチャットボットの指示・モデルを設定できる問題を修正。4.0.3（12-17）：ショートコードの強化。どちらも Patchstack 経由の報告。2026 年は XSS・権限不備の CVE が多い（主に 3.9.x 以前）。</td></tr>
+        <tr><td>PHP</td><td>8.3.37</td><td>8.3.38（12-17）</td><td><span class="up">要更新</span></td>
+          <td>12-17 は全サポート版の同時セキュリティリリース。8.3 のセキュリティサポートは 2027-12-31 まで。8.1 はサポート終了、8.2 も 2026-12-31 で終了。プラグインの「PHP 8.1 以上」は 8.3 以上での運用を推奨。</td></tr>
+        <tr><td>Apache HTTP Server</td><td>2.4.71</td><td>2.4.72（12-09）</td><td><span class="up">要更新</span></td>
+          <td>14 件修正。重大 CVE-2026-137827 は HTTP/2 と逆引き DNS を併用する構成のみ。重要 4 件は mod_ssl / mod_http2。ラボでは HTTP/2・SSL のモジュールは未使用、HostnameLookups Off のため直接は該当しない。</td></tr>
+        <tr><td>OpenSSL</td><td>3.5.9</td><td>3.5.11（12-22）</td><td><span class="low">低</span></td>
+          <td>3.5.10・3.5.11 の修正はすべて重要度 Low（AES-SIV、DTLS、RFC 3779 など）。OS イメージ更新時に一緒に上げる。</td></tr>
+        <tr><td>MySQL</td><td>8.4.13 LTS</td><td>8.4.13（2026-10 の Oracle CPU）</td><td><span class="ok">最新</span></td>
+          <td>10 月の CPU は 8.4.0〜8.4.12 が対象。次回の Oracle CPU は 2027 年 1 月（四半期ごと）。8.4 LTS のサポートは 2032 年 4 月まで。</td></tr>
+        <tr><td>Docker イメージ</td><td>wordpress:apache / mysql:8.4</td><td>—</td><td><span class="low">定期更新</span></td>
+          <td>PHP・Apache・OpenSSL はイメージに含まれる。<code>docker compose pull</code> で取り込んでから再起動する（ラボで実施後に本番へ）。</td></tr>
+        <tr><td>本プラグイン</td><td>PHP + 素の JavaScript / CSS</td><td>—</td><td><span class="ok">依存なし</span></td>
+          <td>外部 JS ライブラリや Composer パッケージを使っていないため、サプライチェーン上の追加リスクは小さい。</td></tr>
+        <tr><td>外部 API</td><td>OpenAI / Pinecone / ECB</td><td>—</td><td><span class="low">鍵の管理</span></td>
+          <td>OpenAI と Pinecone の鍵は AI Engine 側の設定。漏えい時は各サービスで再発行する。ECB は公開データで鍵なし。</td></tr>
+        <tr><td>テスト用（配布物に含まない）</td><td>Playwright 1.65.2 · Node.js 26.13.1 · Docker 29.10.1</td><td>—</td><td>—</td>
+          <td>ラボの自動テストだけに使用。</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>プラグインに組み込んだセキュリティ対策</h2>
+    <ul>
+      <li>画面・操作ごとに権限を確認（会話本文は <code>aisd_view_conversations</code> を持つ人だけ）。フォームはすべて nonce 付き。</li>
+      <li><code>wp-config.php</code> の <code>AISD_HMAC_SECRET</code> がないと会話データを読まない。質問の照合は HMAC を使い、本文そのものは比較用に保存しない。</li>
+      <li>会話表示はサーバー側でマスク（メール・電話番号・カード番号・パスワードや鍵・IPv4）。IP アドレスは表示しない。</li>
+      <li>会話を閲覧すると監査ログに記録。緊急停止スイッチで収集と読み取りを止められる。</li>
+      <li>収集データは既定で本文を保存しない設定（メタデータのみ）。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>最新の状態を保つ方法</h2>
+    <ol>
+      <li><b>月 1 回</b>、下の公式ページで新しいセキュリティリリースを確認する。悪用が報告されたもの（CISA KEV に登録など）はその日のうちに確認する。</li>
+      <li>更新はまずラボに入れ、自動テスト（ダッシュボード・会話ポップアップ）を通してから、承認を得て本番に入れる。</li>
+      <li>この表のバージョンと確認日を更新する。</li>
+    </ol>
+    <ul style="margin-top:10px">
+      <li>WordPress：<a href="https://wordpress.org/news/category/security/">wordpress.org/news/category/security</a></li>
+      <li>AI Engine：<a href="https://wordpress.org/plugins/ai-engine/#developers">wordpress.org のプラグインの変更履歴</a>（「Security」と書かれた項目）、Patchstack / Wordfence の脆弱性 DB</li>
+      <li>PHP：<a href="https://www.php.net/">php.net</a> · <a href="https://www.php.net/supported-versions.php">サポート期間</a></li>
+      <li>Apache：<a href="https://httpd.apache.org/security/vulnerabilities_24.html">httpd.apache.org/security/vulnerabilities_24.html</a></li>
+      <li>OpenSSL：<a href="https://openssl-library.org/news/vulnerabilities-3.5/">openssl-library.org/news/vulnerabilities-3.5</a></li>
+      <li>MySQL：Oracle Critical Patch Update（1・4・7・10 月）</li>
+      <li>悪用中の脆弱性：<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV カタログ</a></li>
+    </ul>
+  </section>
+
+  <p class="note">注意：バージョンはローカルラボ（Docker）のものです。会社のテスト環境・本番環境は別途確認が必要です。CVE 番号と修正版は 2026-12-25 に各公式ページで確認しました（AI Engine は wordpress.org の変更履歴）。重要度の数値はサイトによって異なる場合があります。</p>
+</main>
+</body>
+</html>

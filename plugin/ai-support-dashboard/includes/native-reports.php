@@ -74,13 +74,34 @@ function aisd_usage_faq($r,$win) {
       <section class="aisd-topics"><h3>頻出質問 TOP <?= (int)aisd_lab_settings()['faq'] ?></h3>
         <ol><?php foreach ($r['faq'] as $hash=>$item) { ?>
           <li><?php if ($detail) {
-              echo '<span class="aisd-sensitive">'.esc_html($item['text']).'</span><span class="aisd-print-only">同一質問</span>';
+              $more=($item['variants'] ?? 1)>1 ? '<small class="aisd-sensitive"> · 類似 '.(int)$item['variants'].'表現</small>' : '';
+              echo '<span><span class="aisd-sensitive">'.esc_html($item['text']).'</span>'.$more.'<span class="aisd-print-only">同一質問</span></span>';
           } else echo '同一質問'; ?><strong><?= number_format($item['n']) ?>件</strong></li>
         <?php } ?></ol>
-        <small><?= !$r['faq']?'該当なし · ':'' ?>表記を整えた完全一致（<?= (int)aisd_lab_settings()['minimum'] ?>回以上）</small>
+        <small><?= !$r['faq']?'該当なし · ':'' ?><?= aisd_lab_settings()['match']==='exact'?'表記を整えた完全一致':'部分一致（似た表現をまとめる）' ?>（<?= (int)aisd_lab_settings()['minimum'] ?>回以上）</small>
       </section>
-
+    <?php aisd_usage_unanswered($r); ?>
     <?php
+}
+function aisd_usage_unanswered($r) {
+    $u=$r['unanswered'] ?? null;
+    $top=(int)aisd_lab_settings()['faq'];
+    $count=$u && $u['enabled'] && $u['detail'] ? ' <span class="ad-unans-n">'.number_format($u['total']).'件</span>' : '';
+    echo '<details class="ad-unans" id="aisd-unanswered"><summary>回答できなかった質問 TOP '.$top.$count.'</summary><section class="aisd-topics">';
+    if (!$u) echo '<p>会話データを取得できないか集計上限を超えました。期間を短くしてください。</p>';
+    elseif (!$u['enabled']) echo '<p>回答不能表現の判定が無効です（システム設定 → 分析設定）。</p>';
+    elseif (!$u['detail']) echo '<p>質問の内容は会話の閲覧権限がある場合のみ表示します。</p>';
+    elseif (!$u['list']) echo '<p>この期間に回答できなかった質問はありません。</p>';
+    else {
+        echo '<ol>';
+        foreach ($u['list'] as $item) {
+            $more=($item['variants'] ?? 1)>1 ? '<small> · 類似 '.(int)$item['variants'].'表現</small>' : '';
+            echo '<li><span><span class="aisd-sensitive">'.esc_html($item['text']).'</span>'.$more.'<span class="aisd-print-only">質問</span></span><strong>'.number_format($item['fallback']).'件</strong></li>';
+        }
+        echo '</ol>';
+    }
+    if ($u && $u['enabled']) echo '<small>回答に回答不能表現が含まれた質問 · '.(aisd_lab_settings()['match']==='exact'?'表現の完全一致':'部分一致（記号・空白・全半角を無視、表現の半分以上の連続一致も可）').' · 詳しくは回答改善候補ランキング</small>';
+    echo '</section></details>';
 }
 function aisd_native_cost($r,$prior,$win,$all,$yen,$usd) {
     $partial=$r['priced']<$r['calls'];

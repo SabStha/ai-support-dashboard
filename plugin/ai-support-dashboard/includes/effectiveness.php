@@ -10,6 +10,26 @@ final class AISD_Effectiveness {
     function __construct(private array $win, private bool $detail){
         $this->settings=aisd_lab_settings();
         $this->rules=$this->settings['fallback']?get_option('aisd_fallback_terms',self::DEFAULTS):[];
+        $this->partial=$this->settings['match']!=='exact';
+        $this->loose=array_values(array_filter(array_map([AISD_Native::class,'loose'],$this->rules),'strlen'));
+    }
+    private $partial=true, $loose=[];
+
+    /** Exact: the phrase appears as written (case ignored). Partial: also ignore spaces/punctuation/width,
+     *  and accept a continuous piece of at least half the phrase (6 characters or more). */
+    function is_fallback(string $reply): bool {
+        foreach($this->rules as $term) if(stripos($reply,$term)!==false) return true;
+        if(!$this->partial) return false;
+        $text=AISD_Native::loose($reply);
+        if($text==='') return false;
+        foreach($this->loose as $term){
+            if(str_contains($text,$term)) return true;
+            $len=mb_strlen($term,'UTF-8');
+            $k=max(6,(int)ceil($len/2));
+            if($len<$k) continue;
+            for($i=0;$i+$k<=$len;$i++) if(str_contains($text,mb_substr($term,$i,$k,'UTF-8'))) return true;
+        }
+        return false;
     }
 
     // Pair only the immediately following assistant message. Ignore greetings.
@@ -29,7 +49,7 @@ final class AISD_Effectiveness {
             if($p || !$this->detail) continue;
             if(!isset($this->groups[$hash])){
                 if(count($this->groups)>=20000){$this->limited=true;continue;}
-                $this->groups[$hash]=['text'=>wp_html_excerpt($m['text'],90,'…'),'n'=>0,'fallback'=>0,'repeat'=>0,'context'=>0,'answers'=>0,'flags'=>0,'last'=>''];
+                $this->groups[$hash]=['text'=>wp_html_excerpt($m['text'],90,'…'),'loose'=>mb_substr(AISD_Native::loose($m['text']),0,200,'UTF-8'),'n'=>0,'fallback'=>0,'repeat'=>0,'context'=>0,'answers'=>0,'flags'=>0,'last'=>''];
             }
             $g=&$this->groups[$hash];
             $g['n']++;
@@ -40,9 +60,7 @@ final class AISD_Effectiveness {
             if(($reply['role']??'')==='assistant'){
                 $g['answers']++;
                 $g['context']+=(int)!empty($reply['context']);
-                foreach($this->rules as $term){
-                    if(stripos($reply['text'],$term)!==false){$fallback=true;break;}
-                }
+                $fallback=$this->rules && $this->is_fallback((string)$reply['text']);
             }
             $g['fallback']+=(int)$fallback;
             if($repeat || $fallback){
@@ -51,6 +69,17 @@ final class AISD_Effectiveness {
             }
             unset($g);
         }
+    }
+
+    /** Questions whose reply contained a 回答不能表現, most frequent first (similar wording merged when partial). */
+    function unanswered(array $settings): array {
+        $items=array_filter($this->groups,fn($g)=>$g['fallback']>0);
+        $items=array_map(fn($g)=>['text'=>$g['text'],'loose'=>$g['loose'],'n'=>$g['n'],'fallback'=>$g['fallback']],$items);
+        if($this->partial) $items=aisd_merge_similar($items,'fallback',['n','fallback']);
+        uasort($items,fn($a,$b)=>[$b['fallback'],$b['n']]<=>[$a['fallback'],$a['n']]);
+        $total=array_sum(array_column($items,'fallback'));
+        $list=array_map(fn($v)=>array_diff_key($v,['loose'=>1]),array_slice($items,0,$settings['faq'],true));
+        return ['enabled'=>(bool)$this->rules,'detail'=>$this->detail,'groups'=>count($items),'total'=>$total,'list'=>$list];
     }
 
     static function metrics($from,$to){
