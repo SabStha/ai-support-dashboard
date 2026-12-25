@@ -162,7 +162,8 @@ function aisd_render_management_overview() {
     if ($logs || $chats) $status=array_map(fn($s)=>'収集データ · '.$s,$status);
     $status=array_merge($native['notices'] ?? [],$status);
     ?>
-    <div class="wrap aisd-overview aisd-app" lang="ja">
+    <?php $popup=!$error && class_exists('AISD_Account_History') && AISD_Account_History::can_view_question(); ?>
+    <div class="wrap aisd-overview aisd-app" lang="ja"<?= $popup?' data-history data-start="'.esc_attr($win['start_jst']).'" data-end="'.esc_attr($win['end_incl_jst']).'" data-period="'.esc_attr($win['start_jst'].' ～ '.$win['end_incl_jst']).'"':'' ?>>
       <header class="ad-head">
         <div><div class="ad-brand"><span class="dashicons dashicons-chart-area" aria-hidden="true"></span> AIサポート管理</div>
           <h1>管理ダッシュボード</h1>
@@ -235,18 +236,18 @@ function aisd_render_management_overview() {
         <div class="ad-label"><h2>利用状況分析</h2><span>質問の推移と内訳</span></div>
         <div class="ad-split">
           <div class="ad-panel ad-trends">
-            <div class="ad-line"><h3>質問の推移</h3>
-              <div hidden data-ad-switch role="group" aria-label="表示する質問データ">
-                <button type="button" aria-controls="ad-saved" <?= empty($chats['active'])?'disabled':'' ?>>保存質問</button>
-                <button type="button" aria-controls="ad-received">質問受付</button>
-              </div>
-            </div>
-            <div id="ad-saved">
+            <div class="ad-line"><h3>質問の推移</h3></div>
             <?php if (!empty($chats['active'])) {
                 aisd_dashboard_chart('保存質問の推移',aisd_native_bars($win,$chats['days'],'count'),'count',fn($v)=>number_format($v).'件');
-            } else echo '<p>'.($chats?'期間内の会話記録なし':'Discussions 取得不可').'</p>'; ?>
-            </div>
-            <div id="ad-received"><?php aisd_dashboard_chart('質問受付の推移',$report['trend_bars'],'count',$integer); ?></div>
+            } else {
+                // No Discussions: fall back to the questions received by the collector.
+                echo '<p class="aisd-scope">'.($chats?'期間内の会話記録なし':'Discussions 取得不可').' · 収集データの受付件数を表示</p>';
+                aisd_dashboard_chart('質問受付の推移',$report['trend_bars'],'count',$integer);
+            } ?>
+            <?php if ($usage_available && $v['submitted']) {
+                $lost=(int)$v['failed']+(int)$v['interrupted'];
+                echo '<p class="ad-lost'.($lost?' has-lost':'').'">受付 '.number_format($v['submitted']).'件 · うち失敗・中断 '.number_format($lost).'件'.($lost?'（回答できず、会話には保存されません）':'').' <i>収集データ</i></p>';
+            } ?>
           </div>
           <div class="ad-panel ad-faq">
           <?php aisd_usage_faq($chats,$win); ?>

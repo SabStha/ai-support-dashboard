@@ -64,6 +64,16 @@ function aisd_usage_cards($r) {
       <small>前期間 <?= number_format($r['prior_started']) ?>件 · 更新を含む利用会話 <?= number_format($r['active']) ?>件</small></div>
     <?php
 }
+/** data-* attributes that let a TOP N item / ranking row open the conversation popup (empty when not allowed). */
+function aisd_popup_attrs(string $hash,array $item,string $title,string $kind,array $stats): string {
+    if (!class_exists('AISD_Account_History') || !AISD_Account_History::can_view_question()) return '';
+    $members=array_slice(array_values(array_filter($item['members'] ?? [$hash],fn($h)=>is_string($h) && preg_match('/^[a-f0-9]{64}$/D',$h))),0,50);
+    return ' data-hashes="'.esc_attr(implode(',',$members)).'" data-title="'.esc_attr($title).'" data-kind="'.esc_attr($kind).'" data-stats="'.esc_attr(wp_json_encode($stats,JSON_UNESCAPED_UNICODE)).'"';
+}
+/** Question text: a link-style button when the popup is available, plain text otherwise. */
+function aisd_popup_text(string $attrs,string $text): string {
+    return $attrs!=='' ? '<button type="button" class="ad-q-open aisd-sensitive" title="この質問の会話を見る">'.esc_html($text).'</button>' : '<span class="aisd-sensitive">'.esc_html($text).'</span>';
+}
 /** Dashboard card: customer (guest) use large, office (社員) use small. Conversations with a question in the period. */
 function aisd_usage_audience($r) {
     if (empty($r['active'])) {
@@ -85,9 +95,10 @@ function aisd_usage_faq($r,$win) {
     ?>
       <section class="aisd-topics"><h3>頻出質問 TOP <?= (int)aisd_lab_settings()['faq'] ?></h3>
         <ol><?php foreach ($r['faq'] as $hash=>$item) { ?>
-          <li><?php if ($detail) {
+          <?php $attrs=$detail ? aisd_popup_attrs($hash,$item,$item['text'],'頻出質問',array_filter(['質問数'=>number_format($item['n']).'件','類似表現'=>($item['variants'] ?? 1)>1?(int)$item['variants'].'表現':null])) : ''; ?>
+          <li<?= $attrs ?>><?php if ($detail) {
               $more=($item['variants'] ?? 1)>1 ? '<small class="aisd-sensitive"> · 類似 '.(int)$item['variants'].'表現</small>' : '';
-              echo '<span><span class="aisd-sensitive">'.esc_html($item['text']).'</span>'.$more.'<span class="aisd-print-only">同一質問</span></span>';
+              echo '<span>'.aisd_popup_text($attrs,$item['text']).$more.'<span class="aisd-print-only">同一質問</span></span>';
           } else echo '同一質問'; ?><strong><?= number_format($item['n']) ?>件</strong></li>
         <?php } ?></ol>
         <small><?= !$r['faq']?'該当なし · ':'' ?><?= aisd_lab_settings()['match']==='exact'?'表記を整えた完全一致':'部分一致（似た表現をまとめる）' ?>（<?= (int)aisd_lab_settings()['minimum'] ?>回以上）</small>
@@ -106,9 +117,10 @@ function aisd_usage_unanswered($r) {
     elseif (!$u['list']) echo '<p>この期間に回答できなかった質問はありません。</p>';
     else {
         echo '<ol>';
-        foreach ($u['list'] as $item) {
+        foreach ($u['list'] as $hash=>$item) {
             $more=($item['variants'] ?? 1)>1 ? '<small> · 類似 '.(int)$item['variants'].'表現</small>' : '';
-            echo '<li><span><span class="aisd-sensitive">'.esc_html($item['text']).'</span>'.$more.'<span class="aisd-print-only">質問</span></span><strong>'.number_format($item['fallback']).'件</strong></li>';
+            $attrs=aisd_popup_attrs((string)$hash,$item,$item['text'],'回答できなかった質問',array_filter(['回答できなかった回数'=>number_format($item['fallback']).'件','質問数'=>number_format($item['n']).'件','類似表現'=>($item['variants'] ?? 1)>1?(int)$item['variants'].'表現':null]));
+            echo '<li'.$attrs.'><span>'.aisd_popup_text($attrs,$item['text']).$more.'<span class="aisd-print-only">質問</span></span><strong>'.number_format($item['fallback']).'件</strong></li>';
         }
         echo '</ol>';
     }

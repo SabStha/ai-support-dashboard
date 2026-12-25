@@ -162,6 +162,8 @@ function aisd_trends_screen(): void {
     $end=aisd_native_input('end') ?: $today;
     $bot=aisd_native_input('bot');
     $login=aisd_native_input('login');
+    $kind=aisd_native_input('kind');
+    if (!in_array($kind,['staff','guest','unknown'],true)) $kind='';
     $account=aisd_native_input('account');
     if (!preg_match('/^(guest|unknown|[1-9][0-9]*)$/D',$account)) $account='';
     $sorts=['count'=>'質問の多い順','chats'=>'会話の多い順','days'=>'利用日数の多い順','avg'=>'会話あたり質問数の多い順','last'=>'最後の質問が新しい順','first'=>'最初の質問が早い順'];
@@ -250,7 +252,7 @@ function aisd_trends_screen(): void {
       </section>
     <?php
     aisd_trends_bots($scan,$names,$bot);
-    aisd_trends_table($page,$v,$win,compact('start','end','bot','login','account','sort','idx'),$sorts);
+    aisd_trends_table($page,$v,$win,compact('start','end','bot','login','account','sort','idx','kind'),$sorts);
     ?>
       <details class="at-card at-method"><summary>集計方法・注意事項</summary>
         <p>質問：日時が記録されたユーザーメッセージのうち、選択期間（JST）内のもの。会話：その質問を1件以上含む会話（管理者の更新のみの会話は含めません）。利用日数：質問があった JST の日付数。比較期間：選択期間の直前の同じ日数。両期間で利用：両期間に質問がある登録アカウント ID の共通部分。</p>
@@ -350,6 +352,7 @@ function aisd_trends_table(string $page,array $v,array $win,array $f,array $sort
     foreach ($v['acc'] as $key=>$a) {
         $id=substr($key,2);
         if ($f['account']!=='' && $id!==$f['account']) continue;
+        if ($f['kind']!=='' && $f['kind']!==($id==='guest'?'guest':($id==='unknown'?'unknown':'staff'))) continue;
         if ($f['login']!=='') {
             $user=in_array($id,['guest','unknown'],true) ? null : get_userdata((int)$id);
             if (!$user || stripos($user->user_login,$f['login'])===false) continue;
@@ -377,6 +380,7 @@ function aisd_trends_table(string $page,array $v,array $win,array $f,array $sort
           aisd_trends_hidden(['start'=>$f['start'],'end'=>$f['end'],'bot'=>$f['bot'],'account'=>$f['account']]); ?>
           <div class="at-table-controls">
             <label>ユーザー名<input type="search" name="login" value="<?= esc_attr($f['login']) ?>" size="16"></label>
+            <label>区分<select name="kind"><?php foreach ([''=>'すべて','staff'=>'社員','guest'=>'お客様（ゲスト）','unknown'=>'判別不能'] as $k=>$label) echo '<option value="'.$k.'" '.selected($f['kind'],$k,false).'>'.esc_html($label).'</option>'; ?></select></label>
             <label>並べ替え<select name="sort"><?php foreach ($sorts as $k=>$label) echo '<option value="'.$k.'" '.selected($sort,$k,false).'>'.esc_html($label).'</option>'; ?></select></label>
             <button class="button">適用</button>
             <?php if ($f['account']!=='') echo '<span class="at-chip">アカウントで絞込中</span>'; ?>

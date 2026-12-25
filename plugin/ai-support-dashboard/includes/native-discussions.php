@@ -163,11 +163,12 @@ function aisd_merge_similar(array $items,string $key,array $sum): array {
             }
         }
         if ($target===null) {
-            $roots[$hash]=$item+['pairs'=>$pairs,'variants'=>1];
+            $roots[$hash]=$item+['pairs'=>$pairs,'variants'=>1,'members'=>[$hash]];
             continue;
         }
         foreach ($sum as $field) $roots[$target][$field]+=$item[$field];
         $roots[$target]['variants']++;
+        $roots[$target]['members'][]=$hash;
     }
     foreach ($roots as &$root) unset($root['pairs']);
     unset($root);

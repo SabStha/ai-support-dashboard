@@ -99,8 +99,12 @@ final class AISD_Account_History {
             wp_send_json_error(['message' => '権限がありません。'], 403);
         }
         check_ajax_referer('aisd_account_history', 'nonce');
-        $hash = aisd_native_input('hash');
-        if (!preg_match('/^[a-f0-9]{64}$/D', $hash)) wp_send_json_error(['message' => '質問を指定してください。'], 400);
+        // One or more question fingerprints (similar wordings grouped by partial match), at most 50.
+        $raw = isset($_POST['hashes']) && is_string($_POST['hashes']) && strlen($_POST['hashes']) <= 3300 ? wp_unslash($_POST['hashes']) : '';
+        $list = array_values(array_unique(array_filter(explode(',', $raw), 'strlen')));
+        if (!$list || count($list) > 50) wp_send_json_error(['message' => '質問を指定してください。'], 400);
+        foreach ($list as $h) if (!preg_match('/^[a-f0-9]{64}$/D', $h)) wp_send_json_error(['message' => '質問を指定してください。'], 400);
+        $hash = implode(',', $list);
         try {
             $win = aisd_compute_period_window('custom', null, aisd_native_input('start'), aisd_native_input('end'));
         } catch (Throwable $e) {
@@ -108,7 +112,7 @@ final class AISD_Account_History {
         }
         try {
             $table = AISD_Native::table('chats');
-            AISD_Native::audit('aisd_question_history', substr($hash, 0, 12));
+            AISD_Native::audit('aisd_question_history', substr($hash, 0, 64));
             wp_send_json_success(self::read($table, $win, '', '', $hash));
         } catch (Throwable $e) {
             wp_send_json_error(['message' => '取得不可 · システム設定で Discussions の連携許可をご確認ください。'], 409);
@@ -132,6 +136,7 @@ final class AISD_Account_History {
             IF(OCTET_LENGTH(messages)<=131072,messages,NULL) messages FROM `$table`
             WHERE $where ORDER BY updated DESC, id DESC LIMIT " . ($hash !== '' ? self::QUESTION_SCAN_LIMIT : self::SCAN_LIMIT));
         $quality = $hash !== '' ? new AISD_Effectiveness($win, false) : null;
+        $wanted = $hash !== '' ? array_flip(explode(',', $hash)) : [];
         $names = aisd_trends_bot_names();
         $out = []; $matched = 0; $unreadable = 0;
         foreach ($rows as $row) {
@@ -141,7 +146,7 @@ final class AISD_Account_History {
             foreach ($messages as $k => $m) {
                 if ($m['role'] !== 'user' || $m['utc'] === null || $m['utc'] < $from || $m['utc'] >= $to) continue;
                 $inPeriod++;
-                if ($hash !== '' && hash_equals($hash, AISD_Native::fingerprint($m['text']))) $hits[$k] = true;
+                if ($wanted && isset($wanted[AISD_Native::fingerprint($m['text'])])) $hits[$k] = true;
                 $first = $first === null ? $m['utc'] : min($first, $m['utc']);
                 $last = $last === null ? $m['utc'] : max($last, $m['utc']);
             }

@@ -6,16 +6,15 @@
   var section = document.querySelector('.aisd-trends .at-accounts[data-history]');
   var mode = 'account';
   if (!section) {
-    section = document.querySelector('#aisd-candidates[data-history]');
+    // 管理ダッシュボード: 頻出質問 / 回答できなかった質問 / 回答改善候補ランキング all open this popup.
+    section = document.querySelector('.aisd-overview[data-history]');
     mode = 'question';
   }
   if (!cfg || !section) {
     return;
   }
-  var ROW = mode === 'account' ? 'tr[data-account]' : 'tr[data-hash]';
-  var STATS = mode === 'account'
-    ? [['質問数', 2], ['会話数', 3], ['利用日数', 4], ['最初の質問', 5], ['最後の質問', 6]]
-    : [['質問数', 1], ['要確認発話', 2], ['回答不能表現', 3], ['再送', 4], ['資料添付', 5]];
+  var ROW = mode === 'account' ? 'tr[data-account]' : '[data-hashes]';
+  var STATS = [['質問数', 2], ['会話数', 3], ['利用日数', 4], ['最初の質問', 5], ['最後の質問', 6]];
 
   var MASKS = {
     REDACTED_EMAIL: 'メール', REDACTED_PHONE: '電話番号', REDACTED_CARD: 'カード番号', REDACTED_SECRET: 'パスワード等',
@@ -124,13 +123,20 @@
 
   function setStats(row) {
     stats.textContent = '';
-    var cells = row ? row.cells : [];
-    var items = STATS.map(function (s) { return [s[0], cells[s[1]]]; });
+    var items;
+    if (mode === 'account') {
+      var cells = row ? row.cells : [];
+      items = STATS.map(function (s) { return [s[0], cells[s[1]] ? cells[s[1]].textContent.trim() : null]; });
+    } else {
+      var data = {};
+      try { data = JSON.parse(row.getAttribute('data-stats') || '{}') || {}; } catch (e) { data = {}; }
+      items = Object.keys(data).map(function (k) { return [k, String(data[k])]; });
+    }
     items.forEach(function (it) {
-      if (!it[1]) { return; }
+      if (it[1] === null || it[1] === undefined) { return; }
       var box = el('div', 'ah-stat');
       box.appendChild(el('span', '', it[0]));
-      box.appendChild(el('strong', '', it[1].textContent.trim()));
+      box.appendChild(el('strong', '', it[1]));
       stats.appendChild(box);
     });
   }
@@ -140,9 +146,8 @@
     state.data = null;
     state.query = '';
     search.value = '';
-    var q = row.querySelector('.rc-q');
-    var name = mode === 'question' ? (q ? q.textContent.trim() : '') : (row.cells[0] ? row.cells[0].textContent.trim() : '');
-    var kind = mode === 'question' ? '回答改善候補' : (row.cells[1] ? row.cells[1].textContent.trim() : '');
+    var name = mode === 'question' ? (row.getAttribute('data-title') || '') : (row.cells[0] ? row.cells[0].textContent.trim() : '');
+    var kind = mode === 'question' ? (row.getAttribute('data-kind') || '質問の詳細') : (row.cells[1] ? row.cells[1].textContent.trim() : '');
     title.textContent = name;
     sub.textContent = kind + ' · ' + (section.getAttribute('data-period') || '');
     setStats(row);
@@ -154,7 +159,8 @@
     overlay.hidden = false;
     document.documentElement.classList.add('ah-lock');
     dialog.focus();
-    load(row.getAttribute(mode === 'account' ? 'data-account' : 'data-hash'));
+    state.kind = kind;
+    load(row.getAttribute(mode === 'account' ? 'data-account' : 'data-hashes'));
   }
 
   function close() {
@@ -169,7 +175,7 @@
     var fd = new FormData();
     fd.append('action', mode === 'account' ? 'aisd_account_history' : 'aisd_question_history');
     fd.append('nonce', cfg.nonce);
-    fd.append(mode === 'account' ? 'account' : 'hash', key);
+    fd.append(mode === 'account' ? 'account' : 'hashes', key);
     fd.append('start', section.getAttribute('data-start') || '');
     fd.append('end', section.getAttribute('data-end') || '');
     fd.append('bot', section.getAttribute('data-bot') || '');
@@ -182,7 +188,7 @@
           return;
         }
         state.data = res.data;
-        sub.textContent = res.data.kind + ' · ' + res.data.period + '（JST）';
+        sub.textContent = (mode === 'question' ? state.kind : res.data.kind) + ' · ' + res.data.period + '（JST）';
         renderList();
         if (res.data.conversations.length) { select(0, false); body.classList.remove('ah-show-main'); } else { showEmpty('この期間の会話はありません。'); }
       })
