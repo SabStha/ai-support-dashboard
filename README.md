@@ -9,6 +9,7 @@ Not run on a company test environment or production. AI-assisted development.
 ## This build: v0.9.8 (2026-12-25)
 - Fix: in 質問の推移 the y-axis label overlapped the chart's inner title (a v0.9.7 regression from removing the tabs).
 - Tech & security doc is now bilingual (日本語 / English switch) and editable: all text lives in `docs-src/tech-content.json`, styles in `docs-src/tech.css`. Build with `python tools/gen_tech.py <commit>` and `node tools/make_tech_docx.js` (Word versions in `docs/`).
+- Guide slides (19 slides, every section, card and dropdown): `docs/AI-Support-Dashboard-guide-ja.pptx` / `docs/AI-Support-Dashboard-guide-en.pptx`, built with `deck/build_deck.js`.
 
 ## v0.9.7 (2026-12-25)
 - 頻出質問 TOP N and 回答できなかった質問 TOP N: click a question to open its conversations (all similar wordings merged by partial match).
