@@ -93,7 +93,7 @@
   head.appendChild(closeBtn);
 
   var stats = el('div', 'ah-stats');
-  var notice = el('p', 'ah-notice', 'メール・電話番号・カード番号・パスワード・IPアドレスなどは自動で伏せて表示しています。IPアドレスやセッション情報は表示しません。');
+  var notice = el('p', 'ah-notice', 'メール・電話番号・カード番号・パスワードなどは自動で伏せて表示しています。IPアドレスは一部を伏せて表示し、' + (cfg.canIp ? 'クリックすると全体を表示します（管理者のみ・閲覧は記録されます）。' : '全体の表示は管理者のみです。'));
 
   var body = el('div', 'ah-body');
   var side = el('aside', 'ah-side');
@@ -252,6 +252,39 @@
     if (!shown && state.query) { list.appendChild(el('li', 'ah-none', '一致する会話はありません')); }
   }
 
+  // IP: partial by default; administrators click to load the full IP for this one conversation (audit-logged).
+  function ipNode(c) {
+    var wrap = el('span', 'ah-ip');
+    if (!c.ip) { wrap.textContent = 'IP 記録なし'; return wrap; }
+    if (c.ipFull) { wrap.textContent = 'IP ' + c.ipFull; return wrap; }
+    if (!cfg.canIp) { wrap.textContent = 'IP ' + c.ip; return wrap; }
+    var btn = el('button', 'ah-ip-btn', 'IP ' + c.ip);
+    btn.type = 'button';
+    btn.title = 'クリックで IP アドレス全体を表示（閲覧は記録されます）';
+    btn.setAttribute('aria-label', 'IP アドレス全体を表示（現在 ' + c.ip + '）');
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      var fd = new FormData();
+      fd.append('action', 'aisd_conversation_ip');
+      fd.append('nonce', cfg.nonce);
+      fd.append('id', String(c.id));
+      fetch(cfg.ajax, { method: 'POST', body: fd, credentials: 'same-origin' })
+        .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
+        .then(function (res) {
+          if (res && res.success && res.data.ip) {
+            c.ipFull = res.data.ip;
+            wrap.textContent = 'IP ' + c.ipFull;
+          } else {
+            btn.disabled = false;
+            btn.title = (res && res.data && res.data.message) || 'IP を取得できませんでした';
+          }
+        })
+        .catch(function () { btn.disabled = false; });
+    });
+    wrap.appendChild(btn);
+    return wrap;
+  }
+
   function select(i, focusMain) {
     var d = state.data;
     var c = d && d.conversations[i];
@@ -275,6 +308,7 @@
     var meta = el('div', 'ah-conv-meta');
     meta.appendChild(el('strong', '', c.bot));
     meta.appendChild(el('span', '', c.first + (c.last !== c.first ? ' ～ ' + c.last : '') + ' · 期間内の質問 ' + c.questions + '問 · ' + c.messages.length + '件のメッセージ'));
+    meta.appendChild(ipNode(c));
     var copy = el('button', 'ah-copy', 'コピー');
     copy.type = 'button';
     copy.title = 'この会話をテキストでコピー（伏せ字のまま）';

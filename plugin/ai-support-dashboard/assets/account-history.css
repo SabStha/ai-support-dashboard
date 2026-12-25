@@ -95,3 +95,8 @@ html.ah-lock, html.ah-lock body {overflow:hidden}
 .ah-hittag {background:#fff4d6; color:#7a5600; border-radius:999px; padding:0 7px}
 .ah-fbtag {background:#fdecea; color:#a3261b; border-radius:999px; padding:0 7px}
 .ah-badge-fb {background:#fdecea !important; color:#a3261b !important}
+/* IP in the conversation header: partial by default, admins click to show the full IP */
+.ah-ip {display:inline-block;margin-inline-start:8px;font-size:12px;color:#4a5d72}
+.ah-ip-btn {font:inherit;font-size:12px;color:#0b47aa;background:#eef3fb;border:1px solid #c9d7ee;border-radius:999px;padding:0 8px;cursor:pointer}
+.ah-ip-btn:hover {background:#e1eafa}
+.ah-ip-btn:disabled {opacity:.6;cursor:wait}

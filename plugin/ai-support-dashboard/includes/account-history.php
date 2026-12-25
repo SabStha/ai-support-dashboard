@@ -6,7 +6,8 @@ if (!defined('ABSPATH')) exit;
  * Returns one account's AI Engine Discussions for the selected period as JSON, for the popup on page aisd-accounts.
  * - Needs aisd_view_accounts + aisd_view_conversations + aisd_view_overview, and a nonce.
  * - Every text is masked server-side (aisd_redact_sensitive_text + phone numbers) before it leaves the server.
- * - Never returns the native ip column, session data or anything that identifies an individual guest.
+ * - IP: only a partial form (last part hidden) is returned here. The full IP is sent only by ajax_ip(), one
+ *   conversation at a time, to administrators, and each reveal is written to the audit log. No session data.
  * - Each view is written to the audit log.
  */
 final class AISD_Account_History {
@@ -53,6 +54,40 @@ final class AISD_Account_History {
         }
     }
 
+    /** Partial IP for display: IPv4 → 192.168.80.xxx, IPv6 → first two groups + :xxxx. Empty → ''. */
+    public static function partial_ip(?string $ip): string {
+        $ip = trim((string)$ip);
+        if ($ip === '' || !filter_var($ip, FILTER_VALIDATE_IP)) return '';
+        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) return preg_replace('/\.\d+$/', '.xxx', $ip);
+        $parts = explode(':', $ip);
+        return $parts[0] . ':' . ($parts[1] ?? '') . ':xxxx';
+    }
+
+    public static function can_reveal_ip(): bool {
+        return current_user_can('manage_options') && current_user_can('aisd_view_conversations');
+    }
+
+    /** Full IP of one conversation, on click. Administrators only; every reveal is audit-logged. */
+    public static function ajax_ip(): void {
+        if (!self::can_reveal_ip()) {
+            aisd_audit_log('native_denied');
+            wp_send_json_error(['message' => 'IP アドレスの表示は管理者のみです。'], 403);
+        }
+        check_ajax_referer('aisd_account_history', 'nonce');
+        $id = aisd_native_input('id');
+        if (!preg_match('/^[1-9][0-9]{0,18}$/D', $id)) wp_send_json_error(['message' => '会話を指定してください。'], 400);
+        try {
+            $table = AISD_Native::table('chats');
+            $rows = AISD_Native::rows('SELECT ip FROM `' . $table . '` WHERE id=' . (int)$id . ' LIMIT 1');
+            if (!$rows) wp_send_json_error(['message' => '会話が見つかりません。'], 404);
+            AISD_Native::audit('aisd_ip_reveal', $id);
+            $ip = trim((string)($rows[0]['ip'] ?? ''));
+            wp_send_json_success(['ip' => filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '']);
+        } catch (Throwable $e) {
+            wp_send_json_error(['message' => '取得不可'], 409);
+        }
+    }
+
     /** 管理ダッシュボード → 回答改善候補ランキング: who may open conversations for one candidate question. */
     public static function can_view_question(): bool {
         return current_user_can('aisd_view_conversations') && current_user_can('aisd_view_overview');
@@ -93,7 +128,7 @@ final class AISD_Account_History {
         elseif ($account === 'unknown') $where .= ' AND userId IS NOT NULL AND userId <= 0';
         else $where .= $wpdb->prepare(' AND userId = %d', (int)$account);
         if ($bot !== '') $where .= $wpdb->prepare(' AND botId = %s', $bot);
-        $rows = AISD_Native::rows("SELECT /*+ MAX_EXECUTION_TIME(3000) */ id,botId,created,updated,
+        $rows = AISD_Native::rows("SELECT /*+ MAX_EXECUTION_TIME(3000) */ id,botId,ip,created,updated,
             IF(OCTET_LENGTH(messages)<=131072,messages,NULL) messages FROM `$table`
             WHERE $where ORDER BY updated DESC, id DESC LIMIT " . ($hash !== '' ? self::QUESTION_SCAN_LIMIT : self::SCAN_LIMIT));
         $quality = $hash !== '' ? new AISD_Effectiveness($win, false) : null;
@@ -129,6 +164,7 @@ final class AISD_Account_History {
             $botId = (string)($row['botId'] ?? '');
             $out[] = [
                 'id' => (int)$row['id'],
+                'ip' => self::partial_ip($row['ip'] ?? null),
                 'bot' => $names[$botId] ?? ($botId === '' ? 'ID なし' : $botId),
                 'first' => AISD_Native::jst($first),
                 'last' => AISD_Native::jst($last),
@@ -152,6 +188,7 @@ final class AISD_Account_History {
 
 add_action('wp_ajax_aisd_account_history', [AISD_Account_History::class, 'ajax']);
 add_action('wp_ajax_aisd_question_history', [AISD_Account_History::class, 'ajax_question']);
+add_action('wp_ajax_aisd_conversation_ip', [AISD_Account_History::class, 'ajax_ip']);
 
 add_action('admin_enqueue_scripts', static function ($hook) {
     $accounts = ($_GET['page'] ?? '') === 'aisd-accounts' && AISD_Account_History::can_view();
@@ -164,5 +201,6 @@ add_action('admin_enqueue_scripts', static function ($hook) {
     wp_localize_script('aisd-account-history', 'aisdAccountHistory', [
         'ajax' => admin_url('admin-ajax.php'),
         'nonce' => wp_create_nonce('aisd_account_history'),
+        'canIp' => AISD_Account_History::can_reveal_ip(),
     ]);
 });
