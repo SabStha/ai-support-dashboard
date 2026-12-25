@@ -87,3 +87,11 @@ html.ah-lock, html.ah-lock body {overflow:hidden}
   .ah-title {font-size:17px}
   .ah-notice {margin:8px 14px 0}
 }
+/* 回答改善候補ランキング: the question this popup was opened for, and replies with a 回答不能表現 */
+#aisd-candidates .rc-view {white-space:nowrap;min-height:26px !important;padding:1px 9px !important;font-size:12px !important;margin-inline-start:6px;vertical-align:middle}
+#aisd-candidates tr[data-hash] {cursor:pointer}
+.ah-msg.is-hit .ah-bubble {box-shadow:0 0 0 2px #f4b400}
+.ah-msg.is-fb .ah-bubble {box-shadow:0 0 0 2px #e4847a}
+.ah-hittag {background:#fff4d6; color:#7a5600; border-radius:999px; padding:0 7px}
+.ah-fbtag {background:#fdecea; color:#a3261b; border-radius:999px; padding:0 7px}
+.ah-badge-fb {background:#fdecea !important; color:#a3261b !important}

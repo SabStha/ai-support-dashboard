@@ -1,11 +1,21 @@
 (function () {
   'use strict';
   // 利用傾向分析 → アカウント別利用詳細: click a row (or 会話を見る) to read that account's conversations in a popup.
+  // 管理ダッシュボード → 回答改善候補ランキング: the same popup shows the conversations that contain that question.
   var cfg = window.aisdAccountHistory;
   var section = document.querySelector('.aisd-trends .at-accounts[data-history]');
+  var mode = 'account';
+  if (!section) {
+    section = document.querySelector('#aisd-candidates[data-history]');
+    mode = 'question';
+  }
   if (!cfg || !section) {
     return;
   }
+  var ROW = mode === 'account' ? 'tr[data-account]' : 'tr[data-hash]';
+  var STATS = mode === 'account'
+    ? [['質問数', 2], ['会話数', 3], ['利用日数', 4], ['最初の質問', 5], ['最後の質問', 6]]
+    : [['質問数', 1], ['要確認発話', 2], ['回答不能表現', 3], ['再送', 4], ['資料添付', 5]];
 
   var MASKS = {
     REDACTED_EMAIL: 'メール', REDACTED_PHONE: '電話番号', REDACTED_CARD: 'カード番号', REDACTED_SECRET: 'パスワード等',
@@ -115,7 +125,7 @@
   function setStats(row) {
     stats.textContent = '';
     var cells = row ? row.cells : [];
-    var items = [['質問数', cells[2]], ['会話数', cells[3]], ['利用日数', cells[4]], ['最初の質問', cells[5]], ['最後の質問', cells[6]]];
+    var items = STATS.map(function (s) { return [s[0], cells[s[1]]]; });
     items.forEach(function (it) {
       if (!it[1]) { return; }
       var box = el('div', 'ah-stat');
@@ -130,8 +140,9 @@
     state.data = null;
     state.query = '';
     search.value = '';
-    var name = row.cells[0] ? row.cells[0].textContent.trim() : '';
-    var kind = row.cells[1] ? row.cells[1].textContent.trim() : '';
+    var q = row.querySelector('.rc-q');
+    var name = mode === 'question' ? (q ? q.textContent.trim() : '') : (row.cells[0] ? row.cells[0].textContent.trim() : '');
+    var kind = mode === 'question' ? '回答改善候補' : (row.cells[1] ? row.cells[1].textContent.trim() : '');
     title.textContent = name;
     sub.textContent = kind + ' · ' + (section.getAttribute('data-period') || '');
     setStats(row);
@@ -143,7 +154,7 @@
     overlay.hidden = false;
     document.documentElement.classList.add('ah-lock');
     dialog.focus();
-    load(row.getAttribute('data-account'));
+    load(row.getAttribute(mode === 'account' ? 'data-account' : 'data-hash'));
   }
 
   function close() {
@@ -153,12 +164,12 @@
     if (state.opener && state.opener.focus) { state.opener.focus(); }
   }
 
-  function load(account) {
+  function load(key) {
     var req = ++state.req;
     var fd = new FormData();
-    fd.append('action', 'aisd_account_history');
+    fd.append('action', mode === 'account' ? 'aisd_account_history' : 'aisd_question_history');
     fd.append('nonce', cfg.nonce);
-    fd.append('account', account);
+    fd.append(mode === 'account' ? 'account' : 'hash', key);
     fd.append('start', section.getAttribute('data-start') || '');
     fd.append('end', section.getAttribute('data-end') || '');
     fd.append('bot', section.getAttribute('data-bot') || '');
@@ -194,6 +205,9 @@
   }
 
   function firstQuestion(c) {
+    for (var h = 0; h < c.messages.length; h++) {
+      if (c.messages[h].hit) { return c.messages[h].text; }
+    }
     for (var i = 0; i < c.messages.length; i++) {
       if (c.messages[i].role === 'user' && !c.messages[i].out) { return c.messages[i].text; }
     }
@@ -221,6 +235,7 @@
       var top = el('div', 'ah-item-top');
       top.appendChild(el('span', 'ah-item-date', c.first));
       top.appendChild(el('span', 'ah-badge', c.questions + '問'));
+      if (c.messages.some(function (m) { return m.fb; })) { top.appendChild(el('span', 'ah-badge ah-badge-fb', '回答不能')); }
       li.appendChild(top);
       var q = el('div', 'ah-item-q');
       q.appendChild(richText(firstQuestion(c), state.query));
@@ -296,12 +311,14 @@
         thread.appendChild(el('div', 'ah-day', day));
         lastDay = day;
       }
-      var row = el('div', 'ah-msg ' + (m.role === 'user' ? 'is-user' : 'is-bot') + (m.out ? ' is-out' : ''));
+      var row = el('div', 'ah-msg ' + (m.role === 'user' ? 'is-user' : 'is-bot') + (m.out ? ' is-out' : '') + (m.hit ? ' is-hit' : '') + (m.fb ? ' is-fb' : ''));
       var who = el('div', 'ah-who');
       who.appendChild(el('span', 'ah-role', m.role === 'user' ? '質問' : 'AI 回答'));
       if (m.time) { who.appendChild(el('span', 'ah-time', m.time.slice(11))); }
       if (m.kb) { who.appendChild(el('span', 'ah-kb', 'ナレッジ参照')); }
       if (m.out && m.role === 'user') { who.appendChild(el('span', 'ah-outtag', '期間外')); }
+      if (m.hit) { who.appendChild(el('span', 'ah-hittag', '対象の質問')); }
+      if (m.fb) { who.appendChild(el('span', 'ah-fbtag', '回答不能表現あり')); }
       var bubble = el('div', 'ah-bubble');
       var text = el('div', 'ah-text');
       text.appendChild(richText(m.text, state.query));
@@ -323,8 +340,9 @@
     main.appendChild(thread);
     body.classList.add('ah-show-main');
     if (focusMain) { thread.focus(); }
-    var hit = thread.querySelector('mark');
-    if (hit) { hit.scrollIntoView({ block: 'center' }); } else { thread.scrollTop = 0; }
+    var hit = thread.querySelector('mark') || thread.querySelector('.ah-msg.is-hit');
+    thread.scrollTop = 0;
+    if (hit) { hit.scrollIntoView({ block: 'center' }); }
   }
 
   // ---------- events ----------
@@ -376,8 +394,8 @@
 
   // Rows: whole row is clickable; the 会話を見る button is the keyboard / screen-reader entry point.
   section.addEventListener('click', function (e) {
-    var row = e.target.closest('tr[data-account]');
-    if (!row || e.target.closest('a, input, select')) { return; }
+    var row = e.target.closest(ROW);
+    if (!row || e.target.closest('a, input, select, textarea, td form')) { return; }
     open(row);
   });
 }());

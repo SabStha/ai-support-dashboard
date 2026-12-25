@@ -12,6 +12,7 @@ if (!defined('ABSPATH')) exit;
 final class AISD_Account_History {
     const MAX_CONVERSATIONS = 30;
     const SCAN_LIMIT = 200;
+    const QUESTION_SCAN_LIMIT = 1000;
     const MAX_TEXT = 6000;
 
     public static function can_view(): bool {
@@ -52,34 +53,68 @@ final class AISD_Account_History {
         }
     }
 
-    public static function read(string $table, array $win, string $account, string $bot): array {
+    /** 管理ダッシュボード → 回答改善候補ランキング: who may open conversations for one candidate question. */
+    public static function can_view_question(): bool {
+        return current_user_can('aisd_view_conversations') && current_user_can('aisd_view_overview');
+    }
+
+    public static function ajax_question(): void {
+        if (!self::can_view_question()) {
+            aisd_audit_log('native_denied');
+            wp_send_json_error(['message' => '権限がありません。'], 403);
+        }
+        check_ajax_referer('aisd_account_history', 'nonce');
+        $hash = aisd_native_input('hash');
+        if (!preg_match('/^[a-f0-9]{64}$/D', $hash)) wp_send_json_error(['message' => '質問を指定してください。'], 400);
+        try {
+            $win = aisd_compute_period_window('custom', null, aisd_native_input('start'), aisd_native_input('end'));
+        } catch (Throwable $e) {
+            wp_send_json_error(['message' => '期間が正しくありません。'], 400);
+        }
+        try {
+            $table = AISD_Native::table('chats');
+            AISD_Native::audit('aisd_question_history', substr($hash, 0, 12));
+            wp_send_json_success(self::read($table, $win, '', '', $hash));
+        } catch (Throwable $e) {
+            wp_send_json_error(['message' => '取得不可 · システム設定で Discussions の連携許可をご確認ください。'], 409);
+        }
+    }
+
+    /**
+     * $hash set: conversations (any account) whose in-period questions include that exact question fingerprint.
+     * The matching questions are marked hit, and the reply right after a hit is marked fb when it contains a 回答不能表現.
+     */
+    public static function read(string $table, array $win, string $account, string $bot, string $hash = ''): array {
         global $wpdb;
         $from = $win['from_utc']; $to = $win['to_utc'];
         $where = $wpdb->prepare('created < %s AND updated >= %s', $to, $from);
-        if ($account === 'guest') $where .= ' AND userId IS NULL';
+        if ($hash !== '') { /* any account */ }
+        elseif ($account === 'guest') $where .= ' AND userId IS NULL';
         elseif ($account === 'unknown') $where .= ' AND userId IS NOT NULL AND userId <= 0';
         else $where .= $wpdb->prepare(' AND userId = %d', (int)$account);
         if ($bot !== '') $where .= $wpdb->prepare(' AND botId = %s', $bot);
         $rows = AISD_Native::rows("SELECT /*+ MAX_EXECUTION_TIME(3000) */ id,botId,created,updated,
             IF(OCTET_LENGTH(messages)<=131072,messages,NULL) messages FROM `$table`
-            WHERE $where ORDER BY updated DESC, id DESC LIMIT " . self::SCAN_LIMIT);
+            WHERE $where ORDER BY updated DESC, id DESC LIMIT " . ($hash !== '' ? self::QUESTION_SCAN_LIMIT : self::SCAN_LIMIT));
+        $quality = $hash !== '' ? new AISD_Effectiveness($win, false) : null;
         $names = aisd_trends_bot_names();
         $out = []; $matched = 0; $unreadable = 0;
         foreach ($rows as $row) {
             $messages = AISD_Native::messages($row['messages']);
             if ($messages === null) { $unreadable++; continue; }
-            $inPeriod = 0; $first = null; $last = null;
-            foreach ($messages as $m) {
+            $inPeriod = 0; $first = null; $last = null; $hits = [];
+            foreach ($messages as $k => $m) {
                 if ($m['role'] !== 'user' || $m['utc'] === null || $m['utc'] < $from || $m['utc'] >= $to) continue;
                 $inPeriod++;
+                if ($hash !== '' && hash_equals($hash, AISD_Native::fingerprint($m['text']))) $hits[$k] = true;
                 $first = $first === null ? $m['utc'] : min($first, $m['utc']);
                 $last = $last === null ? $m['utc'] : max($last, $m['utc']);
             }
-            if (!$inPeriod) continue;
+            if (!$inPeriod || ($hash !== '' && !$hits)) continue;
             $matched++;
             if (count($out) >= self::MAX_CONVERSATIONS) continue;
             $list = [];
-            foreach ($messages as $m) {
+            foreach ($messages as $k => $m) {
                 $list[] = [
                     'role' => $m['role'],
                     'text' => self::mask($m['text']),
@@ -87,6 +122,8 @@ final class AISD_Account_History {
                     // out = has a time and it is outside the selected period (messages without a time are never greyed out)
                     'out' => $m['utc'] !== null && ($m['utc'] < $from || $m['utc'] >= $to),
                     'kb' => (bool)$m['context'],
+                    'hit' => isset($hits[$k]),
+                    'fb' => $quality && $m['role'] === 'assistant' && isset($hits[$k - 1]) && $quality->is_fallback((string)$m['text']),
                 ];
             }
             $botId = (string)($row['botId'] ?? '');
@@ -96,26 +133,30 @@ final class AISD_Account_History {
                 'first' => AISD_Native::jst($first),
                 'last' => AISD_Native::jst($last),
                 'questions' => $inPeriod,
+                'hits' => count($hits),
                 'messages' => $list,
             ];
         }
         return [
-            'account' => aisd_trends_label('a:' . $account),
-            'kind' => $account === 'guest' ? 'ゲスト' : ($account === 'unknown' ? '判別不能' : '登録'),
+            'account' => $hash !== '' ? '' : aisd_trends_label('a:' . $account),
+            'kind' => $hash !== '' ? '回答改善候補' : ($account === 'guest' ? 'ゲスト' : ($account === 'unknown' ? '判別不能' : '登録')),
             'period' => $win['start_jst'] . ' ～ ' . $win['end_incl_jst'],
             'conversations' => $out,
             'matched' => $matched,
             'shown' => count($out),
-            'scanLimited' => count($rows) >= self::SCAN_LIMIT,
+            'scanLimited' => count($rows) >= ($hash !== '' ? self::QUESTION_SCAN_LIMIT : self::SCAN_LIMIT),
             'unreadable' => $unreadable,
         ];
     }
 }
 
 add_action('wp_ajax_aisd_account_history', [AISD_Account_History::class, 'ajax']);
+add_action('wp_ajax_aisd_question_history', [AISD_Account_History::class, 'ajax_question']);
 
-add_action('admin_enqueue_scripts', static function () {
-    if (($_GET['page'] ?? '') !== 'aisd-accounts' || !AISD_Account_History::can_view()) return;
+add_action('admin_enqueue_scripts', static function ($hook) {
+    $accounts = ($_GET['page'] ?? '') === 'aisd-accounts' && AISD_Account_History::can_view();
+    $ranking = $hook === 'toplevel_page_aisd-report' && AISD_Account_History::can_view_question();
+    if (!$accounts && !$ranking) return;
     $main = dirname(__DIR__) . '/ai-support-dashboard.php';
     $dir = dirname(__DIR__) . '/assets/';
     wp_enqueue_style('aisd-account-history', plugins_url('assets/account-history.css', $main), [], AISD_PLUGIN_VERSION . '.' . filemtime($dir . 'account-history.css'));

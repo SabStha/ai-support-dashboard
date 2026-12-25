@@ -181,7 +181,8 @@ final class AISD_Effectiveness {
 
     function ranking(){
         [$active,$closed]=$this->ranked(get_option('aisd_quality_reviews',[]));
-        echo '<section class="ad-panel" id="aisd-candidates"><div class="ad-label"><h2>回答改善候補ランキング</h2><span>要確認 '.count($active).'件</span></div>';
+        $pop=(class_exists('AISD_Account_History')&&AISD_Account_History::can_view_question())?' data-history data-start="'.esc_attr($this->win['start_jst']??'').'" data-end="'.esc_attr($this->win['end_incl_jst']??'').'" data-period="'.esc_attr(($this->win['start_jst']??'').' ～ '.($this->win['end_incl_jst']??'')).'"':'';
+        echo '<section class="ad-panel" id="aisd-candidates"'.$pop.'><div class="ad-label"><h2>回答改善候補ランキング</h2><span>要確認 '.count($active).'件</span></div>';
         echo '<div class="ad-review-head"><p>改善必要を優先し、回答不能表現または再送があった質問の件数順に表示します。両方に該当しても1件です。</p>';
         if(self::can_edit() && current_user_can('aisd_manage_settings')) echo '<a class="button aisd-sensitive" href="'.esc_url(admin_url('admin.php?page=aisd-config&tab=analysis')).'">分析設定を開く</a>';
         echo '</div><p class="aisd-scope">再送 '.($this->settings['repeat']?'有効':'無効').' · 回答不能表現 '.count($this->rules).'件 · 同数時の評価反映 '.($this->settings['learn']?'有効':'無効').'</p>';
@@ -199,7 +200,8 @@ final class AISD_Effectiveness {
     function table($items){
         echo '<p class="ad-scroll-help aisd-sensitive">表を横にスクロールして全項目を確認できます →</p><div class="aisd-scroll aisd-sensitive" role="region" aria-label="改善候補の一覧" tabindex="0"><table class="widefat striped"><thead><tr><th>質問</th><th>質問数</th><th>要確認発話</th><th>回答不能表現</th><th>再送</th><th>資料添付</th><th>確認状況</th></tr></thead><tbody>';
         foreach(array_slice($items,0,$this->settings['limit'],true) as $hash=>$g){
-            echo '<tr><td>'.esc_html($g['text']).'</td>';
+            $pop=(class_exists('AISD_Account_History')&&AISD_Account_History::can_view_question());
+            echo '<tr'.($pop?' data-hash="'.esc_attr($hash).'"':'').'><td><span class="rc-q">'.esc_html($g['text']).'</span>'.($pop?' <button type="button" class="button rc-view" aria-label="'.esc_attr($g['text'].' の会話を見る').'">会話を見る</button>':'').'</td>';
             foreach(['n','flags','fallback','repeat'] as $field) echo '<td>'.number_format($g[$field]).'</td>';
             echo '<td>'.($g['answers']?$g['context'].' / '.$g['answers']:'—').'</td><td>';
             if(self::can_edit()){
