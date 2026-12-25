@@ -24,9 +24,9 @@ final class AISD_Discussions {
             $match='%'.$wpdb->esc_like($filter['login']).'%';
             $where.=$wpdb->prepare(" AND userId IN (SELECT ID FROM `{$wpdb->users}` WHERE user_login LIKE %s)",$match);
         }
-        $r=['questions'=>0,'sessions'=>0,'started'=>0,'active'=>0,'prior'=>0,'prior_started'=>0,'missing'=>0,'undated'=>0,
+        $r=['questions'=>0,'started'=>0,'active'=>0,'class_chats'=>['社員'=>0,'お客様（ゲスト）'=>0,'判別不能'=>0],'prior'=>0,'prior_started'=>0,'missing'=>0,'undated'=>0,
             'days'=>[],'hours'=>array_fill(0,24,0),'bots'=>[],'accounts'=>[],'list'=>[],'faq'=>[],
-            'classes'=>['登録'=>0,'ゲスト'=>0,'判別不能'=>0],'seen'=>0,'limited'=>false];
+            'classes'=>['社員'=>0,'お客様（ゲスト）'=>0,'判別不能'=>0],'seen'=>0,'limited'=>false];
         $last=0;
         $bytes=0;
         $terms=[];
@@ -57,7 +57,6 @@ final class AISD_Discussions {
                 $search=$filter['search'] ?? '';
                 $found=$search==='' || stripos((string)$row['title'],$search)!==false;
                 $byDay=[];
-                $times=[];
                 foreach ($messages as $m) {
                     if (!$found && stripos($m['text'],$search)!==false) $found=true;
                     if ($m['role']!=='user') continue;
@@ -70,7 +69,6 @@ final class AISD_Discussions {
                     }
                     if ($ts>=$to) continue;
                     $count++;
-                    $times[]=strtotime($ts.' UTC');
                     $local=AISD_Native::jst($ts);
                     $day=substr($local,0,10);
                     $byDay[$day]=($byDay[$day] ?? 0)+1;
@@ -94,15 +92,9 @@ final class AISD_Discussions {
                 if ($isNew) $r['started']++;
                 $r['active']++;
                 $r['questions']+=$count;
-                // Sessions from Discussions: same conversation, a new session after a gap of 30 minutes or more.
-                if ($times) {
-                    sort($times,SORT_NUMERIC);
-                    $sessions=1;
-                    for ($k=1;$k<count($times);$k++) if ($times[$k]-$times[$k-1]>=1800) $sessions++;
-                    $r['sessions']+=$sessions;
-                }
-                $class=match ($account) {'guest'=>'ゲスト','unknown'=>'判別不能',default=>'登録'};
+                $class=match ($account) {'guest'=>'お客様（ゲスト）','unknown'=>'判別不能',default=>'社員'};
                 $r['classes'][$class]+=$count;
+                if ($count) $r['class_chats'][$class]++;
                 $r['bots'][$bot]=($r['bots'][$bot] ?? 0)+$count;
                 if ($mode==='accounts') {
                     $r['accounts'][$account]??=['class'=>$class,'count'=>0,'chats'=>0,'first'=>$row['created'],'last'=>$row['updated'],'trend'=>[]];

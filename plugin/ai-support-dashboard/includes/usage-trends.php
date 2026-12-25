@@ -208,7 +208,7 @@ function aisd_trends_screen(): void {
     $both=count(array_intersect($reg,$preg));
     ?>
       <p class="at-context">選択期間 <?= esc_html($win['start_jst'].' ～ '.$win['end_incl_jst']) ?>（<?= (int)$win['days'] ?>日）　｜　比較期間 <?= esc_html($win['prior_start_jst'].' ～ '.$win['prior_end_incl']) ?>（同じ日数）<?= $bot!==''?' · ボット：'.esc_html($names[$bot] ?? $bot):'' ?> · 管理者のテスト利用を含む · <?= esc_html(AISD_Native::jst(gmdate('Y-m-d H:i:s'))) ?> JST 取得</p>
-      <p class="at-msg">共有アカウントは複数人で利用されることがあり、アカウント数は人数を表しません。登録アカウントが社員、ゲストが社外の利用者とは限りません。質問時刻は勤務時間を示すものではありません。</p>
+      <p class="at-msg">区分はログイン状態で決めています：ログインして利用＝社員（ユーザー #番号）、ログインなし＝お客様（ゲスト）。社員がログインせずに使った場合はお客様（ゲスト）に含まれます。共有アカウントは複数人で利用されることがあり、アカウント数は人数を表しません。質問時刻は勤務時間を示すものではありません。</p>
       <?php if ($scan['limited']) { ?><p role="alert" class="at-msg at-error"><strong>部分集計</strong> · 処理上限（<?= number_format(AISD_Usage_Trends::MAX_ROWS) ?>会話・<?= (int)AISD_Usage_Trends::SECONDS ?>秒・32MB）に達したため、一部の会話を読み取っていません。表示値は完全な合計ではありません。期間を短くしてください。</p><?php } ?>
       <?php if ($scan['missing']) { ?><p role="alert" class="at-msg at-error"><strong>部分集計</strong> · 形式またはサイズ（128KB超）により読み取れない会話が <?= number_format($scan['missing']) ?>件あります。</p><?php } ?>
       <?php if ($scan['undated']) { ?><p class="at-msg">日時が記録されていない質問 <?= number_format($scan['undated']) ?>件は期間を判定できないため集計に含めていません。</p><?php } ?>
@@ -355,7 +355,7 @@ function aisd_trends_table(string $page,array $v,array $win,array $f,array $sort
             if (!$user || stripos($user->user_login,$f['login'])===false) continue;
         }
         $c=count($a['conv']);
-        $rows[]=['key'=>$key,'id'=>$id,'label'=>aisd_trends_label($key),'class'=>$id==='guest'?'ゲスト':($id==='unknown'?'判別不能':'登録'),
+        $rows[]=['key'=>$key,'id'=>$id,'label'=>aisd_trends_label($key),'class'=>$id==='guest'?'お客様（ゲスト）':($id==='unknown'?'判別不能':'社員'),
             'count'=>$a['q'],'chats'=>$c,'days'=>count($a['days']),'avg'=>$a['q']/max(1,$c),'first'=>$a['first'],'last'=>$a['last']];
     }
     $sort=$f['sort'];

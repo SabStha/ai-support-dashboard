@@ -139,7 +139,7 @@ final class AISD_Account_History {
         }
         return [
             'account' => $hash !== '' ? '' : aisd_trends_label('a:' . $account),
-            'kind' => $hash !== '' ? '回答改善候補' : ($account === 'guest' ? 'ゲスト' : ($account === 'unknown' ? '判別不能' : '登録')),
+            'kind' => $hash !== '' ? '回答改善候補' : ($account === 'guest' ? 'お客様（ゲスト）' : ($account === 'unknown' ? '判別不能' : '社員')),
             'period' => $win['start_jst'] . ' ～ ' . $win['end_incl_jst'],
             'conversations' => $out,
             'matched' => $matched,

@@ -328,3 +328,5 @@
 .aisd-app .ad-unans .aisd-topics {border:0;padding:6px 0 0;margin:0;box-shadow:none}
 .aisd-app .ad-unans li::before {color:#a3261b;background:#fdecea}
 .aisd-app .aisd-topics li small {color:#465e64;font-weight:400}
+/* お客様（ゲスト）の利用 card: office use in small text */
+.aisd-app .ad-audience .ad-office {display:block;margin-top:4px;font-size:11.5px;color:#5b6f78}

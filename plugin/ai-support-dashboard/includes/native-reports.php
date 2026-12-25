@@ -64,6 +64,18 @@ function aisd_usage_cards($r) {
       <small>前期間 <?= number_format($r['prior_started']) ?>件 · 更新を含む利用会話 <?= number_format($r['active']) ?>件</small></div>
     <?php
 }
+/** Dashboard card: customer (guest) use large, office (社員) use small. Conversations with a question in the period. */
+function aisd_usage_audience($r) {
+    if (empty($r['active'])) {
+        echo '<div><span>お客様（ゲスト）の利用<i>Discussions</i></span><strong>—</strong><small>'.esc_html($r ? '期間内の会話記録なし' : '取得不可').'</small></div>';
+        return;
+    }
+    $c=$r['class_chats']; $q=$r['classes'];
+    $other=$c['判別不能'] ? ' · 判別不能 '.number_format($c['判別不能']).'会話' : '';
+    echo '<div class="ad-audience"><span>お客様（ゲスト）の利用<i>Discussions</i></span><strong>'.number_format($c['お客様（ゲスト）']).'<em>会話</em></strong>'
+        .'<small>質問 '.number_format($q['お客様（ゲスト）']).'件</small>'
+        .'<small class="ad-office">社員の利用 '.number_format($c['社員']).'会話 · 質問 '.number_format($q['社員']).'件'.esc_html($other).'</small></div>';
+}
 function aisd_usage_faq($r,$win) {
     $detail=current_user_can('aisd_view_conversations');
     if (empty($r['active'])) {

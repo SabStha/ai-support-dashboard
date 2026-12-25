@@ -218,11 +218,7 @@ function aisd_render_management_overview() {
           <div><span>推定API利用費用（円）<i>収集データ</i></span><strong><?= esc_html($zero || $c['est_jpy'] === null ? 'データなし' : $yen($c['est_jpy'])) ?></strong></div>
           <?php } ?>
           <?php aisd_usage_cards($chats); ?>
-          <?php if (!empty($chats['active'])) { ?>
-          <div><span>利用セッション数<i>Discussions</i></span><strong><?= number_format($chats['sessions']) ?><em>件</em></strong><small>保存質問の時刻から集計 · 同じ会話で30分以上空くと別セッション</small></div>
-          <?php } else { ?>
-          <div><span>利用セッション数<i>収集データ</i></span><strong><?php echo esc_html($usage_available ? aisd_dashboard_value($v['sessions'], 'number_format') : '—'); ?></strong><small><?= $chats ? '期間内の会話記録なし · ' : 'Discussions 取得不可 · ' ?>収集データのセッション</small></div>
-          <?php } ?>
+          <?php aisd_usage_audience($chats); ?>
           <?= $performance[0] ?>
         </div>
         <div class="aisd-kpis ad-secondary">
@@ -311,8 +307,8 @@ function aisd_render_management_overview() {
       </div>
       <details class="ad-fold"><summary>集計方法・取得状況<span>セッションの定義と為替</span></summary>
         <?php AISD_Effectiveness::methodology(); ?>
-        <details><summary>受付・セッションの集計方法</summary>
-          <p>利用セッション数は利用者の人数ではありません。Discussions を読み取れる場合は、期間内の保存質問の時刻から集計し、同じ会話で前の質問から30分以上空いたら別のセッションとします。読み取れない場合のみ収集データ（同じ会話で30分以内の利用をまとめる。会話を識別できない記録は1件ずつ、旧版は会話単位で概算）を表示します。</p>
+        <details><summary>利用者区分の集計方法</summary>
+          <p>「お客様（ゲスト）の利用」は Discussions の会話のうち、期間内に質問がありログインなしで利用されたものの数です。下の小さな数字はログインして利用した社員の会話数です。ゲストは合算のため人数ではありません。社員がログインせずに使った場合はお客様（ゲスト）に含まれます。</p>
         </details>
         <details><summary>収集範囲・価格の適用状況と為替</summary>
           <p>収集データの費用は、AI Engine 4.0.0 が算出した呼び出しごとの推定額、または AI Engine から毎日取得する単価表（記録日に有効な単価）に基づきます。</p>

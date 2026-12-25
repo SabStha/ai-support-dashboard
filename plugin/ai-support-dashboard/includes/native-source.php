@@ -165,8 +165,8 @@ final class AISD_Native {
     public static function label($id): string {
         if ($id==='guest') return 'ゲスト（合算）';
         if ($id==='unknown') return '判別不能';
-        $user=get_userdata((int)$id);
-        return ($user ? $user->user_login : '登録情報なし').' #'.(int)$id;
+        // Same style as AI Engine Discussions (User #1). The login name is not shown.
+        return 'ユーザー #'.(int)$id;
     }
     public static function fingerprint(string $text): string {
         return hash_hmac('sha256','faq:'.self::normalized($text),aisd_hmac_secret());

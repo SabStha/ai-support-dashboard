@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AI Support Dashboard (Evaluation)
  * Description: Japanese management dashboard (usage analysis & estimated API cost analysis) with privacy-by-design operational telemetry for Meow Apps AI Engine chatbots.
- * Version: 0.9.4
+ * Version: 0.9.5
  * Requires PHP: 8.1
  * Author: AI Support Optimization Lab
  */
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('AISD_PLUGIN_VERSION', '0.9.4');
+define('AISD_PLUGIN_VERSION', '0.9.5');
 
 require_once __DIR__ . '/includes/schema.php';
 require_once __DIR__ . '/includes/audit-log.php';
