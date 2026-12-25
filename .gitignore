@@ -1,0 +1,4 @@
+deck/*
+!deck/build_deck.js
+!deck/package.json
+docs-src/tech-build.json

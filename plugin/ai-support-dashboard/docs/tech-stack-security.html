@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-show="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Support Dashboard 使用技術と安全性</title>
+<title>AI Support Dashboard 使用技術と安全性 / AI Support Dashboard — technology and security</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<script>(function(){var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('aisd-tech-lang')}catch(e){}
+var l=(q==='en'||q==='ja')?q:(s==='en'||s==='ja')?s:'ja';document.documentElement.setAttribute('data-show',l);document.documentElement.lang=l;}());</script>
 <style>
   :root { --mist:#edf2f1; --ink:#10232a; --sub:#4b6067; --panel:#fff; --line:#d3dfdd; --teal:#0d6670;
           --ok:#1c6b43; --ok-bg:#e1f2e7; --up:#a8251c; --up-bg:#fde9e6; --low:#835600; --low-bg:#fdf0cf; --info:#3d5560; --info-bg:#e6eef0; }
@@ -87,122 +89,117 @@
   @media print { .bar { display:none; } body { background:#fff; } .item { break-inside:avoid; } header.hero { background:#fff; color:var(--ink); } .hero .lead,.summary-line { color:var(--ink); } }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   html { scroll-behavior:smooth; }
+  /* language switch */
+  [data-lang] { display:none; }
+  html[data-show="ja"] [data-lang="ja"], html[data-show="en"] [data-lang="en"] { display:block; }
+  .lang { font:inherit; font-size:.85rem; padding:3px 12px; border-radius:999px; border:1px solid #9fc6c9; background:transparent; color:#fff; cursor:pointer; float:right; }
+  .bar .lang { color:var(--ink); border-color:var(--line); background:#fff; float:none; }
+
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <p class="kicker">AI Support Dashboard v0.9.7 · 2026-12-25 確認 · ローカルラボ環境</p>
-    <h1>使用技術と安全性</h1>
-    <p class="lead">何を使って動いているか、それぞれが最新かどうか、どう守っているかを1ページにまとめました。項目をクリックすると、技術的な意味・脆弱性・ソースコードを表示します。</p>
-    <div class="strip"><a class="tile t-ok" href="#c-wordpress" data-open="c-wordpress"><span>WordPress</span><b>最新</b></a><a class="tile t-up" href="#c-aiengine" data-open="c-aiengine"><span>AI Engine Pro</span><b>要更新</b></a><a class="tile t-up" href="#c-php" data-open="c-php"><span>PHP</span><b>要更新</b></a><a class="tile t-up" href="#c-apache" data-open="c-apache"><span>Apache HTTP Server</span><b>要更新</b></a><a class="tile t-low" href="#c-openssl" data-open="c-openssl"><span>OpenSSL</span><b>低優先</b></a><a class="tile t-ok" href="#c-mysql" data-open="c-mysql"><span>MySQL</span><b>最新</b></a><a class="tile t-info" href="#c-docker" data-open="c-docker"><span>Docker</span><b>参考</b></a><a class="tile t-info" href="#c-apis" data-open="c-apis"><span>外部サービス</span><b>参考</b></a><a class="tile t-ok" href="#c-plugin" data-open="c-plugin"><span>本プラグイン</span><b>最新</b></a></div>
-    <p class="summary-line">要更新 <b>3</b> · 低優先 <b>1</b> · 最新 <b>3</b>　— 要更新はラボの版が古いもの。会社の環境は別途確認が必要です。</p>
-  </div>
-</header>
+
+<div data-lang="ja" lang="ja">
+<header class="hero"><div class="wrap">
+  <button type="button" class="lang" data-switch="en">English</button>
+  <p class="kicker">AI Support Dashboard v0.9.8 · 2026-12-25 確認 · ローカルラボ環境</p>
+  <h1>使用技術と安全性</h1>
+  <p class="lead">何を使って動いているか、それぞれが最新かどうか、どう守っているかを1ページにまとめました。項目をクリックすると、技術的な意味・脆弱性・ソースコードを表示します。</p>
+  <div class="strip"><a class="tile t-ok" href="#ja-c-wordpress"><span>WordPress</span><b>最新</b></a><a class="tile t-up" href="#ja-c-aiengine"><span>AI Engine Pro</span><b>要更新</b></a><a class="tile t-up" href="#ja-c-php"><span>PHP</span><b>要更新</b></a><a class="tile t-up" href="#ja-c-apache"><span>Apache HTTP Server</span><b>要更新</b></a><a class="tile t-low" href="#ja-c-openssl"><span>OpenSSL</span><b>低優先</b></a><a class="tile t-ok" href="#ja-c-mysql"><span>MySQL</span><b>最新</b></a><a class="tile t-info" href="#ja-c-docker"><span>Docker</span><b>参考</b></a><a class="tile t-info" href="#ja-c-apis"><span>外部サービス</span><b>参考</b></a><a class="tile t-ok" href="#ja-c-plugin"><span>本プラグイン</span><b>最新</b></a></div>
+  <p class="summary-line">要更新 <b>3</b> · 低優先 <b>1</b> · 最新 <b>3</b>　— 要更新はラボの版が古いもの。会社の環境は別途確認が必要です。</p>
+</div></header>
 <div class="bar"><div class="wrap">
-  <nav aria-label="ページ内"><a href="#overview">全体の構成</a><a href="#stack">使用技術</a><a href="#safety">安全のしくみ</a><a href="#upkeep">最新を保つ</a><a href="#glossary">用語集</a></nav>
-  <div class="tools"><button type="button" id="openAll">すべて開く</button><button type="button" id="closeAll">すべて閉じる</button></div>
+  <nav aria-label="使用技術と安全性"><a href="#ja-overview">全体の構成</a><a href="#ja-stack">使用技術</a><a href="#ja-safety">安全のしくみ</a><a href="#ja-upkeep">最新を保つ</a><a href="#ja-glossary">用語集</a></nav>
+  <div class="tools"><button type="button" data-all="1">すべて開く</button><button type="button" data-all="0">すべて閉じる</button><button type="button" class="lang" data-switch="en">English</button></div>
 </div></div>
 <main class="wrap">
-  <section id="overview">
-    <h2>全体の構成</h2>
-    <p class="intro">お客様の質問がどこを通り、ダッシュボードがどこからデータを読むかの流れです。</p>
-    <div class="flow">
-      <div class="row"><b>利用者のブラウザ</b><span>サイトのチャットボットで質問する（お客様はログインなし、社員はログインして利用）</span></div>
-      <div class="row"><b>WordPress</b><span>Apache と PHP で動くサイト。データは MySQL に保存</span></div>
-      <div class="row"><b>AI Engine Pro</b><span>質問を OpenAI に送って回答を返す。ナレッジは Pinecone で検索。会話を Discussions、API 利用を Insights に保存</span></div>
-      <div class="row"><b>本プラグイン</b><span>上の保存データを<b>読み取るだけ</b>で集計し、管理画面に表示。外部への通信は ECB（為替）と Pinecone（利用量）のみ</span></div>
-    </div>
-  </section>
-  <section id="stack">
-    <h2>使用技術とバージョン</h2>
-    <p class="intro">赤は更新が必要、黄は急ぎではない更新、緑は最新です。クリックで技術的な説明と脆弱性の詳細を開きます。</p>
-    
-<details class="item" id="c-wordpress" data-st="ok">
+  <section id="ja-overview"><h2>全体の構成</h2><p class="intro">お客様の質問がどこを通り、ダッシュボードがどこからデータを読むかの流れです。</p><div class="flow"><div class="row"><b>利用者のブラウザ</b><span>サイトのチャットボットで質問する（お客様はログインなし、社員はログインして利用）</span></div><div class="row"><b>WordPress</b><span>Apache と PHP で動くサイト。データは MySQL に保存</span></div><div class="row"><b>AI Engine Pro</b><span>質問を OpenAI に送って回答を返す。ナレッジは Pinecone で検索。会話を Discussions、API 利用を Insights に保存</span></div><div class="row"><b>本プラグイン</b><span>上の保存データを<b>読み取るだけ</b>で集計し、管理画面に表示。外部への通信は ECB（為替）と Pinecone（利用量）のみ</span></div></div></section>
+  <section id="ja-stack"><h2>使用技術とバージョン</h2><p class="intro">赤は更新が必要、黄は急ぎではない更新、緑は最新です。クリックで技術的な説明と脆弱性の詳細を開きます。</p>
+<details class="item" id="ja-c-wordpress" data-st="ok">
   <summary>
     <span class="nm"><b>WordPress</b><small>サイトと管理画面の土台</small></span>
-    <span class="vr"><span class="vl">ラボ</span> 7.2<br><span class="vl">最新</span> 7.2（2026-12-08）</span>
+    <span class="vr"><span class="vl">ラボ</span> 7.2<br><span class="vl">最新</span> 7.2 (2026-12-08)</span>
     <span class="badge b-ok">最新</span>
   </summary>
   <div class="more">
     <h4>技術的には</h4><p>PHP で書かれたコンテンツ管理システム（CMS）。ログイン、ユーザーと権限（ロール・ケーパビリティ）、管理画面のメニュー、プラグインを読み込む仕組み、データベース操作用の <code>$wpdb</code> を提供します。</p>
     <h4>このシステムでの使い方</h4><p>本プラグインは WordPress のプラグインとして動きます。画面は管理メニューに追加し、操作のたびに <code>current_user_can()</code> で権限を、<code>check_admin_referer()</code> / <code>check_ajax_referer()</code> で nonce を確認します。</p>
-    <h4>脆弱性と対応</h4><div class="tbl" tabindex="0" role="region" aria-label="WordPress の脆弱性"><table><thead><tr><th>番号・版</th><th>内容</th><th>対応</th></tr></thead><tbody><tr><th scope="row">CVE-2026-119977</th><td>更新処理中の競合で遠隔コード実行（CVSS 8.1）。CISA KEV に登録され、実際の悪用あり。</td><td>7.1.4 で修正。7.2 は修正済み。</td></tr></tbody></table></div>
+    <h4>脆弱性と対応</h4><div class="tbl" tabindex="0" role="region" aria-label="WordPress"><table><thead><tr><th>番号・版</th><th>内容</th><th>対応</th></tr></thead><tbody><tr><th scope="row">CVE-2026-119977</th><td>更新処理中の競合で遠隔コード実行（CVSS 8.1）。CISA KEV に登録され、実際の悪用あり。</td><td>7.1.4 で修正。7.2 は修正済み。</td></tr></tbody></table></div>
     <h4>更新のしかた</h4><p>管理画面 → ダッシュボード → 更新。マイナー更新（7.2.x）は自動更新を有効にしておくと安全です。</p>
     <ul class="lk"><li><a href="https://wordpress.org/news/category/security/">WordPress セキュリティニュース</a></li></ul>
   </div>
 </details>
-<details class="item" id="c-aiengine" data-st="up">
+<details class="item" id="ja-c-aiengine" data-st="up">
   <summary>
-    <span class="nm"><b>AI Engine Pro（Meow Apps）</b><small>チャットボット本体・会話の保存</small></span>
-    <span class="vr"><span class="vl">ラボ</span> 4.0.0<br><span class="vl">最新</span> 4.0.4（2026-12-22）</span>
+    <span class="nm"><b>AI Engine Pro (Meow Apps)</b><small>チャットボット本体・会話の保存</small></span>
+    <span class="vr"><span class="vl">ラボ</span> 4.0.0<br><span class="vl">最新</span> 4.0.4 (2026-12-22)</span>
     <span class="badge b-up">要更新</span>
   </summary>
   <div class="more">
     <h4>技術的には</h4><p>WordPress 用の AI プラグイン。チャットボットを表示し、OpenAI などの API に質問を送って回答を返します。会話は <b>Discussions</b>（テーブル <code>wp_mwai_chats</code>）、API 利用量は <b>Insights</b> に保存されます。</p>
     <h4>このシステムでの使い方</h4><p>本プラグインは AI Engine のテーブルを<b>読み取るだけ</b>で、書き込みません。頻出質問・回答できなかった質問・会話ポップアップ・お客様／社員の利用はすべて Discussions から集計しています。回答に失敗した質問は Discussions に保存されないため、失敗件数は本プラグインの収集データから表示します。</p>
-    <h4>脆弱性と対応</h4><div class="tbl" tabindex="0" role="region" aria-label="AI Engine Pro（Meow Apps） の脆弱性"><table><thead><tr><th>番号・版</th><th>内容</th><th>対応</th></tr></thead><tbody><tr><th scope="row">4.0.2（12-15）</th><td>訪問者が細工した検索で、チャットボットの指示やモデルを変更できる問題（クラシックテーマ）。Patchstack 経由で報告。</td><td>4.0.2 以降で修正</td></tr><tr><th scope="row">4.0.3（12-17）</th><td>チャットボットのショートコードを強化。Patchstack 経由で報告。</td><td>4.0.3 以降で修正</td></tr><tr><th scope="row">2026 年の傾向</th><td>XSS（画面へのスクリプト注入）や権限チェック不足の CVE が多数。主に 3.9.x 以前が対象。</td><td>常に最新版を使う</td></tr></tbody></table></div>
+    <h4>脆弱性と対応</h4><div class="tbl" tabindex="0" role="region" aria-label="AI Engine Pro (Meow Apps)"><table><thead><tr><th>番号・版</th><th>内容</th><th>対応</th></tr></thead><tbody><tr><th scope="row">4.0.2 (12-15)</th><td>訪問者が細工した検索で、チャットボットの指示やモデルを変更できる問題（クラシックテーマ）。Patchstack 経由で報告。</td><td>4.0.2 以降で修正</td></tr><tr><th scope="row">4.0.3 (12-17)</th><td>チャットボットのショートコードを強化。Patchstack 経由で報告。</td><td>4.0.3 以降で修正</td></tr><tr><th scope="row">2026 年の傾向</th><td>XSS（画面へのスクリプト注入）や権限チェック不足の CVE が多数。主に 3.9.x 以前が対象。</td><td>常に最新版を使う</td></tr></tbody></table></div>
     <h4>更新のしかた</h4><p>ラボで 4.0.4 に更新 → 自動テストを実行 → 承認後に本番へ。Pro 版はライセンス画面から更新します。</p>
     <ul class="lk"><li><a href="https://wordpress.org/plugins/ai-engine/#developers">変更履歴（wordpress.org）</a></li></ul>
   </div>
 </details>
-<details class="item" id="c-php" data-st="up">
+<details class="item" id="ja-c-php" data-st="up">
   <summary>
     <span class="nm"><b>PHP</b><small>サーバー側のプログラム言語</small></span>
-    <span class="vr"><span class="vl">ラボ</span> 8.3.37<br><span class="vl">最新</span> 8.3.38（2026-12-17）</span>
+    <span class="vr"><span class="vl">ラボ</span> 8.3.37<br><span class="vl">最新</span> 8.3.38 (2026-12-17)</span>
     <span class="badge b-up">要更新</span>
   </summary>
   <div class="more">
     <h4>技術的には</h4><p>WordPress と本プラグインを動かす言語です。バージョンごとにサポート期限があり、期限後はセキュリティ修正が出ません。</p>
     <h4>このシステムでの使い方</h4><p>本プラグインは PHP 8.1 以上の文法を使いますが、8.1 はサポート終了、8.2 も 2026-12-31 で終了します。<b>8.3 以上での運用を推奨</b>します（8.3 のセキュリティサポートは 2027-12-31 まで）。</p>
-    <h4>脆弱性と対応</h4><div class="tbl" tabindex="0" role="region" aria-label="PHP の脆弱性"><table><thead><tr><th>番号・版</th><th>内容</th><th>対応</th></tr></thead><tbody><tr><th scope="row">2026-12-17 リリース</th><td>サポート中の全ブランチに重大な修正を含む同時セキュリティリリース。</td><td>8.3.38 / 8.4.29 / 8.2.37 で修正</td></tr></tbody></table></div>
+    <h4>脆弱性と対応</h4><div class="tbl" tabindex="0" role="region" aria-label="PHP"><table><thead><tr><th>番号・版</th><th>内容</th><th>対応</th></tr></thead><tbody><tr><th scope="row">2026-12-17 リリース</th><td>サポート中の全ブランチに重大な修正を含む同時セキュリティリリース。</td><td>8.3.38 / 8.4.29 / 8.2.37 で修正</td></tr></tbody></table></div>
     <h4>更新のしかた</h4><p>Docker の場合は <code>wordpress:apache</code> イメージを取り直して再起動。サーバーの場合は OS のパッケージを更新します。</p>
     <ul class="lk"><li><a href="https://www.php.net/">php.net</a></li><li><a href="https://www.php.net/supported-versions.php">サポート期間</a></li></ul>
   </div>
 </details>
-<details class="item" id="c-apache" data-st="up">
+<details class="item" id="ja-c-apache" data-st="up">
   <summary>
     <span class="nm"><b>Apache HTTP Server</b><small>Web サーバー</small></span>
-    <span class="vr"><span class="vl">ラボ</span> 2.4.71<br><span class="vl">最新</span> 2.4.72（2026-12-09）</span>
+    <span class="vr"><span class="vl">ラボ</span> 2.4.71<br><span class="vl">最新</span> 2.4.72 (2026-12-09)</span>
     <span class="badge b-up">要更新</span>
   </summary>
   <div class="more">
     <h4>技術的には</h4><p>ブラウザからの HTTP リクエストを受けて PHP に渡すソフトウェアです。HTTP/2 や SSL などの機能はモジュールとして追加します。</p>
     <h4>このシステムでの使い方</h4><p>ラボでは HTTP/2・SSL のモジュールを読み込んでおらず、<code>HostnameLookups Off</code>（逆引き DNS なし）です。そのため下の重大・重要な CVE はラボには直接該当しませんが、会社の環境は設定が異なる可能性があります。</p>
-    <h4>脆弱性と対応</h4><div class="tbl" tabindex="0" role="region" aria-label="Apache HTTP Server の脆弱性"><table><thead><tr><th>番号・版</th><th>内容</th><th>対応</th></tr></thead><tbody><tr><th scope="row">CVE-2026-137827（重大）</th><td>mod_http2：HTTP/2 と逆引き DNS を併用する構成で、遠隔コード実行の可能性。2.4.17〜2.4.71 が対象。</td><td>2.4.72 で修正</td></tr><tr><th scope="row">CVE-2026-121991（重要）</th><td>mod_ssl：クライアント証明書の確認をすり抜けられる場合がある。</td><td>2.4.72 で修正</td></tr><tr><th scope="row">CVE-2026-130807 ほか（重要）</th><td>mod_ssl / mod_http2 のメモリ不具合でクラッシュ（DoS）など。</td><td>2.4.72 で修正</td></tr></tbody></table></div>
+    <h4>脆弱性と対応</h4><div class="tbl" tabindex="0" role="region" aria-label="Apache HTTP Server"><table><thead><tr><th>番号・版</th><th>内容</th><th>対応</th></tr></thead><tbody><tr><th scope="row">CVE-2026-137827（重大）</th><td>mod_http2：HTTP/2 と逆引き DNS を併用する構成で、遠隔コード実行の可能性。2.4.17〜2.4.71 が対象。</td><td>2.4.72 で修正</td></tr><tr><th scope="row">CVE-2026-121991（重要）</th><td>mod_ssl：クライアント証明書の確認をすり抜けられる場合がある。</td><td>2.4.72 で修正</td></tr><tr><th scope="row">CVE-2026-130807 ほか（重要）</th><td>mod_ssl / mod_http2 のメモリ不具合でクラッシュ（DoS）など。</td><td>2.4.72 で修正</td></tr></tbody></table></div>
     <h4>更新のしかた</h4><p>Docker イメージの更新で一緒に上がります。単体サーバーなら OS パッケージを更新します。</p>
     <ul class="lk"><li><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Apache 2.4 の脆弱性一覧</a></li></ul>
   </div>
 </details>
-<details class="item" id="c-openssl" data-st="low">
+<details class="item" id="ja-c-openssl" data-st="low">
   <summary>
     <span class="nm"><b>OpenSSL</b><small>暗号化通信のライブラリ</small></span>
-    <span class="vr"><span class="vl">ラボ</span> 3.5.9<br><span class="vl">最新</span> 3.5.11（2026-12-22）</span>
+    <span class="vr"><span class="vl">ラボ</span> 3.5.9<br><span class="vl">最新</span> 3.5.11 (2026-12-22)</span>
     <span class="badge b-low">低優先</span>
   </summary>
   <div class="more">
     <h4>技術的には</h4><p>HTTPS（TLS）の暗号化に使うライブラリです。PHP が OpenAI・Pinecone・ECB に接続するときに使われます。</p>
     <h4>このシステムでの使い方</h4><p>ラボの修正対象はすべて重要度 Low（AES-SIV、DTLS、RFC 3779 の処理など）。急ぎではありませんが、OS イメージ更新時に一緒に上げます。</p>
-    <h4>脆弱性と対応</h4><div class="tbl" tabindex="0" role="region" aria-label="OpenSSL の脆弱性"><table><thead><tr><th>番号・版</th><th>内容</th><th>対応</th></tr></thead><tbody><tr><th scope="row">3.5.10（12-01）</th><td>AES-SIV が平文の後の追加データを無視する問題など（Low）。</td><td>3.5.10 で修正</td></tr><tr><th scope="row">3.5.11（12-22）</th><td>DTLS の過剰なメモリ確保、RFC 3779 の検証コスト（Low）。</td><td>3.5.11 で修正</td></tr></tbody></table></div>
+    <h4>脆弱性と対応</h4><div class="tbl" tabindex="0" role="region" aria-label="OpenSSL"><table><thead><tr><th>番号・版</th><th>内容</th><th>対応</th></tr></thead><tbody><tr><th scope="row">3.5.10 (12-01)</th><td>AES-SIV が平文の後の追加データを無視する問題など（Low）。</td><td>3.5.10 で修正</td></tr><tr><th scope="row">3.5.11 (12-22)</th><td>DTLS の過剰なメモリ確保、RFC 3779 の検証コスト（Low）。</td><td>3.5.11 で修正</td></tr></tbody></table></div>
     <h4>更新のしかた</h4><p>OS（Docker イメージ）の更新で上がります。</p>
     <ul class="lk"><li><a href="https://openssl-library.org/news/vulnerabilities-3.5/">OpenSSL 3.5 の脆弱性一覧</a></li></ul>
   </div>
 </details>
-<details class="item" id="c-mysql" data-st="ok">
+<details class="item" id="ja-c-mysql" data-st="ok">
   <summary>
     <span class="nm"><b>MySQL</b><small>データベース</small></span>
-    <span class="vr"><span class="vl">ラボ</span> 8.4.13 LTS<br><span class="vl">最新</span> 8.4.13（2026-10）</span>
+    <span class="vr"><span class="vl">ラボ</span> 8.4.13 LTS<br><span class="vl">最新</span> 8.4.13 (2026-10)</span>
     <span class="badge b-ok">最新</span>
   </summary>
   <div class="more">
     <h4>技術的には</h4><p>WordPress、AI Engine、本プラグインのデータを保存するデータベースです。8.4 は長期サポート（LTS）版です。</p>
     <h4>このシステムでの使い方</h4><p>本プラグインは自分のテーブル（<code>aisd_</code> で始まる）に収集データ・監査ログを保存し、AI Engine のテーブルは読み取りのみです。</p>
-    <h4>脆弱性と対応</h4><div class="tbl" tabindex="0" role="region" aria-label="MySQL の脆弱性"><table><thead><tr><th>番号・版</th><th>内容</th><th>対応</th></tr></thead><tbody><tr><th scope="row">Oracle CPU 2026-10</th><td>8.4.0〜8.4.12 が対象の四半期パッチ。</td><td>8.4.13 で修正済み</td></tr></tbody></table></div>
+    <h4>脆弱性と対応</h4><div class="tbl" tabindex="0" role="region" aria-label="MySQL"><table><thead><tr><th>番号・版</th><th>内容</th><th>対応</th></tr></thead><tbody><tr><th scope="row">Oracle CPU 2026-10</th><td>8.4.0〜8.4.12 が対象の四半期パッチ。</td><td>8.4.13 で修正済み</td></tr></tbody></table></div>
     <h4>更新のしかた</h4><p>Oracle の四半期パッチ（1・4・7・10 月）に合わせて更新。8.4 LTS のサポートは 2032 年 4 月まで。</p>
     
   </div>
 </details>
-<details class="item" id="c-docker" data-st="info">
+<details class="item" id="ja-c-docker" data-st="info">
   <summary>
     <span class="nm"><b>Docker（ラボ環境）</b><small>検証用の実行環境</small></span>
     <span class="vr"><span class="vl">ラボ</span> wordpress:apache / mysql:8.4<br><span class="vl">最新</span> —</span>
@@ -216,7 +213,7 @@
     
   </div>
 </details>
-<details class="item" id="c-apis" data-st="info">
+<details class="item" id="ja-c-apis" data-st="info">
   <summary>
     <span class="nm"><b>外部サービス</b><small>OpenAI / Pinecone / ECB</small></span>
     <span class="vr"><span class="vl">ラボ</span> —<br><span class="vl">最新</span> —</span>
@@ -230,10 +227,10 @@
     
   </div>
 </details>
-<details class="item" id="c-plugin" data-st="ok">
+<details class="item" id="ja-c-plugin" data-st="ok">
   <summary>
     <span class="nm"><b>本プラグイン（AI Support Dashboard）</b><small>管理ダッシュボード</small></span>
-    <span class="vr"><span class="vl">ラボ</span> 0.9.7<br><span class="vl">最新</span> 0.9.7</span>
+    <span class="vr"><span class="vl">ラボ</span> 0.9.8<br><span class="vl">最新</span> 0.9.8</span>
     <span class="badge b-ok">最新</span>
   </summary>
   <div class="more">
@@ -243,13 +240,9 @@
     <h4>更新のしかた</h4><p>GitHub の Releases から最新の ZIP をダウンロードして、WordPress のプラグイン画面からアップロードします。</p>
     <ul class="lk"><li><a href="https://github.com/SabStha/ai-support-dashboard">ソースコード（GitHub）</a></li><li><a href="https://github.com/SabStha/ai-support-dashboard/releases">リリース一覧</a></li></ul>
   </div>
-</details>
-  </section>
-  <section id="safety">
-    <h2>安全のしくみ（ソースコード付き）</h2>
-    <p class="intro">本プラグインに組み込んだ守りの仕組みです。開くと説明と実際のコードを表示し、GitHub の該当行に移動できます。</p>
-    
-<details class="item feat" id="f-mask">
+</details></section>
+  <section id="ja-safety"><h2>安全のしくみ（ソースコード付き）</h2><p class="intro">本プラグインに組み込んだ守りの仕組みです。開くと説明と実際のコードを表示し、GitHub の該当行に移動できます。</p>
+<details class="item feat" id="ja-f-mask">
   <summary><span class="nm"><b>個人情報のマスク</b><small>メール・電話・カード番号・パスワード・鍵などは、ブラウザに送る前にサーバーで伏せます。</small></span><span class="open-hint">しくみとコード</span></summary>
   <div class="more"><h4>技術的には</h4><p>正規表現（文字のパターン）で個人情報や秘密情報を探し、<code>[REDACTED_EMAIL]</code> のような印に置き換えます。画面ではその印を「メール（非表示）」のような灰色のラベルとして表示します。伏せる前の文字はブラウザに届きません。</p><figure class="code"><figcaption><span>秘密情報・メールなどを伏せる関数</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/privacy.php#L41-L89">includes/privacy.php : 41–89 行を GitHub で開く</a></figcaption><pre><code>function aisd_redact_sensitive_text($text, $redact_ipv4 = null) {
     $s = (string)$text;
@@ -302,7 +295,7 @@
     return $s;
 }</code></pre></figure></div>
 </details>
-<details class="item feat" id="f-perm">
+<details class="item feat" id="ja-f-perm">
   <summary><span class="nm"><b>権限と nonce の確認</b><small>会話の閲覧は許可された人だけ。全ての操作で、本人の操作かどうかを確認します。</small></span><span class="open-hint">しくみとコード</span></summary>
   <div class="more"><h4>技術的には</h4><p><b>ケーパビリティ</b>は WordPress の細かい権限です（例：<code>aisd_view_conversations</code>）。<b>nonce</b> はページごとに発行される使い捨ての合言葉で、他のサイトから勝手に送られた操作（CSRF）を防ぎます。</p><figure class="code"><figcaption><span>会話ポップアップの入口：権限 → nonce → 入力チェック → 監査ログの順</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/account-history.php#L96-L120">includes/account-history.php : 96–120 行を GitHub で開く</a></figcaption><pre><code>public static function ajax_question(): void {
     if (!self::can_view_question()) {
@@ -330,7 +323,7 @@
     }
 }</code></pre></figure></div>
 </details>
-<details class="item feat" id="f-ip">
+<details class="item feat" id="ja-f-ip">
   <summary><span class="nm"><b>IP アドレスの表示</b><small>通常は一部を伏せて表示（例 192.168.80.xxx）。管理者がクリックしたときだけ全体を表示し、記録します。</small></span><span class="open-hint">しくみとコード</span></summary>
   <div class="more"><h4>技術的には</h4><p>一覧の応答には伏せた IP しか含めません。クリックすると別の API（<code>aisd_conversation_ip</code>）が呼ばれ、管理者権限と nonce を確認し、監査ログに書いてから、その1件の IP だけを返します。</p><figure class="code"><figcaption><span>IP の一部を伏せる</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/account-history.php#L58-L64">includes/account-history.php : 58–64 行を GitHub で開く</a></figcaption><pre><code>public static function partial_ip(?string $ip): string {
     $ip = trim((string)$ip);
@@ -358,14 +351,14 @@
     }
 }</code></pre></figure></div>
 </details>
-<details class="item feat" id="f-audit">
+<details class="item feat" id="ja-f-audit">
   <summary><span class="nm"><b>監査ログ</b><small>会話の閲覧や IP の表示は、誰がいつ行ったかを記録します。</small></span><span class="open-hint">しくみとコード</span></summary>
   <div class="more"><h4>技術的には</h4><p>監査ログは本プラグインのテーブルに保存されます。対象の ID は HMAC で変換してから記録するため、ログから会話 ID を直接読めません。ログが書けない場合は、閲覧自体を止めます（記録なしの閲覧を許さない）。</p><figure class="code"><figcaption><span>記録に失敗したら例外で処理を止める</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/native-source.php#L60-L63">includes/native-source.php : 60–63 行を GitHub で開く</a></figcaption><pre><code>public static function audit(string $event, string $id=&#x27;&#x27;): void {
     $target = $id === &#x27;&#x27; ? &#x27;&#x27; : hash_hmac(&#x27;sha256&#x27;,&#x27;native:&#x27;.$id,aisd_hmac_secret() ?? &#x27;&#x27;);
     if (aisd_audit_log(&#x27;native_&#x27;.$event,&#x27;native&#x27;,$target) !== 1) throw new RuntimeException(&#x27;監査記録不可&#x27;);
 }</code></pre></figure></div>
 </details>
-<details class="item feat" id="f-hmac">
+<details class="item feat" id="ja-f-hmac">
   <summary><span class="nm"><b>HMAC（質問の照合）</b><small>同じ質問かどうかを、本文ではなく暗号的な指紋で比べます。</small></span><span class="open-hint">しくみとコード</span></summary>
   <div class="more"><h4>技術的には</h4><p><b>HMAC</b> は秘密の鍵を使って文字列から指紋（ハッシュ）を作る方法です。鍵（<code>AISD_HMAC_SECRET</code>）は wp-config.php にあり、鍵がないと会話データを読みません。表記（全角・半角、空白、末尾の「？」）を整えてから指紋を作ります。</p><figure class="code"><figcaption><span>表記を整える</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/native-source.php#L146-L153">includes/native-source.php : 146–153 行を GitHub で開く</a></figcaption><pre><code>public static function normalized(string $text): string {
     if (function_exists(&#x27;mb_convert_kana&#x27;)) $text=mb_convert_kana($text,&#x27;asKV&#x27;,&#x27;UTF-8&#x27;);
@@ -378,7 +371,7 @@
     return hash_hmac(&#x27;sha256&#x27;,&#x27;faq:&#x27;.self::normalized($text),aisd_hmac_secret());
 }</code></pre></figure></div>
 </details>
-<details class="item feat" id="f-fallback">
+<details class="item feat" id="ja-f-fallback">
   <summary><span class="nm"><b>回答できなかった質問の判定</b><small>AI の回答に「回答できません」などの表現があれば、回答できなかった質問として数えます。</small></span><span class="open-hint">しくみとコード</span></summary>
   <div class="more"><h4>技術的には</h4><p>表現の一覧は分析設定で編集できます。<b>部分一致</b>では、空白・記号・全角半角を無視し、表現の半分以上（6文字以上）が続けて含まれていれば一致とします（例：「該当する情報<b>は</b>見つかりませんでした」も一致）。</p><figure class="code"><figcaption><span>回答不能表現の判定（完全一致 → 部分一致）</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/effectiveness.php#L20-L33">includes/effectiveness.php : 20–33 行を GitHub で開く</a></figcaption><pre><code>function is_fallback(string $reply): bool {
     foreach($this-&gt;rules as $term) if(stripos($reply,$term)!==false) return true;
@@ -395,7 +388,7 @@
     return false;
 }</code></pre></figure></div>
 </details>
-<details class="item feat" id="f-merge">
+<details class="item feat" id="ja-f-merge">
   <summary><span class="nm"><b>似た質問をまとめる（部分一致）</b><small>「LSCのログ保存期間は何日ですか？」と「…何日」を1つの質問として数えます。</small></span><span class="open-hint">しくみとコード</span></summary>
   <div class="more"><h4>技術的には</h4><p>短い方の質問が長い方に含まれ、長さが半分以上なら同じ質問とみなします。または、2文字ずつの組の重なり（Dice 係数）が 75% 以上でも同じとみなします。計算量を抑えるため、比べるのは件数の多い 800 グループまでです。</p><figure class="code"><figcaption><span>似た質問のグループをまとめる</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/native-discussions.php#L144-L176">includes/native-discussions.php : 144–176 行を GitHub で開く</a></figcaption><pre><code>function aisd_merge_similar(array $items,string $key,array $sum): array {
     uasort($items,fn($a,$b)=&gt;$b[$key]&lt;=&gt;$a[$key]);
@@ -431,7 +424,7 @@
     return $roots+$rest;
 }</code></pre></figure></div>
 </details>
-<details class="item feat" id="f-audience">
+<details class="item feat" id="ja-f-audience">
   <summary><span class="nm"><b>お客様と社員の区別</b><small>ログインして使った人＝社員（ユーザー #番号）、ログインなし＝お客様（ゲスト）。IP では判断しません。</small></span><span class="open-hint">しくみとコード</span></summary>
   <div class="more"><h4>技術的には</h4><p>AI Engine の会話データの <code>userId</code> で区別します。値がなければゲスト、1 以上なら登録ユーザー、0 以下は判別不能です。ログイン名は表示せず、AI Engine と同じ「ユーザー #番号」で表示します。</p><figure class="code"><figcaption><span>userId から区分を決める</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/native-source.php#L162-L164">includes/native-source.php : 162–164 行を GitHub で開く</a></figcaption><pre><code>public static function account($id): string {
     return $id===null ? &#x27;guest&#x27; : ((int)$id&gt;0 ? (string)(int)$id : &#x27;unknown&#x27;);
@@ -447,42 +440,389 @@
         .&#x27;&lt;small class=&quot;ad-office&quot;&gt;社員の利用 &#x27;.number_format($c[&#x27;社員&#x27;]).&#x27;会話 · 質問 &#x27;.number_format($q[&#x27;社員&#x27;]).&#x27;件&#x27;.esc_html($other).&#x27;&lt;/small&gt;&lt;/div&gt;&#x27;;
 }</code></pre></figure></div>
 </details>
-<details class="item feat" id="f-kill">
+<details class="item feat" id="ja-f-kill">
   <summary><span class="nm"><b>緊急停止スイッチ</b><small>wp-config.php の設定ひとつで、収集と読み取りをすぐに止められます。</small></span><span class="open-hint">しくみとコード</span></summary>
   <div class="more"><h4>技術的には</h4><p>停止中は新しいデータの収集も、会話データの読み取りも行いません。管理画面ではなくサーバー側の設定なので、管理画面に入れない状況でも止められます。</p><figure class="code"><figcaption><span>緊急停止の判定</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/schema.php#L401-L403">includes/schema.php : 401–403 行を GitHub で開く</a></figcaption><pre><code>function aisd_is_kill_switch_active() {
     return defined(&#x27;AISD_COLLECTION_KILL_SWITCH&#x27;) &amp;&amp; AISD_COLLECTION_KILL_SWITCH === true;
 }</code></pre></figure></div>
-</details>
-  </section>
-  <section id="upkeep">
-    <h2>最新の状態を保つ</h2>
-    <p class="intro">脆弱性は毎月のように見つかります。次の手順で確認します。</p>
-    <ol class="steps"><li><b>月に1回</b>、下の公式ページで新しいセキュリティリリースがないか確認する。</li><li><b>CISA KEV に載った（実際に悪用されている）もの</b>は、その日のうちに確認する。</li><li>更新は<b>まずラボ</b>に入れ、自動テスト（ダッシュボード・ポップアップ・IP 表示など）を実行する。</li><li>テストが通ったら、<b>承認を得て</b>本番に入れる。</li><li>このページの「ラボのバージョン」と「確認日」を更新する。</li></ol>
-    <ul class="src"><li><a href="https://wordpress.org/news/category/security/">WordPress</a></li><li><a href="https://wordpress.org/plugins/ai-engine/#developers">AI Engine</a></li><li><a href="https://www.php.net/supported-versions.php">PHP</a></li><li><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Apache</a></li><li><a href="https://openssl-library.org/news/vulnerabilities-3.5/">OpenSSL</a></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li></ul>
-  </section>
-  <section id="glossary">
-    <h2>用語集</h2>
-    <p class="intro">このページに出てくる技術用語の意味です。</p>
-    <dl class="gl"><div><dt>CVE</dt><dd>公開された脆弱性につけられる世界共通の番号（例 CVE-2026-119977）。</dd></div><div><dt>CVSS</dt><dd>脆弱性の深刻さを 0〜10 で表す点数。9.0 以上が「重大」。サイトによって点数が違うことがあります。</dd></div><div><dt>CISA KEV</dt><dd>米国 CISA が公開する「実際に悪用されている脆弱性」の一覧。ここに載ったら最優先で更新します。</dd></div><div><dt>セキュリティリリース</dt><dd>脆弱性の修正を目的に出る更新版。機能追加の更新とは別に出ることがあります。</dd></div><div><dt>LTS / EOL</dt><dd>LTS は長期サポート版、EOL はサポート終了。EOL の版にはセキュリティ修正が出ません。</dd></div><div><dt>XSS</dt><dd>画面に悪意のあるスクリプトを埋め込む攻撃。本プラグインは表示する文字をすべてエスケープしています。</dd></div><div><dt>CSRF</dt><dd>ログイン中の人に、別のサイトから気づかないうちに操作をさせる攻撃。nonce で防ぎます。</dd></div><div><dt>RCE</dt><dd>遠隔コード実行。サーバー上で攻撃者のプログラムを動かされる、最も深刻な種類の脆弱性。</dd></div><div><dt>nonce</dt><dd>ページごとに発行される使い捨ての合言葉。正規の画面からの操作かを確認します。</dd></div><div><dt>ケーパビリティ</dt><dd>WordPress の細かい権限。役割（管理者など）にまとめて割り当てます。</dd></div><div><dt>HMAC</dt><dd>秘密の鍵を使って作る指紋（ハッシュ）。鍵を知らない人は同じ指紋を作れません。</dd></div><div><dt>マスク</dt><dd>個人情報を伏せ字に置き換えて表示すること。</dd></div><div><dt>監査ログ</dt><dd>誰が・いつ・何を見たかの記録。後から確認できるようにします。</dd></div><div><dt>HTTP/2・逆引き DNS</dt><dd>HTTP/2 は新しい通信方式、逆引き DNS は IP アドレスからホスト名を調べる処理。Apache の重大 CVE はこの2つを併用した場合のみ。</dd></div><div><dt>TLS</dt><dd>HTTPS の暗号化のしくみ。OpenSSL が担当します。</dd></div><div><dt>Dice 係数</dt><dd>2つの文字列がどれだけ似ているかを 0〜1 で表す値。2文字ずつの組の重なりで計算します。</dd></div></dl>
-  </section>
-  <footer>
-    バージョンはローカルラボ（Docker）のものです。CVE 番号と修正版は 2026-12-25 に各公式ページで確認しました（AI Engine は wordpress.org の変更履歴）。
-    重要度の点数はサイトによって異なる場合があります。ソースコードの行番号はコミット <code>767f964</code> 時点のものです。AI を利用して作成。
-  </footer>
+</details></section>
+  <section id="ja-upkeep"><h2>最新の状態を保つ</h2><p class="intro">脆弱性は毎月のように見つかります。次の手順で確認します。</p><ol class="steps"><li><b>月に1回</b>、下の公式ページで新しいセキュリティリリースがないか確認する。</li><li><b>CISA KEV に載った（実際に悪用されている）もの</b>は、その日のうちに確認する。</li><li>更新は<b>まずラボ</b>に入れ、自動テスト（ダッシュボード・ポップアップ・IP 表示など）を実行する。</li><li>テストが通ったら、<b>承認を得て</b>本番に入れる。</li><li>このページの「ラボのバージョン」と「確認日」を更新する（docs-src/tech-content.json）。</li></ol><ul class="src"><li><a href="https://wordpress.org/news/category/security/">WordPress</a></li><li><a href="https://wordpress.org/plugins/ai-engine/#developers">AI Engine</a></li><li><a href="https://www.php.net/supported-versions.php">PHP</a></li><li><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Apache</a></li><li><a href="https://openssl-library.org/news/vulnerabilities-3.5/">OpenSSL</a></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li></ul></section>
+  <section id="ja-glossary"><h2>用語集</h2><p class="intro">このページに出てくる技術用語の意味です。</p><dl class="gl"><div><dt>CVE</dt><dd>公開された脆弱性につけられる世界共通の番号（例 CVE-2026-119977）。</dd></div><div><dt>CVSS</dt><dd>脆弱性の深刻さを 0〜10 で表す点数。9.0 以上が「重大」。サイトによって点数が違うことがあります。</dd></div><div><dt>CISA KEV</dt><dd>米国 CISA が公開する「実際に悪用されている脆弱性」の一覧。ここに載ったら最優先で更新します。</dd></div><div><dt>セキュリティリリース</dt><dd>脆弱性の修正を目的に出る更新版。機能追加の更新とは別に出ることがあります。</dd></div><div><dt>LTS / EOL</dt><dd>LTS は長期サポート版、EOL はサポート終了。EOL の版にはセキュリティ修正が出ません。</dd></div><div><dt>XSS</dt><dd>画面に悪意のあるスクリプトを埋め込む攻撃。本プラグインは表示する文字をすべてエスケープしています。</dd></div><div><dt>CSRF</dt><dd>ログイン中の人に、別のサイトから気づかないうちに操作をさせる攻撃。nonce で防ぎます。</dd></div><div><dt>RCE</dt><dd>遠隔コード実行。サーバー上で攻撃者のプログラムを動かされる、最も深刻な種類の脆弱性。</dd></div><div><dt>nonce</dt><dd>ページごとに発行される使い捨ての合言葉。正規の画面からの操作かを確認します。</dd></div><div><dt>ケーパビリティ</dt><dd>WordPress の細かい権限。役割（管理者など）にまとめて割り当てます。</dd></div><div><dt>HMAC</dt><dd>秘密の鍵を使って作る指紋（ハッシュ）。鍵を知らない人は同じ指紋を作れません。</dd></div><div><dt>マスク</dt><dd>個人情報を伏せ字に置き換えて表示すること。</dd></div><div><dt>監査ログ</dt><dd>誰が・いつ・何を見たかの記録。後から確認できるようにします。</dd></div><div><dt>HTTP/2・逆引き DNS</dt><dd>HTTP/2 は新しい通信方式、逆引き DNS は IP アドレスからホスト名を調べる処理。Apache の重大 CVE はこの2つを併用した場合のみ。</dd></div><div><dt>TLS</dt><dd>HTTPS の暗号化のしくみ。OpenSSL が担当します。</dd></div><div><dt>Dice 係数</dt><dd>2つの文字列がどれだけ似ているかを 0〜1 で表す値。2文字ずつの組の重なりで計算します。</dd></div></dl></section>
+  <footer>バージョンはローカルラボ（Docker）のものです。CVE 番号と修正版は 2026-12-25 に各公式ページで確認しました（AI Engine は wordpress.org の変更履歴）。重要度の点数はサイトによって異なる場合があります。ソースコードの行番号はコミット <code>767f964</code> 時点のものです。AI を利用して作成。</footer>
 </main>
+</div>
+
+<div data-lang="en" lang="en">
+<header class="hero"><div class="wrap">
+  <button type="button" class="lang" data-switch="ja">日本語</button>
+  <p class="kicker">AI Support Dashboard v0.9.8 · checked 2026-12-25 · local lab</p>
+  <h1>Technology and security</h1>
+  <p class="lead">What the system runs on, whether each part is up to date, and how it is protected — on one page. Click any item for the technical meaning, vulnerabilities and source code.</p>
+  <div class="strip"><a class="tile t-ok" href="#en-c-wordpress"><span>WordPress</span><b>Current</b></a><a class="tile t-up" href="#en-c-aiengine"><span>AI Engine Pro</span><b>Update</b></a><a class="tile t-up" href="#en-c-php"><span>PHP</span><b>Update</b></a><a class="tile t-up" href="#en-c-apache"><span>Apache HTTP Server</span><b>Update</b></a><a class="tile t-low" href="#en-c-openssl"><span>OpenSSL</span><b>Low</b></a><a class="tile t-ok" href="#en-c-mysql"><span>MySQL</span><b>Current</b></a><a class="tile t-info" href="#en-c-docker"><span>Docker</span><b>Info</b></a><a class="tile t-info" href="#en-c-apis"><span>External services</span><b>Info</b></a><a class="tile t-ok" href="#en-c-plugin"><span>This plugin</span><b>Current</b></a></div>
+  <p class="summary-line">Update <b>3</b> · Low <b>1</b> · Current <b>3</b> — &quot;Update&quot; means the lab version is behind. The company environment must be checked separately.</p>
+</div></header>
+<div class="bar"><div class="wrap">
+  <nav aria-label="Technology and security"><a href="#en-overview">Overview</a><a href="#en-stack">Stack</a><a href="#en-safety">Safety</a><a href="#en-upkeep">Staying current</a><a href="#en-glossary">Glossary</a></nav>
+  <div class="tools"><button type="button" data-all="1">Open all</button><button type="button" data-all="0">Close all</button><button type="button" class="lang" data-switch="ja">日本語</button></div>
+</div></div>
+<main class="wrap">
+  <section id="en-overview"><h2>How it fits together</h2><p class="intro">Where a customer&#x27;s question goes, and where the dashboard reads its data from.</p><div class="flow"><div class="row"><b>User&#x27;s browser</b><span>Asks the site&#x27;s chatbot (customers without signing in, staff signed in)</span></div><div class="row"><b>WordPress</b><span>The site, running on Apache and PHP. Data is stored in MySQL</span></div><div class="row"><b>AI Engine Pro</b><span>Sends the question to OpenAI and returns the answer; searches knowledge in Pinecone; saves chats in Discussions and API use in Insights</span></div><div class="row"><b>This plugin</b><span><b>Only reads</b> the data above, summarises it and shows it in the admin screens. Its only outbound calls are ECB (exchange rate) and Pinecone (usage)</span></div></div></section>
+  <section id="en-stack"><h2>Technology and versions</h2><p class="intro">Red needs an update, amber is a non-urgent update, green is current. Click for the technical explanation and vulnerability details.</p>
+<details class="item" id="en-c-wordpress" data-st="ok">
+  <summary>
+    <span class="nm"><b>WordPress</b><small>Base of the site and admin screens</small></span>
+    <span class="vr"><span class="vl">Lab</span> 7.2<br><span class="vl">Latest</span> 7.2 (2026-12-08)</span>
+    <span class="badge b-ok">Current</span>
+  </summary>
+  <div class="more">
+    <h4>Technically</h4><p>A content management system (CMS) written in PHP. It provides sign-in, users and permissions (roles and capabilities), admin menus, plugin loading, and <code>$wpdb</code> for database access.</p>
+    <h4>How this system uses it</h4><p>The dashboard runs as a WordPress plugin. Its screens are added to the admin menu, and every action checks permission with <code>current_user_can()</code> and a nonce with <code>check_admin_referer()</code> / <code>check_ajax_referer()</code>.</p>
+    <h4>Vulnerabilities and fixes</h4><div class="tbl" tabindex="0" role="region" aria-label="WordPress"><table><thead><tr><th>ID / version</th><th>What</th><th>Fix</th></tr></thead><tbody><tr><th scope="row">CVE-2026-119977</th><td>Remote code execution through a race during updates (CVSS 8.1). Listed in CISA KEV — actively exploited.</td><td>Fixed in 7.1.4; 7.2 includes the fix.</td></tr></tbody></table></div>
+    <h4>How to update</h4><p>Admin → Dashboard → Updates. Keep automatic minor updates (7.2.x) switched on.</p>
+    <ul class="lk"><li><a href="https://wordpress.org/news/category/security/">WordPress security news</a></li></ul>
+  </div>
+</details>
+<details class="item" id="en-c-aiengine" data-st="up">
+  <summary>
+    <span class="nm"><b>AI Engine Pro (Meow Apps)</b><small>The chatbot itself; stores chats</small></span>
+    <span class="vr"><span class="vl">Lab</span> 4.0.0<br><span class="vl">Latest</span> 4.0.4 (2026-12-22)</span>
+    <span class="badge b-up">Update</span>
+  </summary>
+  <div class="more">
+    <h4>Technically</h4><p>An AI plugin for WordPress. It shows the chatbot, sends questions to APIs such as OpenAI and returns the answers. Chats are saved in <b>Discussions</b> (table <code>wp_mwai_chats</code>) and API usage in <b>Insights</b>.</p>
+    <h4>How this system uses it</h4><p>The dashboard <b>only reads</b> AI Engine&#x27;s tables and never writes to them. Frequent and unanswered questions, the conversation pop-up and customer/staff use all come from Discussions. Failed questions are not saved there, so failure counts come from the plugin&#x27;s own collector.</p>
+    <h4>Vulnerabilities and fixes</h4><div class="tbl" tabindex="0" role="region" aria-label="AI Engine Pro (Meow Apps)"><table><thead><tr><th>ID / version</th><th>What</th><th>Fix</th></tr></thead><tbody><tr><th scope="row">4.0.2 (12-15)</th><td>A visitor could change the chatbot&#x27;s instructions or model with a crafted search (classic themes). Reported via Patchstack.</td><td>Fixed in 4.0.2+</td></tr><tr><th scope="row">4.0.3 (12-17)</th><td>Chatbot shortcode hardening. Reported via Patchstack.</td><td>Fixed in 4.0.3+</td></tr><tr><th scope="row">2026 trend</th><td>Many CVEs for XSS (script injection) and missing permission checks, mostly in 3.9.x and earlier.</td><td>Always run the latest version</td></tr></tbody></table></div>
+    <h4>How to update</h4><p>Update the lab to 4.0.4 → run the automated tests → production after approval. The Pro version updates from its license screen.</p>
+    <ul class="lk"><li><a href="https://wordpress.org/plugins/ai-engine/#developers">Changelog (wordpress.org)</a></li></ul>
+  </div>
+</details>
+<details class="item" id="en-c-php" data-st="up">
+  <summary>
+    <span class="nm"><b>PHP</b><small>Server-side language</small></span>
+    <span class="vr"><span class="vl">Lab</span> 8.3.37<br><span class="vl">Latest</span> 8.3.38 (2026-12-17)</span>
+    <span class="badge b-up">Update</span>
+  </summary>
+  <div class="more">
+    <h4>Technically</h4><p>The language WordPress and the plugin run on. Each version has a support end date; after it, no security fixes are released.</p>
+    <h4>How this system uses it</h4><p>The plugin needs PHP 8.1+, but 8.1 is end-of-life and 8.2 ends on 2026-12-31. <b>Run 8.3 or later</b> (8.3 security support lasts until 2027-12-31).</p>
+    <h4>Vulnerabilities and fixes</h4><div class="tbl" tabindex="0" role="region" aria-label="PHP"><table><thead><tr><th>ID / version</th><th>What</th><th>Fix</th></tr></thead><tbody><tr><th scope="row">2026-12-17 release</th><td>A coordinated security release with important fixes for all supported branches.</td><td>Fixed in 8.3.38 / 8.4.29 / 8.2.37</td></tr></tbody></table></div>
+    <h4>How to update</h4><p>With Docker, pull the <code>wordpress:apache</code> image again and restart. On a server, update the OS packages.</p>
+    <ul class="lk"><li><a href="https://www.php.net/">php.net</a></li><li><a href="https://www.php.net/supported-versions.php">Supported versions</a></li></ul>
+  </div>
+</details>
+<details class="item" id="en-c-apache" data-st="up">
+  <summary>
+    <span class="nm"><b>Apache HTTP Server</b><small>Web server</small></span>
+    <span class="vr"><span class="vl">Lab</span> 2.4.71<br><span class="vl">Latest</span> 2.4.72 (2026-12-09)</span>
+    <span class="badge b-up">Update</span>
+  </summary>
+  <div class="more">
+    <h4>Technically</h4><p>Receives HTTP requests from browsers and passes them to PHP. Features such as HTTP/2 and SSL are added as modules.</p>
+    <h4>How this system uses it</h4><p>The lab loads no HTTP/2 or SSL modules and has <code>HostnameLookups Off</code> (no reverse DNS), so the critical and important CVEs below do not apply directly to the lab. The company environment may be configured differently.</p>
+    <h4>Vulnerabilities and fixes</h4><div class="tbl" tabindex="0" role="region" aria-label="Apache HTTP Server"><table><thead><tr><th>ID / version</th><th>What</th><th>Fix</th></tr></thead><tbody><tr><th scope="row">CVE-2026-137827 (critical)</th><td>mod_http2: possible remote code execution when HTTP/2 is used with reverse DNS. Affects 2.4.17–2.4.71.</td><td>Fixed in 2.4.72</td></tr><tr><th scope="row">CVE-2026-121991 (important)</th><td>mod_ssl: client certificate checks can be bypassed in some cases.</td><td>Fixed in 2.4.72</td></tr><tr><th scope="row">CVE-2026-130807 and others (important)</th><td>Memory bugs in mod_ssl / mod_http2 causing crashes (DoS) and more.</td><td>Fixed in 2.4.72</td></tr></tbody></table></div>
+    <h4>How to update</h4><p>Updated together with the Docker image. On a standalone server, update the OS packages.</p>
+    <ul class="lk"><li><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Apache 2.4 vulnerabilities</a></li></ul>
+  </div>
+</details>
+<details class="item" id="en-c-openssl" data-st="low">
+  <summary>
+    <span class="nm"><b>OpenSSL</b><small>Encryption library</small></span>
+    <span class="vr"><span class="vl">Lab</span> 3.5.9<br><span class="vl">Latest</span> 3.5.11 (2026-12-22)</span>
+    <span class="badge b-low">Low</span>
+  </summary>
+  <div class="more">
+    <h4>Technically</h4><p>The library behind HTTPS (TLS) encryption, used when PHP connects to OpenAI, Pinecone and the ECB.</p>
+    <h4>How this system uses it</h4><p>All pending fixes for the lab are Low severity (AES-SIV, DTLS, RFC 3779 handling). Not urgent — update with the next OS image.</p>
+    <h4>Vulnerabilities and fixes</h4><div class="tbl" tabindex="0" role="region" aria-label="OpenSSL"><table><thead><tr><th>ID / version</th><th>What</th><th>Fix</th></tr></thead><tbody><tr><th scope="row">3.5.10 (12-01)</th><td>AES-SIV ignored associated data after the plaintext, and others (Low).</td><td>Fixed in 3.5.10</td></tr><tr><th scope="row">3.5.11 (12-22)</th><td>Excessive DTLS memory allocation; RFC 3779 verification cost (Low).</td><td>Fixed in 3.5.11</td></tr></tbody></table></div>
+    <h4>How to update</h4><p>Updated with the OS (Docker image).</p>
+    <ul class="lk"><li><a href="https://openssl-library.org/news/vulnerabilities-3.5/">OpenSSL 3.5 vulnerabilities</a></li></ul>
+  </div>
+</details>
+<details class="item" id="en-c-mysql" data-st="ok">
+  <summary>
+    <span class="nm"><b>MySQL</b><small>Database</small></span>
+    <span class="vr"><span class="vl">Lab</span> 8.4.13 LTS<br><span class="vl">Latest</span> 8.4.13 (2026-10)</span>
+    <span class="badge b-ok">Current</span>
+  </summary>
+  <div class="more">
+    <h4>Technically</h4><p>The database for WordPress, AI Engine and the plugin. 8.4 is a long-term support (LTS) release.</p>
+    <h4>How this system uses it</h4><p>The plugin keeps its collector data and audit log in its own tables (starting with <code>aisd_</code>) and only reads AI Engine&#x27;s tables.</p>
+    <h4>Vulnerabilities and fixes</h4><div class="tbl" tabindex="0" role="region" aria-label="MySQL"><table><thead><tr><th>ID / version</th><th>What</th><th>Fix</th></tr></thead><tbody><tr><th scope="row">Oracle CPU 2026-10</th><td>Quarterly patch for 8.4.0–8.4.12.</td><td>Fixed in 8.4.13</td></tr></tbody></table></div>
+    <h4>How to update</h4><p>Update with Oracle&#x27;s quarterly patches (Jan, Apr, Jul, Oct). 8.4 LTS is supported until April 2032.</p>
+    
+  </div>
+</details>
+<details class="item" id="en-c-docker" data-st="info">
+  <summary>
+    <span class="nm"><b>Docker (lab)</b><small>Test environment</small></span>
+    <span class="vr"><span class="vl">Lab</span> wordpress:apache / mysql:8.4<br><span class="vl">Latest</span> —</span>
+    <span class="badge b-info">Info</span>
+  </summary>
+  <div class="more">
+    <h4>Technically</h4><p>Runs apps inside isolated containers. PHP, Apache and OpenSSL come inside the image.</p>
+    <h4>How this system uses it</h4><p>The lab runs three containers — WordPress, MySQL and a mock API — on this PC only, not exposed to the internet.</p>
+    
+    <h4>How to update</h4><p>Pull fresh images with <code>docker compose pull</code> and restart. Verify in the lab before production.</p>
+    
+  </div>
+</details>
+<details class="item" id="en-c-apis" data-st="info">
+  <summary>
+    <span class="nm"><b>External services</b><small>OpenAI / Pinecone / ECB</small></span>
+    <span class="vr"><span class="vl">Lab</span> —<br><span class="vl">Latest</span> —</span>
+    <span class="badge b-info">Info</span>
+  </summary>
+  <div class="more">
+    <h4>Technically</h4><p>OpenAI generates answers, Pinecone provides knowledge search (vector search), and the ECB (European Central Bank) provides the yen exchange rate.</p>
+    <h4>How this system uses it</h4><p>The OpenAI and Pinecone API keys live in AI Engine&#x27;s settings. The plugin itself only calls the ECB rate API and reads Pinecone usage. If a key may have leaked, reissue it at the service.</p>
+    
+    <h4>How to update</h4><p>Rotate keys regularly and delete unused ones.</p>
+    
+  </div>
+</details>
+<details class="item" id="en-c-plugin" data-st="ok">
+  <summary>
+    <span class="nm"><b>This plugin (AI Support Dashboard)</b><small>Admin dashboard</small></span>
+    <span class="vr"><span class="vl">Lab</span> 0.9.8<br><span class="vl">Latest</span> 0.9.8</span>
+    <span class="badge b-ok">Current</span>
+  </summary>
+  <div class="more">
+    <h4>Technically</h4><p>Written in PHP with plain JavaScript and CSS — no external libraries, no Composer or npm dependencies.</p>
+    <h4>How this system uses it</h4><p>With no dependencies, there is little risk of inheriting vulnerabilities from other people&#x27;s libraries (supply-chain risk).</p>
+    
+    <h4>How to update</h4><p>Download the latest ZIP from GitHub Releases and upload it on the WordPress Plugins screen.</p>
+    <ul class="lk"><li><a href="https://github.com/SabStha/ai-support-dashboard">Source code (GitHub)</a></li><li><a href="https://github.com/SabStha/ai-support-dashboard/releases">Releases</a></li></ul>
+  </div>
+</details></section>
+  <section id="en-safety"><h2>Safety features (with source code)</h2><p class="intro">Protections built into the plugin. Open one to see the explanation and the real code, with a link to the exact lines on GitHub.</p>
+<details class="item feat" id="en-f-mask">
+  <summary><span class="nm"><b>Personal data masking</b><small>Emails, phone and card numbers, passwords and keys are masked on the server before reaching the browser.</small></span><span class="open-hint">How it works + code</span></summary>
+  <div class="more"><h4>Technically</h4><p>Regular expressions (text patterns) find personal or secret data and replace it with markers such as <code>[REDACTED_EMAIL]</code>, shown on screen as grey labels like &quot;email (hidden)&quot;. The original text never reaches the browser.</p><figure class="code"><figcaption><span>Masks secrets, emails and more</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/privacy.php#L41-L89">Open includes/privacy.php lines 41–89 on GitHub</a></figcaption><pre><code>function aisd_redact_sensitive_text($text, $redact_ipv4 = null) {
+    $s = (string)$text;
+    if ($s === &#x27;&#x27;) {
+        return &#x27;&#x27;;
+    }
+    $do_ipv4 = ($redact_ipv4 !== null) ? (bool)$redact_ipv4 : (bool)get_option(&#x27;aisd_redact_ipv4&#x27;, 1);
+
+    // 1. PEM private keys / certificates
+    $s = preg_replace(
+        &#x27;/-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----/i&#x27;,
+        &#x27;[REDACTED_PRIVATE_KEY]&#x27;,
+        $s
+    );
+
+    // 2. Bearer / Authorization tokens &amp; JWTs
+    $s = preg_replace(&#x27;/\bBearer\s+[A-Za-z0-9._~+\/-]{16,}=*/i&#x27;, &#x27;Bearer [REDACTED_TOKEN]&#x27;, $s);
+    $s = preg_replace(&#x27;/\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/&#x27;, &#x27;[REDACTED_JWT]&#x27;, $s);
+
+    // 3. Common provider API keys &amp; secrets (OpenAI, AWS, GitHub, Slack, Google, Stripe)
+    $s = preg_replace(&#x27;/\bsk-(?:proj-|live-|test-)?[A-Za-z0-9_-]{16,}\b/&#x27;, &#x27;[REDACTED_API_KEY]&#x27;, $s);
+    $s = preg_replace(&#x27;/\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/&#x27;, &#x27;[REDACTED_AWS_KEY]&#x27;, $s);
+    $s = preg_replace(&#x27;/\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b/&#x27;, &#x27;[REDACTED_TOKEN]&#x27;, $s);
+    $s = preg_replace(&#x27;/\bxox[baprs]-[A-Za-z0-9-]{16,}\b/&#x27;, &#x27;[REDACTED_TOKEN]&#x27;, $s);
+    $s = preg_replace(&#x27;/\bAIza[0-9A-Za-z_-]{30,}\b/&#x27;, &#x27;[REDACTED_API_KEY]&#x27;, $s);
+
+    // 4. Generic key/password/secret assignment patterns (e.g. password=..., api_key: ..., token=...)
+    $s = preg_replace(
+        &#x27;/\b(password|passwd|pwd|api[_-]?key|secret|access[_-]?token|private[_-]?key|license[_-]?key)\s*([:=])\s*[\&#x27;&quot;]?([^\s\&#x27;&quot;,;]{6,})[\&#x27;&quot;]?/i&#x27;,
+        &#x27;$1$2[REDACTED_SECRET]&#x27;,
+        $s
+    );
+
+    // 5. Email addresses
+    $s = preg_replace(&#x27;/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/&#x27;, &#x27;[REDACTED_EMAIL]&#x27;, $s);
+
+    // 6. Payment card numbers (Luhn-validated 13-19 digits with optional spaces/hyphens)
+    $s = preg_replace_callback(&#x27;/\b(?:\d[ -]*?){13,19}\b/&#x27;, function ($m) {
+        return aisd_luhn_check($m[0]) ? &#x27;[REDACTED_CARD]&#x27; : $m[0];
+    }, $s);
+
+// … (continued on GitHub)</code></pre></figure><figure class="code"><figcaption><span>Also masks phone numbers and trims long text</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/account-history.php#L23-L32">Open includes/account-history.php lines 23–32 on GitHub</a></figcaption><pre><code>public static function mask(string $text): string {
+    $s = aisd_redact_sensitive_text($text);
+    // Phone numbers (JP style with hyphens, or 10–11 digit mobiles/landlines starting with 0, and +81 forms).
+    $s = preg_replace(&#x27;/(?&lt;![\d-])(?:\+81[ -]?|0)\d{1,4}[ -]\d{1,4}[ -]\d{3,4}(?![\d-])/&#x27;, &#x27;[REDACTED_PHONE]&#x27;, $s);
+    $s = preg_replace(&#x27;/(?&lt;!\d)0[5789]0\d{8}(?!\d)/&#x27;, &#x27;[REDACTED_PHONE]&#x27;, $s);
+    if (function_exists(&#x27;mb_strlen&#x27;) &amp;&amp; mb_strlen($s, &#x27;UTF-8&#x27;) &gt; self::MAX_TEXT) {
+        $s = mb_substr($s, 0, self::MAX_TEXT, &#x27;UTF-8&#x27;) . &#x27; [TRUNCATED]&#x27;;
+    }
+    return $s;
+}</code></pre></figure></div>
+</details>
+<details class="item feat" id="en-f-perm">
+  <summary><span class="nm"><b>Permission and nonce checks</b><small>Only permitted users can view chats, and every action is checked to be a genuine request.</small></span><span class="open-hint">How it works + code</span></summary>
+  <div class="more"><h4>Technically</h4><p>A <b>capability</b> is a fine-grained WordPress permission (e.g. <code>aisd_view_conversations</code>). A <b>nonce</b> is a one-time token issued per page; it blocks requests forged from other sites (CSRF).</p><figure class="code"><figcaption><span>Pop-up entry point: permission → nonce → input check → audit log</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/account-history.php#L96-L120">Open includes/account-history.php lines 96–120 on GitHub</a></figcaption><pre><code>public static function ajax_question(): void {
+    if (!self::can_view_question()) {
+        aisd_audit_log(&#x27;native_denied&#x27;);
+        wp_send_json_error([&#x27;message&#x27; =&gt; &#x27;権限がありません。&#x27;], 403);
+    }
+    check_ajax_referer(&#x27;aisd_account_history&#x27;, &#x27;nonce&#x27;);
+    // One or more question fingerprints (similar wordings grouped by partial match), at most 50.
+    $raw = isset($_POST[&#x27;hashes&#x27;]) &amp;&amp; is_string($_POST[&#x27;hashes&#x27;]) &amp;&amp; strlen($_POST[&#x27;hashes&#x27;]) &lt;= 3300 ? wp_unslash($_POST[&#x27;hashes&#x27;]) : &#x27;&#x27;;
+    $list = array_values(array_unique(array_filter(explode(&#x27;,&#x27;, $raw), &#x27;strlen&#x27;)));
+    if (!$list || count($list) &gt; 50) wp_send_json_error([&#x27;message&#x27; =&gt; &#x27;質問を指定してください。&#x27;], 400);
+    foreach ($list as $h) if (!preg_match(&#x27;/^[a-f0-9]{64}$/D&#x27;, $h)) wp_send_json_error([&#x27;message&#x27; =&gt; &#x27;質問を指定してください。&#x27;], 400);
+    $hash = implode(&#x27;,&#x27;, $list);
+    try {
+        $win = aisd_compute_period_window(&#x27;custom&#x27;, null, aisd_native_input(&#x27;start&#x27;), aisd_native_input(&#x27;end&#x27;));
+    } catch (Throwable $e) {
+        wp_send_json_error([&#x27;message&#x27; =&gt; &#x27;期間が正しくありません。&#x27;], 400);
+    }
+    try {
+        $table = AISD_Native::table(&#x27;chats&#x27;);
+        AISD_Native::audit(&#x27;aisd_question_history&#x27;, substr($hash, 0, 64));
+        wp_send_json_success(self::read($table, $win, &#x27;&#x27;, &#x27;&#x27;, $hash));
+    } catch (Throwable $e) {
+        wp_send_json_error([&#x27;message&#x27; =&gt; &#x27;取得不可 · システム設定で Discussions の連携許可をご確認ください。&#x27;], 409);
+    }
+}</code></pre></figure></div>
+</details>
+<details class="item feat" id="en-f-ip">
+  <summary><span class="nm"><b>IP address display</b><small>Shown partly hidden (e.g. 192.168.80.xxx). The full address appears only when an admin clicks, and that is logged.</small></span><span class="open-hint">How it works + code</span></summary>
+  <div class="more"><h4>Technically</h4><p>List responses contain only the masked IP. A click calls a separate API (<code>aisd_conversation_ip</code>) that checks admin rights and the nonce, writes the audit log, and only then returns that one IP.</p><figure class="code"><figcaption><span>Masks part of the IP</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/account-history.php#L58-L64">Open includes/account-history.php lines 58–64 on GitHub</a></figcaption><pre><code>public static function partial_ip(?string $ip): string {
+    $ip = trim((string)$ip);
+    if ($ip === &#x27;&#x27; || !filter_var($ip, FILTER_VALIDATE_IP)) return &#x27;&#x27;;
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) return preg_replace(&#x27;/\.\d+$/&#x27;, &#x27;.xxx&#x27;, $ip);
+    $parts = explode(&#x27;:&#x27;, $ip);
+    return $parts[0] . &#x27;:&#x27; . ($parts[1] ?? &#x27;&#x27;) . &#x27;:xxxx&#x27;;
+}</code></pre></figure><figure class="code"><figcaption><span>On click: admins only, logged, returns the full IP</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/account-history.php#L71-L89">Open includes/account-history.php lines 71–89 on GitHub</a></figcaption><pre><code>public static function ajax_ip(): void {
+    if (!self::can_reveal_ip()) {
+        aisd_audit_log(&#x27;native_denied&#x27;);
+        wp_send_json_error([&#x27;message&#x27; =&gt; &#x27;IP アドレスの表示は管理者のみです。&#x27;], 403);
+    }
+    check_ajax_referer(&#x27;aisd_account_history&#x27;, &#x27;nonce&#x27;);
+    $id = aisd_native_input(&#x27;id&#x27;);
+    if (!preg_match(&#x27;/^[1-9][0-9]{0,18}$/D&#x27;, $id)) wp_send_json_error([&#x27;message&#x27; =&gt; &#x27;会話を指定してください。&#x27;], 400);
+    try {
+        $table = AISD_Native::table(&#x27;chats&#x27;);
+        $rows = AISD_Native::rows(&#x27;SELECT ip FROM `&#x27; . $table . &#x27;` WHERE id=&#x27; . (int)$id . &#x27; LIMIT 1&#x27;);
+        if (!$rows) wp_send_json_error([&#x27;message&#x27; =&gt; &#x27;会話が見つかりません。&#x27;], 404);
+        AISD_Native::audit(&#x27;aisd_ip_reveal&#x27;, $id);
+        $ip = trim((string)($rows[0][&#x27;ip&#x27;] ?? &#x27;&#x27;));
+        wp_send_json_success([&#x27;ip&#x27; =&gt; filter_var($ip, FILTER_VALIDATE_IP) ? $ip : &#x27;&#x27;]);
+    } catch (Throwable $e) {
+        wp_send_json_error([&#x27;message&#x27; =&gt; &#x27;取得不可&#x27;], 409);
+    }
+}</code></pre></figure></div>
+</details>
+<details class="item feat" id="en-f-audit">
+  <summary><span class="nm"><b>Audit log</b><small>Records who viewed chats or revealed an IP, and when.</small></span><span class="open-hint">How it works + code</span></summary>
+  <div class="more"><h4>Technically</h4><p>The audit log is stored in the plugin&#x27;s own table. Target IDs are transformed with HMAC first, so chat IDs cannot be read from the log. If the log cannot be written, viewing stops (no view without a record).</p><figure class="code"><figcaption><span>Stops with an exception if logging fails</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/native-source.php#L60-L63">Open includes/native-source.php lines 60–63 on GitHub</a></figcaption><pre><code>public static function audit(string $event, string $id=&#x27;&#x27;): void {
+    $target = $id === &#x27;&#x27; ? &#x27;&#x27; : hash_hmac(&#x27;sha256&#x27;,&#x27;native:&#x27;.$id,aisd_hmac_secret() ?? &#x27;&#x27;);
+    if (aisd_audit_log(&#x27;native_&#x27;.$event,&#x27;native&#x27;,$target) !== 1) throw new RuntimeException(&#x27;監査記録不可&#x27;);
+}</code></pre></figure></div>
+</details>
+<details class="item feat" id="en-f-hmac">
+  <summary><span class="nm"><b>HMAC (matching questions)</b><small>Questions are compared by a cryptographic fingerprint, not by their text.</small></span><span class="open-hint">How it works + code</span></summary>
+  <div class="more"><h4>Technically</h4><p><b>HMAC</b> makes a fingerprint (hash) of text using a secret key. The key (<code>AISD_HMAC_SECRET</code>) is in wp-config.php; without it, chat data is not read. Wording is normalised first (full/half width, spaces, trailing &quot;?&quot;).</p><figure class="code"><figcaption><span>Normalises the wording</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/native-source.php#L146-L153">Open includes/native-source.php lines 146–153 on GitHub</a></figcaption><pre><code>public static function normalized(string $text): string {
+    if (function_exists(&#x27;mb_convert_kana&#x27;)) $text=mb_convert_kana($text,&#x27;asKV&#x27;,&#x27;UTF-8&#x27;);
+    else {
+        $text=preg_replace_callback(&#x27;/[！-～]/u&#x27;,static fn($m)=&gt;html_entity_decode(&#x27;&amp;#&#x27;.((ord($m[0][1])&amp;63)*64+(ord($m[0][2])&amp;63)-3808).&#x27;;&#x27;,ENT_NOQUOTES,&#x27;UTF-8&#x27;),$text);
+    }
+    $normalized=preg_replace(&#x27;/[?？。]+$/u&#x27;,&#x27;&#x27;,trim(preg_replace(&#x27;/[\s　]+/u&#x27;,&#x27; &#x27;,$text)));
+    return $normalized!==&#x27;&#x27; ? $normalized : $text;
+}</code></pre></figure><figure class="code"><figcaption><span>Makes the fingerprint</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/native-source.php#L171-L173">Open includes/native-source.php lines 171–173 on GitHub</a></figcaption><pre><code>public static function fingerprint(string $text): string {
+    return hash_hmac(&#x27;sha256&#x27;,&#x27;faq:&#x27;.self::normalized($text),aisd_hmac_secret());
+}</code></pre></figure></div>
+</details>
+<details class="item feat" id="en-f-fallback">
+  <summary><span class="nm"><b>Detecting unanswered questions</b><small>If the AI&#x27;s answer contains a phrase such as &quot;I cannot answer&quot;, the question counts as unanswered.</small></span><span class="open-hint">How it works + code</span></summary>
+  <div class="more"><h4>Technically</h4><p>The phrase list is editable in Analysis options. With <b>partial match</b>, spaces, symbols and full/half width are ignored, and a continuous piece of at least half the phrase (6+ characters) counts as a match.</p><figure class="code"><figcaption><span>Cannot-answer detection (exact → partial)</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/effectiveness.php#L20-L33">Open includes/effectiveness.php lines 20–33 on GitHub</a></figcaption><pre><code>function is_fallback(string $reply): bool {
+    foreach($this-&gt;rules as $term) if(stripos($reply,$term)!==false) return true;
+    if(!$this-&gt;partial) return false;
+    $text=AISD_Native::loose($reply);
+    if($text===&#x27;&#x27;) return false;
+    foreach($this-&gt;loose as $term){
+        if(str_contains($text,$term)) return true;
+        $len=mb_strlen($term,&#x27;UTF-8&#x27;);
+        $k=max(6,(int)ceil($len/2));
+        if($len&lt;$k) continue;
+        for($i=0;$i+$k&lt;=$len;$i++) if(str_contains($text,mb_substr($term,$i,$k,&#x27;UTF-8&#x27;))) return true;
+    }
+    return false;
+}</code></pre></figure></div>
+</details>
+<details class="item feat" id="en-f-merge">
+  <summary><span class="nm"><b>Grouping similar questions (partial match)</b><small>Counts &quot;How many days does LSC keep logs?&quot; and &quot;LSC log days?&quot; as one question.</small></span><span class="open-hint">How it works + code</span></summary>
+  <div class="more"><h4>Technically</h4><p>Two questions are the same if the shorter is contained in the longer and is at least half its length, or if their two-character overlap (Dice coefficient) is 75%+. Only the 800 largest groups are compared, to keep it fast.</p><figure class="code"><figcaption><span>Merges groups of similar questions</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/native-discussions.php#L144-L176">Open includes/native-discussions.php lines 144–176 on GitHub</a></figcaption><pre><code>function aisd_merge_similar(array $items,string $key,array $sum): array {
+    uasort($items,fn($a,$b)=&gt;$b[$key]&lt;=&gt;$a[$key]);
+    $pool=array_slice($items,0,800,true);
+    $rest=array_slice($items,800,null,true);
+    $roots=[];
+    foreach ($pool as $hash=&gt;$item) {
+        $l=$item[&#x27;loose&#x27;] ?? &#x27;&#x27;;
+        $len=mb_strlen($l,&#x27;UTF-8&#x27;);
+        $pairs=aisd_pairs($l);
+        $target=null;
+        if ($len&gt;=2) foreach ($roots as $rh=&gt;$root) {
+            $rl=$root[&#x27;loose&#x27;];
+            $rlen=mb_strlen($rl,&#x27;UTF-8&#x27;);
+            [$short,$long,$sl,$ll]=$len&lt;=$rlen ? [$l,$rl,$len,$rlen] : [$rl,$l,$rlen,$len];
+            if ($sl&gt;=4 &amp;&amp; 2*$sl&gt;=$ll &amp;&amp; str_contains($long,$short)) { $target=$rh; break; }
+            $rp=$root[&#x27;pairs&#x27;];
+            if ($pairs &amp;&amp; $rp) {
+                $common=count(array_intersect_key($pairs,$rp));
+                if (2*$common&gt;=0.75*(count($pairs)+count($rp))) { $target=$rh; break; }
+            }
+        }
+        if ($target===null) {
+            $roots[$hash]=$item+[&#x27;pairs&#x27;=&gt;$pairs,&#x27;variants&#x27;=&gt;1,&#x27;members&#x27;=&gt;[$hash]];
+            continue;
+        }
+        foreach ($sum as $field) $roots[$target][$field]+=$item[$field];
+        $roots[$target][&#x27;variants&#x27;]++;
+        $roots[$target][&#x27;members&#x27;][]=$hash;
+    }
+    foreach ($roots as &amp;$root) unset($root[&#x27;pairs&#x27;]);
+    unset($root);
+    return $roots+$rest;
+}</code></pre></figure></div>
+</details>
+<details class="item feat" id="en-f-audience">
+  <summary><span class="nm"><b>Customer vs. staff</b><small>Signed in = staff (User #number); not signed in = customer (guest). IP addresses are not used.</small></span><span class="open-hint">How it works + code</span></summary>
+  <div class="more"><h4>Technically</h4><p>Decided by <code>userId</code> in AI Engine&#x27;s chat data: empty = guest, 1 or more = registered user, 0 or less = unknown. Login names are never shown; it uses AI Engine&#x27;s own &quot;User #number&quot; label.</p><figure class="code"><figcaption><span>Decides the type from userId</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/native-source.php#L162-L164">Open includes/native-source.php lines 162–164 on GitHub</a></figcaption><pre><code>public static function account($id): string {
+    return $id===null ? &#x27;guest&#x27; : ((int)$id&gt;0 ? (string)(int)$id : &#x27;unknown&#x27;);
+}</code></pre></figure><figure class="code"><figcaption><span>The dashboard&#x27;s customer/staff card</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/native-reports.php#L78-L88">Open includes/native-reports.php lines 78–88 on GitHub</a></figcaption><pre><code>function aisd_usage_audience($r) {
+    if (empty($r[&#x27;active&#x27;])) {
+        echo &#x27;&lt;div&gt;&lt;span&gt;お客様（ゲスト）の利用&lt;i&gt;Discussions&lt;/i&gt;&lt;/span&gt;&lt;strong&gt;—&lt;/strong&gt;&lt;small&gt;&#x27;.esc_html($r ? &#x27;期間内の会話記録なし&#x27; : &#x27;取得不可&#x27;).&#x27;&lt;/small&gt;&lt;/div&gt;&#x27;;
+        return;
+    }
+    $c=$r[&#x27;class_chats&#x27;]; $q=$r[&#x27;classes&#x27;];
+    $other=$c[&#x27;判別不能&#x27;] ? &#x27; · 判別不能 &#x27;.number_format($c[&#x27;判別不能&#x27;]).&#x27;会話&#x27; : &#x27;&#x27;;
+    echo &#x27;&lt;div class=&quot;ad-audience&quot;&gt;&lt;span&gt;お客様（ゲスト）の利用&lt;i&gt;Discussions&lt;/i&gt;&lt;/span&gt;&lt;strong&gt;&#x27;.number_format($c[&#x27;お客様（ゲスト）&#x27;]).&#x27;&lt;em&gt;会話&lt;/em&gt;&lt;/strong&gt;&#x27;
+        .&#x27;&lt;small&gt;質問 &#x27;.number_format($q[&#x27;お客様（ゲスト）&#x27;]).&#x27;件&lt;/small&gt;&#x27;
+        .&#x27;&lt;small class=&quot;ad-office&quot;&gt;社員の利用 &#x27;.number_format($c[&#x27;社員&#x27;]).&#x27;会話 · 質問 &#x27;.number_format($q[&#x27;社員&#x27;]).&#x27;件&#x27;.esc_html($other).&#x27;&lt;/small&gt;&lt;/div&gt;&#x27;;
+}</code></pre></figure></div>
+</details>
+<details class="item feat" id="en-f-kill">
+  <summary><span class="nm"><b>Kill switch</b><small>One wp-config.php setting immediately stops collecting and reading.</small></span><span class="open-hint">How it works + code</span></summary>
+  <div class="more"><h4>Technically</h4><p>While active, nothing new is collected and no chat data is read. It is a server-side setting, so it works even if the admin screens are unreachable.</p><figure class="code"><figcaption><span>Kill-switch check</span><a href="https://github.com/SabStha/ai-support-dashboard/blob/767f964fe1f334381df5080c7f81b727c939cbb2/plugin/ai-support-dashboard/includes/schema.php#L401-L403">Open includes/schema.php lines 401–403 on GitHub</a></figcaption><pre><code>function aisd_is_kill_switch_active() {
+    return defined(&#x27;AISD_COLLECTION_KILL_SWITCH&#x27;) &amp;&amp; AISD_COLLECTION_KILL_SWITCH === true;
+}</code></pre></figure></div>
+</details></section>
+  <section id="en-upkeep"><h2>Keeping it current</h2><p class="intro">New vulnerabilities appear almost every month. Check with these steps.</p><ol class="steps"><li><b>Once a month</b>, check the official pages below for new security releases.</li><li>Anything <b>listed in CISA KEV (actively exploited)</b>: check the same day.</li><li>Install updates <b>in the lab first</b> and run the automated tests (dashboard, pop-ups, IP display, etc.).</li><li>When the tests pass, <b>get approval</b>, then update production.</li><li>Update the lab versions and the check date on this page (docs-src/tech-content.json).</li></ol><ul class="src"><li><a href="https://wordpress.org/news/category/security/">WordPress</a></li><li><a href="https://wordpress.org/plugins/ai-engine/#developers">AI Engine</a></li><li><a href="https://www.php.net/supported-versions.php">PHP</a></li><li><a href="https://httpd.apache.org/security/vulnerabilities_24.html">Apache</a></li><li><a href="https://openssl-library.org/news/vulnerabilities-3.5/">OpenSSL</a></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li></ul></section>
+  <section id="en-glossary"><h2>Glossary</h2><p class="intro">What the technical terms on this page mean.</p><dl class="gl"><div><dt>CVE</dt><dd>The worldwide ID given to a published vulnerability (e.g. CVE-2026-119977).</dd></div><div><dt>CVSS</dt><dd>A 0–10 severity score; 9.0+ is critical. Scores can differ between sites.</dd></div><div><dt>CISA KEV</dt><dd>US CISA&#x27;s list of vulnerabilities being actively exploited. Anything listed is top priority.</dd></div><div><dt>Security release</dt><dd>An update released to fix vulnerabilities, sometimes separate from feature updates.</dd></div><div><dt>LTS / EOL</dt><dd>LTS = long-term support; EOL = end of life. EOL versions get no security fixes.</dd></div><div><dt>XSS</dt><dd>An attack that injects malicious script into a page. The plugin escapes all text it displays.</dd></div><div><dt>CSRF</dt><dd>An attack that makes a signed-in user perform actions from another site without knowing. Blocked by nonces.</dd></div><div><dt>RCE</dt><dd>Remote code execution: an attacker runs their own code on the server — the most serious kind.</dd></div><div><dt>nonce</dt><dd>A one-time token issued per page, proving the request came from the real screen.</dd></div><div><dt>Capability</dt><dd>A fine-grained WordPress permission, grouped into roles such as Administrator.</dd></div><div><dt>HMAC</dt><dd>A fingerprint (hash) made with a secret key; without the key nobody can produce the same one.</dd></div><div><dt>Masking</dt><dd>Replacing personal data with placeholders when displaying it.</dd></div><div><dt>Audit log</dt><dd>A record of who looked at what, and when, for later review.</dd></div><div><dt>HTTP/2 · reverse DNS</dt><dd>HTTP/2 is a newer web protocol; reverse DNS looks up a host name from an IP. Apache&#x27;s critical CVE needs both.</dd></div><div><dt>TLS</dt><dd>The encryption behind HTTPS, provided by OpenSSL.</dd></div><div><dt>Dice coefficient</dt><dd>A 0–1 measure of how similar two strings are, based on shared two-character pairs.</dd></div></dl></section>
+  <footer>Versions are from the local lab (Docker). CVE IDs and fixed versions were checked on each official site on 2026-12-25 (AI Engine: the wordpress.org changelog). Severity scores can differ between sites. Source line numbers refer to commit <code>767f964</code>. Made with AI assistance.</footer>
+</main>
+</div>
 <script>
 (function () {
-  var items = document.querySelectorAll('details.item');
-  function all(open) { items.forEach(function (d) { d.open = open; }); }
-  document.getElementById('openAll').addEventListener('click', function () { all(true); });
-  document.getElementById('closeAll').addEventListener('click', function () { all(false); });
-  window.addEventListener('beforeprint', function () { all(true); });
-  // Status tiles and #links open the item they point to.
-  function openHash() { var d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; }
-  window.addEventListener('hashchange', openHash); openHash();
-  document.querySelectorAll('[data-open]').forEach(function (a) {
-    a.addEventListener('click', function () { var d = document.getElementById(a.getAttribute('data-open')); if (d) d.open = true; });
+  var root = document.documentElement;
+  function setLang(l) {
+    root.setAttribute('data-show', l); root.lang = l;
+    try { localStorage.setItem('aisd-tech-lang', l); } catch (e) {}
+    var url = new URL(location.href); url.searchParams.set('lang', l); history.replaceState(null, '', url);
+  }
+  document.querySelectorAll('[data-switch]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-switch')); }); });
+  function visible() { return document.querySelectorAll('[data-lang="' + root.getAttribute('data-show') + '"] details.item'); }
+  document.querySelectorAll('[data-all]').forEach(function (b) {
+    b.addEventListener('click', function () { var o = b.getAttribute('data-all') === '1'; visible().forEach(function (d) { d.open = o; }); });
   });
+  window.addEventListener('beforeprint', function () { visible().forEach(function (d) { d.open = true; }); });
+  function openHash() {
+    var d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') { var l = d.closest('[data-lang]').getAttribute('data-lang'); if (l !== root.getAttribute('data-show')) setLang(l); d.open = true; }
+  }
+  window.addEventListener('hashchange', openHash); openHash();
 }());
 </script>
 </body>

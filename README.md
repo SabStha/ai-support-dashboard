@@ -6,7 +6,11 @@ WordPress plugin: Japanese management dashboard for Meow Apps AI Engine chatbots
 **Status: tested in a local lab only** (WordPress + AI Engine Pro 4.0.0, chat replies from a local mock).
 Not run on a company test environment or production. AI-assisted development.
 
-## This build: v0.9.7 (2026-12-25)
+## This build: v0.9.8 (2026-12-25)
+- Fix: in 質問の推移 the y-axis label overlapped the chart's inner title (a v0.9.7 regression from removing the tabs).
+- Tech & security doc is now bilingual (日本語 / English switch) and editable: all text lives in `docs-src/tech-content.json`, styles in `docs-src/tech.css`. Build with `python tools/gen_tech.py <commit>` and `node tools/make_tech_docx.js` (Word versions in `docs/`).
+
+## v0.9.7 (2026-12-25)
 - 頻出質問 TOP N and 回答できなかった質問 TOP N: click a question to open its conversations (all similar wordings merged by partial match).
 - 質問の推移 is one chart (保存質問). Received and failed/interrupted counts (failed questions are not saved by AI Engine) are shown in small text under it; the tabs are gone.
 - アカウント別利用詳細: 区分 filter (すべて / 社員 / お客様（ゲスト） / 判別不能).
@@ -21,11 +25,11 @@ Not run on a company test environment or production. AI-assisted development.
 - Tech stack and vulnerability check: `docs/tech-stack-security.html` (also at https://sabstha.github.io/ai-support-dashboard/tech.html).
 
 ## Download & install
-1. Download `ai-support-dashboard-v0.9.7.zip` from **Releases** (or from this repo's file list).
+1. Download `ai-support-dashboard-v0.9.8.zip` from **Releases** (or from this repo's file list).
 2. WordPress → Plugins → Add New → Upload Plugin → choose the zip → Install → Activate
    (if v0.9.2 is already installed, WordPress offers "Replace current with uploaded").
 3. Needs `define('AISD_HMAC_SECRET', '...');` in wp-config.php, and Discussions access allowed in システム設定.
 
-SHA-256 of the zip is in `ai-support-dashboard-v0.9.7.zip.sha256`.
+SHA-256 of the zip is in `ai-support-dashboard-v0.9.8.zip.sha256`.
 
 Source of the same build: `plugin/ai-support-dashboard/`.

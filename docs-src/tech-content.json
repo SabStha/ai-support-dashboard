@@ -1,0 +1,1079 @@
+{
+  "_how_to_edit": "Edit this file to change the tech doc, then run: python tools/gen_tech.py <commit> && node tools/make_tech_docx.js. Every text is {\"ja\": ..., \"en\": ...} or one plain string used for both. Allowed tags in text: <b>, <code>. To add a component, copy one block in components; to add a safety feature, copy one block in features (code.pattern = a regex matching the first line of the function).",
+  "checked": "2026-12-25",
+  "status": {
+    "ok": {
+      "ja": "最新",
+      "en": "Current"
+    },
+    "up": {
+      "ja": "要更新",
+      "en": "Update"
+    },
+    "low": {
+      "ja": "低優先",
+      "en": "Low"
+    },
+    "info": {
+      "ja": "参考",
+      "en": "Info"
+    }
+  },
+  "ui": {
+    "title": {
+      "ja": "AI Support Dashboard 使用技術と安全性",
+      "en": "AI Support Dashboard — technology and security"
+    },
+    "kicker": {
+      "ja": "AI Support Dashboard v{version} · {checked} 確認 · ローカルラボ環境",
+      "en": "AI Support Dashboard v{version} · checked {checked} · local lab"
+    },
+    "h1": {
+      "ja": "使用技術と安全性",
+      "en": "Technology and security"
+    },
+    "lead": {
+      "ja": "何を使って動いているか、それぞれが最新かどうか、どう守っているかを1ページにまとめました。項目をクリックすると、技術的な意味・脆弱性・ソースコードを表示します。",
+      "en": "What the system runs on, whether each part is up to date, and how it is protected — on one page. Click any item for the technical meaning, vulnerabilities and source code."
+    },
+    "lead_doc": {
+      "ja": "何を使って動いているか、それぞれが最新かどうか、どう守っているかをまとめた資料です。各技術の意味・脆弱性・ソースコード（GitHub の該当行へのリンク付き）を載せています。この Word ファイルは自由に編集できます。",
+      "en": "What the system runs on, whether each part is up to date, and how it is protected. Each section explains the technical meaning, vulnerabilities and source code (with links to the exact lines on GitHub). This Word file can be edited freely."
+    },
+    "summary": {
+      "ja": "要更新 <b>{up}</b> · 低優先 <b>{low}</b> · 最新 <b>{ok}</b>　— 要更新はラボの版が古いもの。会社の環境は別途確認が必要です。",
+      "en": "Update <b>{up}</b> · Low <b>{low}</b> · Current <b>{ok}</b> — \"Update\" means the lab version is behind. The company environment must be checked separately."
+    },
+    "nav": {
+      "ja": [
+        "全体の構成",
+        "使用技術",
+        "安全のしくみ",
+        "最新を保つ",
+        "用語集"
+      ],
+      "en": [
+        "Overview",
+        "Stack",
+        "Safety",
+        "Staying current",
+        "Glossary"
+      ]
+    },
+    "open_all": {
+      "ja": "すべて開く",
+      "en": "Open all"
+    },
+    "close_all": {
+      "ja": "すべて閉じる",
+      "en": "Close all"
+    },
+    "s_overview": {
+      "ja": "全体の構成",
+      "en": "How it fits together"
+    },
+    "s_overview_intro": {
+      "ja": "お客様の質問がどこを通り、ダッシュボードがどこからデータを読むかの流れです。",
+      "en": "Where a customer's question goes, and where the dashboard reads its data from."
+    },
+    "s_stack": {
+      "ja": "使用技術とバージョン",
+      "en": "Technology and versions"
+    },
+    "s_stack_intro": {
+      "ja": "赤は更新が必要、黄は急ぎではない更新、緑は最新です。クリックで技術的な説明と脆弱性の詳細を開きます。",
+      "en": "Red needs an update, amber is a non-urgent update, green is current. Click for the technical explanation and vulnerability details."
+    },
+    "s_safety": {
+      "ja": "安全のしくみ（ソースコード付き）",
+      "en": "Safety features (with source code)"
+    },
+    "s_safety_intro": {
+      "ja": "本プラグインに組み込んだ守りの仕組みです。開くと説明と実際のコードを表示し、GitHub の該当行に移動できます。",
+      "en": "Protections built into the plugin. Open one to see the explanation and the real code, with a link to the exact lines on GitHub."
+    },
+    "s_upkeep": {
+      "ja": "最新の状態を保つ",
+      "en": "Keeping it current"
+    },
+    "s_upkeep_intro": {
+      "ja": "脆弱性は毎月のように見つかります。次の手順で確認します。",
+      "en": "New vulnerabilities appear almost every month. Check with these steps."
+    },
+    "s_glossary": {
+      "ja": "用語集",
+      "en": "Glossary"
+    },
+    "s_glossary_intro": {
+      "ja": "このページに出てくる技術用語の意味です。",
+      "en": "What the technical terms on this page mean."
+    },
+    "lab": {
+      "ja": "ラボ",
+      "en": "Lab"
+    },
+    "latest": {
+      "ja": "最新",
+      "en": "Latest"
+    },
+    "h_tech": {
+      "ja": "技術的には",
+      "en": "Technically"
+    },
+    "h_use": {
+      "ja": "このシステムでの使い方",
+      "en": "How this system uses it"
+    },
+    "h_vuln": {
+      "ja": "脆弱性と対応",
+      "en": "Vulnerabilities and fixes"
+    },
+    "th_vuln": {
+      "ja": [
+        "番号・版",
+        "内容",
+        "対応"
+      ],
+      "en": [
+        "ID / version",
+        "What",
+        "Fix"
+      ]
+    },
+    "h_update": {
+      "ja": "更新のしかた",
+      "en": "How to update"
+    },
+    "open_hint": {
+      "ja": "しくみとコード",
+      "en": "How it works + code"
+    },
+    "code_link": {
+      "ja": "{file} : {a}–{b} 行を GitHub で開く",
+      "en": "Open {file} lines {a}–{b} on GitHub"
+    },
+    "code_more": {
+      "ja": "// …（続きは GitHub で表示）",
+      "en": "// … (continued on GitHub)"
+    },
+    "footer": {
+      "ja": "バージョンはローカルラボ（Docker）のものです。CVE 番号と修正版は {checked} に各公式ページで確認しました（AI Engine は wordpress.org の変更履歴）。重要度の点数はサイトによって異なる場合があります。ソースコードの行番号はコミット <code>{sha}</code> 時点のものです。AI を利用して作成。",
+      "en": "Versions are from the local lab (Docker). CVE IDs and fixed versions were checked on each official site on {checked} (AI Engine: the wordpress.org changelog). Severity scores can differ between sites. Source line numbers refer to commit <code>{sha}</code>. Made with AI assistance."
+    },
+    "lang_switch": {
+      "ja": "English",
+      "en": "日本語"
+    }
+  },
+  "flow": [
+    {
+      "k": {
+        "ja": "利用者のブラウザ",
+        "en": "User's browser"
+      },
+      "v": {
+        "ja": "サイトのチャットボットで質問する（お客様はログインなし、社員はログインして利用）",
+        "en": "Asks the site's chatbot (customers without signing in, staff signed in)"
+      }
+    },
+    {
+      "k": "WordPress",
+      "v": {
+        "ja": "Apache と PHP で動くサイト。データは MySQL に保存",
+        "en": "The site, running on Apache and PHP. Data is stored in MySQL"
+      }
+    },
+    {
+      "k": "AI Engine Pro",
+      "v": {
+        "ja": "質問を OpenAI に送って回答を返す。ナレッジは Pinecone で検索。会話を Discussions、API 利用を Insights に保存",
+        "en": "Sends the question to OpenAI and returns the answer; searches knowledge in Pinecone; saves chats in Discussions and API use in Insights"
+      }
+    },
+    {
+      "k": {
+        "ja": "本プラグイン",
+        "en": "This plugin"
+      },
+      "v": {
+        "ja": "上の保存データを<b>読み取るだけ</b>で集計し、管理画面に表示。外部への通信は ECB（為替）と Pinecone（利用量）のみ",
+        "en": "<b>Only reads</b> the data above, summarises it and shows it in the admin screens. Its only outbound calls are ECB (exchange rate) and Pinecone (usage)"
+      }
+    }
+  ],
+  "components": [
+    {
+      "id": "wordpress",
+      "name": "WordPress",
+      "role": {
+        "ja": "サイトと管理画面の土台",
+        "en": "Base of the site and admin screens"
+      },
+      "lab": "7.2",
+      "latest": "7.2 (2026-12-08)",
+      "st": "ok",
+      "tech": {
+        "ja": "PHP で書かれたコンテンツ管理システム（CMS）。ログイン、ユーザーと権限（ロール・ケーパビリティ）、管理画面のメニュー、プラグインを読み込む仕組み、データベース操作用の <code>$wpdb</code> を提供します。",
+        "en": "A content management system (CMS) written in PHP. It provides sign-in, users and permissions (roles and capabilities), admin menus, plugin loading, and <code>$wpdb</code> for database access."
+      },
+      "use": {
+        "ja": "本プラグインは WordPress のプラグインとして動きます。画面は管理メニューに追加し、操作のたびに <code>current_user_can()</code> で権限を、<code>check_admin_referer()</code> / <code>check_ajax_referer()</code> で nonce を確認します。",
+        "en": "The dashboard runs as a WordPress plugin. Its screens are added to the admin menu, and every action checks permission with <code>current_user_can()</code> and a nonce with <code>check_admin_referer()</code> / <code>check_ajax_referer()</code>."
+      },
+      "vulns": [
+        {
+          "id": "CVE-2026-119977",
+          "what": {
+            "ja": "更新処理中の競合で遠隔コード実行（CVSS 8.1）。CISA KEV に登録され、実際の悪用あり。",
+            "en": "Remote code execution through a race during updates (CVSS 8.1). Listed in CISA KEV — actively exploited."
+          },
+          "fix": {
+            "ja": "7.1.4 で修正。7.2 は修正済み。",
+            "en": "Fixed in 7.1.4; 7.2 includes the fix."
+          }
+        }
+      ],
+      "update": {
+        "ja": "管理画面 → ダッシュボード → 更新。マイナー更新（7.2.x）は自動更新を有効にしておくと安全です。",
+        "en": "Admin → Dashboard → Updates. Keep automatic minor updates (7.2.x) switched on."
+      },
+      "links": [
+        {
+          "t": {
+            "ja": "WordPress セキュリティニュース",
+            "en": "WordPress security news"
+          },
+          "u": "https://wordpress.org/news/category/security/"
+        }
+      ]
+    },
+    {
+      "id": "aiengine",
+      "name": "AI Engine Pro (Meow Apps)",
+      "role": {
+        "ja": "チャットボット本体・会話の保存",
+        "en": "The chatbot itself; stores chats"
+      },
+      "lab": "4.0.0",
+      "latest": "4.0.4 (2026-12-22)",
+      "st": "up",
+      "tech": {
+        "ja": "WordPress 用の AI プラグイン。チャットボットを表示し、OpenAI などの API に質問を送って回答を返します。会話は <b>Discussions</b>（テーブル <code>wp_mwai_chats</code>）、API 利用量は <b>Insights</b> に保存されます。",
+        "en": "An AI plugin for WordPress. It shows the chatbot, sends questions to APIs such as OpenAI and returns the answers. Chats are saved in <b>Discussions</b> (table <code>wp_mwai_chats</code>) and API usage in <b>Insights</b>."
+      },
+      "use": {
+        "ja": "本プラグインは AI Engine のテーブルを<b>読み取るだけ</b>で、書き込みません。頻出質問・回答できなかった質問・会話ポップアップ・お客様／社員の利用はすべて Discussions から集計しています。回答に失敗した質問は Discussions に保存されないため、失敗件数は本プラグインの収集データから表示します。",
+        "en": "The dashboard <b>only reads</b> AI Engine's tables and never writes to them. Frequent and unanswered questions, the conversation pop-up and customer/staff use all come from Discussions. Failed questions are not saved there, so failure counts come from the plugin's own collector."
+      },
+      "vulns": [
+        {
+          "id": "4.0.2 (12-15)",
+          "what": {
+            "ja": "訪問者が細工した検索で、チャットボットの指示やモデルを変更できる問題（クラシックテーマ）。Patchstack 経由で報告。",
+            "en": "A visitor could change the chatbot's instructions or model with a crafted search (classic themes). Reported via Patchstack."
+          },
+          "fix": {
+            "ja": "4.0.2 以降で修正",
+            "en": "Fixed in 4.0.2+"
+          }
+        },
+        {
+          "id": "4.0.3 (12-17)",
+          "what": {
+            "ja": "チャットボットのショートコードを強化。Patchstack 経由で報告。",
+            "en": "Chatbot shortcode hardening. Reported via Patchstack."
+          },
+          "fix": {
+            "ja": "4.0.3 以降で修正",
+            "en": "Fixed in 4.0.3+"
+          }
+        },
+        {
+          "id": {
+            "ja": "2026 年の傾向",
+            "en": "2026 trend"
+          },
+          "what": {
+            "ja": "XSS（画面へのスクリプト注入）や権限チェック不足の CVE が多数。主に 3.9.x 以前が対象。",
+            "en": "Many CVEs for XSS (script injection) and missing permission checks, mostly in 3.9.x and earlier."
+          },
+          "fix": {
+            "ja": "常に最新版を使う",
+            "en": "Always run the latest version"
+          }
+        }
+      ],
+      "update": {
+        "ja": "ラボで 4.0.4 に更新 → 自動テストを実行 → 承認後に本番へ。Pro 版はライセンス画面から更新します。",
+        "en": "Update the lab to 4.0.4 → run the automated tests → production after approval. The Pro version updates from its license screen."
+      },
+      "links": [
+        {
+          "t": {
+            "ja": "変更履歴（wordpress.org）",
+            "en": "Changelog (wordpress.org)"
+          },
+          "u": "https://wordpress.org/plugins/ai-engine/#developers"
+        }
+      ]
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "role": {
+        "ja": "サーバー側のプログラム言語",
+        "en": "Server-side language"
+      },
+      "lab": "8.3.37",
+      "latest": "8.3.38 (2026-12-17)",
+      "st": "up",
+      "tech": {
+        "ja": "WordPress と本プラグインを動かす言語です。バージョンごとにサポート期限があり、期限後はセキュリティ修正が出ません。",
+        "en": "The language WordPress and the plugin run on. Each version has a support end date; after it, no security fixes are released."
+      },
+      "use": {
+        "ja": "本プラグインは PHP 8.1 以上の文法を使いますが、8.1 はサポート終了、8.2 も 2026-12-31 で終了します。<b>8.3 以上での運用を推奨</b>します（8.3 のセキュリティサポートは 2027-12-31 まで）。",
+        "en": "The plugin needs PHP 8.1+, but 8.1 is end-of-life and 8.2 ends on 2026-12-31. <b>Run 8.3 or later</b> (8.3 security support lasts until 2027-12-31)."
+      },
+      "vulns": [
+        {
+          "id": {
+            "ja": "2026-12-17 リリース",
+            "en": "2026-12-17 release"
+          },
+          "what": {
+            "ja": "サポート中の全ブランチに重大な修正を含む同時セキュリティリリース。",
+            "en": "A coordinated security release with important fixes for all supported branches."
+          },
+          "fix": {
+            "ja": "8.3.38 / 8.4.29 / 8.2.37 で修正",
+            "en": "Fixed in 8.3.38 / 8.4.29 / 8.2.37"
+          }
+        }
+      ],
+      "update": {
+        "ja": "Docker の場合は <code>wordpress:apache</code> イメージを取り直して再起動。サーバーの場合は OS のパッケージを更新します。",
+        "en": "With Docker, pull the <code>wordpress:apache</code> image again and restart. On a server, update the OS packages."
+      },
+      "links": [
+        {
+          "t": "php.net",
+          "u": "https://www.php.net/"
+        },
+        {
+          "t": {
+            "ja": "サポート期間",
+            "en": "Supported versions"
+          },
+          "u": "https://www.php.net/supported-versions.php"
+        }
+      ]
+    },
+    {
+      "id": "apache",
+      "name": "Apache HTTP Server",
+      "role": {
+        "ja": "Web サーバー",
+        "en": "Web server"
+      },
+      "lab": "2.4.71",
+      "latest": "2.4.72 (2026-12-09)",
+      "st": "up",
+      "tech": {
+        "ja": "ブラウザからの HTTP リクエストを受けて PHP に渡すソフトウェアです。HTTP/2 や SSL などの機能はモジュールとして追加します。",
+        "en": "Receives HTTP requests from browsers and passes them to PHP. Features such as HTTP/2 and SSL are added as modules."
+      },
+      "use": {
+        "ja": "ラボでは HTTP/2・SSL のモジュールを読み込んでおらず、<code>HostnameLookups Off</code>（逆引き DNS なし）です。そのため下の重大・重要な CVE はラボには直接該当しませんが、会社の環境は設定が異なる可能性があります。",
+        "en": "The lab loads no HTTP/2 or SSL modules and has <code>HostnameLookups Off</code> (no reverse DNS), so the critical and important CVEs below do not apply directly to the lab. The company environment may be configured differently."
+      },
+      "vulns": [
+        {
+          "id": {
+            "ja": "CVE-2026-137827（重大）",
+            "en": "CVE-2026-137827 (critical)"
+          },
+          "what": {
+            "ja": "mod_http2：HTTP/2 と逆引き DNS を併用する構成で、遠隔コード実行の可能性。2.4.17〜2.4.71 が対象。",
+            "en": "mod_http2: possible remote code execution when HTTP/2 is used with reverse DNS. Affects 2.4.17–2.4.71."
+          },
+          "fix": {
+            "ja": "2.4.72 で修正",
+            "en": "Fixed in 2.4.72"
+          }
+        },
+        {
+          "id": {
+            "ja": "CVE-2026-121991（重要）",
+            "en": "CVE-2026-121991 (important)"
+          },
+          "what": {
+            "ja": "mod_ssl：クライアント証明書の確認をすり抜けられる場合がある。",
+            "en": "mod_ssl: client certificate checks can be bypassed in some cases."
+          },
+          "fix": {
+            "ja": "2.4.72 で修正",
+            "en": "Fixed in 2.4.72"
+          }
+        },
+        {
+          "id": {
+            "ja": "CVE-2026-130807 ほか（重要）",
+            "en": "CVE-2026-130807 and others (important)"
+          },
+          "what": {
+            "ja": "mod_ssl / mod_http2 のメモリ不具合でクラッシュ（DoS）など。",
+            "en": "Memory bugs in mod_ssl / mod_http2 causing crashes (DoS) and more."
+          },
+          "fix": {
+            "ja": "2.4.72 で修正",
+            "en": "Fixed in 2.4.72"
+          }
+        }
+      ],
+      "update": {
+        "ja": "Docker イメージの更新で一緒に上がります。単体サーバーなら OS パッケージを更新します。",
+        "en": "Updated together with the Docker image. On a standalone server, update the OS packages."
+      },
+      "links": [
+        {
+          "t": {
+            "ja": "Apache 2.4 の脆弱性一覧",
+            "en": "Apache 2.4 vulnerabilities"
+          },
+          "u": "https://httpd.apache.org/security/vulnerabilities_24.html"
+        }
+      ]
+    },
+    {
+      "id": "openssl",
+      "name": "OpenSSL",
+      "role": {
+        "ja": "暗号化通信のライブラリ",
+        "en": "Encryption library"
+      },
+      "lab": "3.5.9",
+      "latest": "3.5.11 (2026-12-22)",
+      "st": "low",
+      "tech": {
+        "ja": "HTTPS（TLS）の暗号化に使うライブラリです。PHP が OpenAI・Pinecone・ECB に接続するときに使われます。",
+        "en": "The library behind HTTPS (TLS) encryption, used when PHP connects to OpenAI, Pinecone and the ECB."
+      },
+      "use": {
+        "ja": "ラボの修正対象はすべて重要度 Low（AES-SIV、DTLS、RFC 3779 の処理など）。急ぎではありませんが、OS イメージ更新時に一緒に上げます。",
+        "en": "All pending fixes for the lab are Low severity (AES-SIV, DTLS, RFC 3779 handling). Not urgent — update with the next OS image."
+      },
+      "vulns": [
+        {
+          "id": "3.5.10 (12-01)",
+          "what": {
+            "ja": "AES-SIV が平文の後の追加データを無視する問題など（Low）。",
+            "en": "AES-SIV ignored associated data after the plaintext, and others (Low)."
+          },
+          "fix": {
+            "ja": "3.5.10 で修正",
+            "en": "Fixed in 3.5.10"
+          }
+        },
+        {
+          "id": "3.5.11 (12-22)",
+          "what": {
+            "ja": "DTLS の過剰なメモリ確保、RFC 3779 の検証コスト（Low）。",
+            "en": "Excessive DTLS memory allocation; RFC 3779 verification cost (Low)."
+          },
+          "fix": {
+            "ja": "3.5.11 で修正",
+            "en": "Fixed in 3.5.11"
+          }
+        }
+      ],
+      "update": {
+        "ja": "OS（Docker イメージ）の更新で上がります。",
+        "en": "Updated with the OS (Docker image)."
+      },
+      "links": [
+        {
+          "t": {
+            "ja": "OpenSSL 3.5 の脆弱性一覧",
+            "en": "OpenSSL 3.5 vulnerabilities"
+          },
+          "u": "https://openssl-library.org/news/vulnerabilities-3.5/"
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "role": {
+        "ja": "データベース",
+        "en": "Database"
+      },
+      "lab": "8.4.13 LTS",
+      "latest": "8.4.13 (2026-10)",
+      "st": "ok",
+      "tech": {
+        "ja": "WordPress、AI Engine、本プラグインのデータを保存するデータベースです。8.4 は長期サポート（LTS）版です。",
+        "en": "The database for WordPress, AI Engine and the plugin. 8.4 is a long-term support (LTS) release."
+      },
+      "use": {
+        "ja": "本プラグインは自分のテーブル（<code>aisd_</code> で始まる）に収集データ・監査ログを保存し、AI Engine のテーブルは読み取りのみです。",
+        "en": "The plugin keeps its collector data and audit log in its own tables (starting with <code>aisd_</code>) and only reads AI Engine's tables."
+      },
+      "vulns": [
+        {
+          "id": "Oracle CPU 2026-10",
+          "what": {
+            "ja": "8.4.0〜8.4.12 が対象の四半期パッチ。",
+            "en": "Quarterly patch for 8.4.0–8.4.12."
+          },
+          "fix": {
+            "ja": "8.4.13 で修正済み",
+            "en": "Fixed in 8.4.13"
+          }
+        }
+      ],
+      "update": {
+        "ja": "Oracle の四半期パッチ（1・4・7・10 月）に合わせて更新。8.4 LTS のサポートは 2032 年 4 月まで。",
+        "en": "Update with Oracle's quarterly patches (Jan, Apr, Jul, Oct). 8.4 LTS is supported until April 2032."
+      },
+      "links": []
+    },
+    {
+      "id": "docker",
+      "name": {
+        "ja": "Docker（ラボ環境）",
+        "en": "Docker (lab)"
+      },
+      "role": {
+        "ja": "検証用の実行環境",
+        "en": "Test environment"
+      },
+      "lab": "wordpress:apache / mysql:8.4",
+      "latest": "—",
+      "st": "info",
+      "tech": {
+        "ja": "アプリをコンテナという箱に入れて動かす仕組みです。PHP・Apache・OpenSSL はイメージに含まれます。",
+        "en": "Runs apps inside isolated containers. PHP, Apache and OpenSSL come inside the image."
+      },
+      "use": {
+        "ja": "ラボは WordPress・MySQL・模擬 API の3つのコンテナで動いています（ローカルのみ、外部公開なし）。",
+        "en": "The lab runs three containers — WordPress, MySQL and a mock API — on this PC only, not exposed to the internet."
+      },
+      "vulns": [],
+      "update": {
+        "ja": "<code>docker compose pull</code> でイメージを取り直し、再起動します。ラボで確認してから本番へ。",
+        "en": "Pull fresh images with <code>docker compose pull</code> and restart. Verify in the lab before production."
+      },
+      "links": []
+    },
+    {
+      "id": "apis",
+      "name": {
+        "ja": "外部サービス",
+        "en": "External services"
+      },
+      "role": "OpenAI / Pinecone / ECB",
+      "lab": "—",
+      "latest": "—",
+      "st": "info",
+      "tech": {
+        "ja": "OpenAI は回答の生成、Pinecone はナレッジ検索（ベクトル検索）、ECB（欧州中央銀行）は円換算の為替レートを提供します。",
+        "en": "OpenAI generates answers, Pinecone provides knowledge search (vector search), and the ECB (European Central Bank) provides the yen exchange rate."
+      },
+      "use": {
+        "ja": "OpenAI と Pinecone の API キーは AI Engine 側の設定に保存されます。本プラグインが外部へ通信するのは ECB の為替 API と Pinecone の利用量の読み取りだけです。漏えいが疑われたら各サービスでキーを再発行します。",
+        "en": "The OpenAI and Pinecone API keys live in AI Engine's settings. The plugin itself only calls the ECB rate API and reads Pinecone usage. If a key may have leaked, reissue it at the service."
+      },
+      "vulns": [],
+      "update": {
+        "ja": "キーは定期的に再発行し、使っていないキーは削除します。",
+        "en": "Rotate keys regularly and delete unused ones."
+      },
+      "links": []
+    },
+    {
+      "id": "plugin",
+      "name": {
+        "ja": "本プラグイン（AI Support Dashboard）",
+        "en": "This plugin (AI Support Dashboard)"
+      },
+      "role": {
+        "ja": "管理ダッシュボード",
+        "en": "Admin dashboard"
+      },
+      "lab": "{version}",
+      "latest": "{version}",
+      "st": "ok",
+      "tech": {
+        "ja": "PHP と、外部ライブラリを使わない素の JavaScript / CSS だけで作っています。Composer や npm の依存パッケージはありません。",
+        "en": "Written in PHP with plain JavaScript and CSS — no external libraries, no Composer or npm dependencies."
+      },
+      "use": {
+        "ja": "依存パッケージがないため、他人のライブラリの脆弱性を受け継ぐリスク（サプライチェーンリスク）が小さくなっています。",
+        "en": "With no dependencies, there is little risk of inheriting vulnerabilities from other people's libraries (supply-chain risk)."
+      },
+      "vulns": [],
+      "update": {
+        "ja": "GitHub の Releases から最新の ZIP をダウンロードして、WordPress のプラグイン画面からアップロードします。",
+        "en": "Download the latest ZIP from GitHub Releases and upload it on the WordPress Plugins screen."
+      },
+      "links": [
+        {
+          "t": {
+            "ja": "ソースコード（GitHub）",
+            "en": "Source code (GitHub)"
+          },
+          "u": "https://github.com/SabStha/ai-support-dashboard"
+        },
+        {
+          "t": {
+            "ja": "リリース一覧",
+            "en": "Releases"
+          },
+          "u": "https://github.com/SabStha/ai-support-dashboard/releases"
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "mask",
+      "name": {
+        "ja": "個人情報のマスク",
+        "en": "Personal data masking"
+      },
+      "short": {
+        "ja": "メール・電話・カード番号・パスワード・鍵などは、ブラウザに送る前にサーバーで伏せます。",
+        "en": "Emails, phone and card numbers, passwords and keys are masked on the server before reaching the browser."
+      },
+      "tech": {
+        "ja": "正規表現（文字のパターン）で個人情報や秘密情報を探し、<code>[REDACTED_EMAIL]</code> のような印に置き換えます。画面ではその印を「メール（非表示）」のような灰色のラベルとして表示します。伏せる前の文字はブラウザに届きません。",
+        "en": "Regular expressions (text patterns) find personal or secret data and replace it with markers such as <code>[REDACTED_EMAIL]</code>, shown on screen as grey labels like \"email (hidden)\". The original text never reaches the browser."
+      },
+      "code": [
+        {
+          "file": "includes/privacy.php",
+          "pattern": "function aisd_redact_sensitive_text",
+          "caption": {
+            "ja": "秘密情報・メールなどを伏せる関数",
+            "en": "Masks secrets, emails and more"
+          },
+          "max": 40
+        },
+        {
+          "file": "includes/account-history.php",
+          "pattern": "public static function mask\\(",
+          "caption": {
+            "ja": "電話番号も伏せ、長い文章を切り詰める",
+            "en": "Also masks phone numbers and trims long text"
+          }
+        }
+      ]
+    },
+    {
+      "id": "perm",
+      "name": {
+        "ja": "権限と nonce の確認",
+        "en": "Permission and nonce checks"
+      },
+      "short": {
+        "ja": "会話の閲覧は許可された人だけ。全ての操作で、本人の操作かどうかを確認します。",
+        "en": "Only permitted users can view chats, and every action is checked to be a genuine request."
+      },
+      "tech": {
+        "ja": "<b>ケーパビリティ</b>は WordPress の細かい権限です（例：<code>aisd_view_conversations</code>）。<b>nonce</b> はページごとに発行される使い捨ての合言葉で、他のサイトから勝手に送られた操作（CSRF）を防ぎます。",
+        "en": "A <b>capability</b> is a fine-grained WordPress permission (e.g. <code>aisd_view_conversations</code>). A <b>nonce</b> is a one-time token issued per page; it blocks requests forged from other sites (CSRF)."
+      },
+      "code": [
+        {
+          "file": "includes/account-history.php",
+          "pattern": "public static function ajax_question\\(",
+          "caption": {
+            "ja": "会話ポップアップの入口：権限 → nonce → 入力チェック → 監査ログの順",
+            "en": "Pop-up entry point: permission → nonce → input check → audit log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ip",
+      "name": {
+        "ja": "IP アドレスの表示",
+        "en": "IP address display"
+      },
+      "short": {
+        "ja": "通常は一部を伏せて表示（例 192.168.80.xxx）。管理者がクリックしたときだけ全体を表示し、記録します。",
+        "en": "Shown partly hidden (e.g. 192.168.80.xxx). The full address appears only when an admin clicks, and that is logged."
+      },
+      "tech": {
+        "ja": "一覧の応答には伏せた IP しか含めません。クリックすると別の API（<code>aisd_conversation_ip</code>）が呼ばれ、管理者権限と nonce を確認し、監査ログに書いてから、その1件の IP だけを返します。",
+        "en": "List responses contain only the masked IP. A click calls a separate API (<code>aisd_conversation_ip</code>) that checks admin rights and the nonce, writes the audit log, and only then returns that one IP."
+      },
+      "code": [
+        {
+          "file": "includes/account-history.php",
+          "pattern": "public static function partial_ip\\(",
+          "caption": {
+            "ja": "IP の一部を伏せる",
+            "en": "Masks part of the IP"
+          }
+        },
+        {
+          "file": "includes/account-history.php",
+          "pattern": "public static function ajax_ip\\(",
+          "caption": {
+            "ja": "クリック時：管理者のみ・監査ログ付きで全体を返す",
+            "en": "On click: admins only, logged, returns the full IP"
+          }
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "name": {
+        "ja": "監査ログ",
+        "en": "Audit log"
+      },
+      "short": {
+        "ja": "会話の閲覧や IP の表示は、誰がいつ行ったかを記録します。",
+        "en": "Records who viewed chats or revealed an IP, and when."
+      },
+      "tech": {
+        "ja": "監査ログは本プラグインのテーブルに保存されます。対象の ID は HMAC で変換してから記録するため、ログから会話 ID を直接読めません。ログが書けない場合は、閲覧自体を止めます（記録なしの閲覧を許さない）。",
+        "en": "The audit log is stored in the plugin's own table. Target IDs are transformed with HMAC first, so chat IDs cannot be read from the log. If the log cannot be written, viewing stops (no view without a record)."
+      },
+      "code": [
+        {
+          "file": "includes/native-source.php",
+          "pattern": "public static function audit\\(",
+          "caption": {
+            "ja": "記録に失敗したら例外で処理を止める",
+            "en": "Stops with an exception if logging fails"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hmac",
+      "name": {
+        "ja": "HMAC（質問の照合）",
+        "en": "HMAC (matching questions)"
+      },
+      "short": {
+        "ja": "同じ質問かどうかを、本文ではなく暗号的な指紋で比べます。",
+        "en": "Questions are compared by a cryptographic fingerprint, not by their text."
+      },
+      "tech": {
+        "ja": "<b>HMAC</b> は秘密の鍵を使って文字列から指紋（ハッシュ）を作る方法です。鍵（<code>AISD_HMAC_SECRET</code>）は wp-config.php にあり、鍵がないと会話データを読みません。表記（全角・半角、空白、末尾の「？」）を整えてから指紋を作ります。",
+        "en": "<b>HMAC</b> makes a fingerprint (hash) of text using a secret key. The key (<code>AISD_HMAC_SECRET</code>) is in wp-config.php; without it, chat data is not read. Wording is normalised first (full/half width, spaces, trailing \"?\")."
+      },
+      "code": [
+        {
+          "file": "includes/native-source.php",
+          "pattern": "public static function normalized\\(",
+          "caption": {
+            "ja": "表記を整える",
+            "en": "Normalises the wording"
+          }
+        },
+        {
+          "file": "includes/native-source.php",
+          "pattern": "public static function fingerprint\\(",
+          "caption": {
+            "ja": "指紋を作る",
+            "en": "Makes the fingerprint"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fallback",
+      "name": {
+        "ja": "回答できなかった質問の判定",
+        "en": "Detecting unanswered questions"
+      },
+      "short": {
+        "ja": "AI の回答に「回答できません」などの表現があれば、回答できなかった質問として数えます。",
+        "en": "If the AI's answer contains a phrase such as \"I cannot answer\", the question counts as unanswered."
+      },
+      "tech": {
+        "ja": "表現の一覧は分析設定で編集できます。<b>部分一致</b>では、空白・記号・全角半角を無視し、表現の半分以上（6文字以上）が続けて含まれていれば一致とします（例：「該当する情報<b>は</b>見つかりませんでした」も一致）。",
+        "en": "The phrase list is editable in Analysis options. With <b>partial match</b>, spaces, symbols and full/half width are ignored, and a continuous piece of at least half the phrase (6+ characters) counts as a match."
+      },
+      "code": [
+        {
+          "file": "includes/effectiveness.php",
+          "pattern": "function is_fallback\\(",
+          "caption": {
+            "ja": "回答不能表現の判定（完全一致 → 部分一致）",
+            "en": "Cannot-answer detection (exact → partial)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "merge",
+      "name": {
+        "ja": "似た質問をまとめる（部分一致）",
+        "en": "Grouping similar questions (partial match)"
+      },
+      "short": {
+        "ja": "「LSCのログ保存期間は何日ですか？」と「…何日」を1つの質問として数えます。",
+        "en": "Counts \"How many days does LSC keep logs?\" and \"LSC log days?\" as one question."
+      },
+      "tech": {
+        "ja": "短い方の質問が長い方に含まれ、長さが半分以上なら同じ質問とみなします。または、2文字ずつの組の重なり（Dice 係数）が 75% 以上でも同じとみなします。計算量を抑えるため、比べるのは件数の多い 800 グループまでです。",
+        "en": "Two questions are the same if the shorter is contained in the longer and is at least half its length, or if their two-character overlap (Dice coefficient) is 75%+. Only the 800 largest groups are compared, to keep it fast."
+      },
+      "code": [
+        {
+          "file": "includes/native-discussions.php",
+          "pattern": "function aisd_merge_similar\\(",
+          "caption": {
+            "ja": "似た質問のグループをまとめる",
+            "en": "Merges groups of similar questions"
+          },
+          "max": 40
+        }
+      ]
+    },
+    {
+      "id": "audience",
+      "name": {
+        "ja": "お客様と社員の区別",
+        "en": "Customer vs. staff"
+      },
+      "short": {
+        "ja": "ログインして使った人＝社員（ユーザー #番号）、ログインなし＝お客様（ゲスト）。IP では判断しません。",
+        "en": "Signed in = staff (User #number); not signed in = customer (guest). IP addresses are not used."
+      },
+      "tech": {
+        "ja": "AI Engine の会話データの <code>userId</code> で区別します。値がなければゲスト、1 以上なら登録ユーザー、0 以下は判別不能です。ログイン名は表示せず、AI Engine と同じ「ユーザー #番号」で表示します。",
+        "en": "Decided by <code>userId</code> in AI Engine's chat data: empty = guest, 1 or more = registered user, 0 or less = unknown. Login names are never shown; it uses AI Engine's own \"User #number\" label."
+      },
+      "code": [
+        {
+          "file": "includes/native-source.php",
+          "pattern": "public static function account\\(",
+          "caption": {
+            "ja": "userId から区分を決める",
+            "en": "Decides the type from userId"
+          }
+        },
+        {
+          "file": "includes/native-reports.php",
+          "pattern": "function aisd_usage_audience\\(",
+          "caption": {
+            "ja": "ダッシュボードのお客様／社員カード",
+            "en": "The dashboard's customer/staff card"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kill",
+      "name": {
+        "ja": "緊急停止スイッチ",
+        "en": "Kill switch"
+      },
+      "short": {
+        "ja": "wp-config.php の設定ひとつで、収集と読み取りをすぐに止められます。",
+        "en": "One wp-config.php setting immediately stops collecting and reading."
+      },
+      "tech": {
+        "ja": "停止中は新しいデータの収集も、会話データの読み取りも行いません。管理画面ではなくサーバー側の設定なので、管理画面に入れない状況でも止められます。",
+        "en": "While active, nothing new is collected and no chat data is read. It is a server-side setting, so it works even if the admin screens are unreachable."
+      },
+      "code": [
+        {
+          "file": "includes/schema.php",
+          "pattern": "function aisd_is_kill_switch_active\\(",
+          "caption": {
+            "ja": "緊急停止の判定",
+            "en": "Kill-switch check"
+          }
+        }
+      ]
+    }
+  ],
+  "upkeep": [
+    {
+      "ja": "<b>月に1回</b>、下の公式ページで新しいセキュリティリリースがないか確認する。",
+      "en": "<b>Once a month</b>, check the official pages below for new security releases."
+    },
+    {
+      "ja": "<b>CISA KEV に載った（実際に悪用されている）もの</b>は、その日のうちに確認する。",
+      "en": "Anything <b>listed in CISA KEV (actively exploited)</b>: check the same day."
+    },
+    {
+      "ja": "更新は<b>まずラボ</b>に入れ、自動テスト（ダッシュボード・ポップアップ・IP 表示など）を実行する。",
+      "en": "Install updates <b>in the lab first</b> and run the automated tests (dashboard, pop-ups, IP display, etc.)."
+    },
+    {
+      "ja": "テストが通ったら、<b>承認を得て</b>本番に入れる。",
+      "en": "When the tests pass, <b>get approval</b>, then update production."
+    },
+    {
+      "ja": "このページの「ラボのバージョン」と「確認日」を更新する（docs-src/tech-content.json）。",
+      "en": "Update the lab versions and the check date on this page (docs-src/tech-content.json)."
+    }
+  ],
+  "sources": [
+    {
+      "t": "WordPress",
+      "u": "https://wordpress.org/news/category/security/"
+    },
+    {
+      "t": "AI Engine",
+      "u": "https://wordpress.org/plugins/ai-engine/#developers"
+    },
+    {
+      "t": "PHP",
+      "u": "https://www.php.net/supported-versions.php"
+    },
+    {
+      "t": "Apache",
+      "u": "https://httpd.apache.org/security/vulnerabilities_24.html"
+    },
+    {
+      "t": "OpenSSL",
+      "u": "https://openssl-library.org/news/vulnerabilities-3.5/"
+    },
+    {
+      "t": "CISA KEV",
+      "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "glossary": [
+    {
+      "t": "CVE",
+      "d": {
+        "ja": "公開された脆弱性につけられる世界共通の番号（例 CVE-2026-119977）。",
+        "en": "The worldwide ID given to a published vulnerability (e.g. CVE-2026-119977)."
+      }
+    },
+    {
+      "t": "CVSS",
+      "d": {
+        "ja": "脆弱性の深刻さを 0〜10 で表す点数。9.0 以上が「重大」。サイトによって点数が違うことがあります。",
+        "en": "A 0–10 severity score; 9.0+ is critical. Scores can differ between sites."
+      }
+    },
+    {
+      "t": "CISA KEV",
+      "d": {
+        "ja": "米国 CISA が公開する「実際に悪用されている脆弱性」の一覧。ここに載ったら最優先で更新します。",
+        "en": "US CISA's list of vulnerabilities being actively exploited. Anything listed is top priority."
+      }
+    },
+    {
+      "t": {
+        "ja": "セキュリティリリース",
+        "en": "Security release"
+      },
+      "d": {
+        "ja": "脆弱性の修正を目的に出る更新版。機能追加の更新とは別に出ることがあります。",
+        "en": "An update released to fix vulnerabilities, sometimes separate from feature updates."
+      }
+    },
+    {
+      "t": "LTS / EOL",
+      "d": {
+        "ja": "LTS は長期サポート版、EOL はサポート終了。EOL の版にはセキュリティ修正が出ません。",
+        "en": "LTS = long-term support; EOL = end of life. EOL versions get no security fixes."
+      }
+    },
+    {
+      "t": "XSS",
+      "d": {
+        "ja": "画面に悪意のあるスクリプトを埋め込む攻撃。本プラグインは表示する文字をすべてエスケープしています。",
+        "en": "An attack that injects malicious script into a page. The plugin escapes all text it displays."
+      }
+    },
+    {
+      "t": "CSRF",
+      "d": {
+        "ja": "ログイン中の人に、別のサイトから気づかないうちに操作をさせる攻撃。nonce で防ぎます。",
+        "en": "An attack that makes a signed-in user perform actions from another site without knowing. Blocked by nonces."
+      }
+    },
+    {
+      "t": "RCE",
+      "d": {
+        "ja": "遠隔コード実行。サーバー上で攻撃者のプログラムを動かされる、最も深刻な種類の脆弱性。",
+        "en": "Remote code execution: an attacker runs their own code on the server — the most serious kind."
+      }
+    },
+    {
+      "t": "nonce",
+      "d": {
+        "ja": "ページごとに発行される使い捨ての合言葉。正規の画面からの操作かを確認します。",
+        "en": "A one-time token issued per page, proving the request came from the real screen."
+      }
+    },
+    {
+      "t": {
+        "ja": "ケーパビリティ",
+        "en": "Capability"
+      },
+      "d": {
+        "ja": "WordPress の細かい権限。役割（管理者など）にまとめて割り当てます。",
+        "en": "A fine-grained WordPress permission, grouped into roles such as Administrator."
+      }
+    },
+    {
+      "t": "HMAC",
+      "d": {
+        "ja": "秘密の鍵を使って作る指紋（ハッシュ）。鍵を知らない人は同じ指紋を作れません。",
+        "en": "A fingerprint (hash) made with a secret key; without the key nobody can produce the same one."
+      }
+    },
+    {
+      "t": {
+        "ja": "マスク",
+        "en": "Masking"
+      },
+      "d": {
+        "ja": "個人情報を伏せ字に置き換えて表示すること。",
+        "en": "Replacing personal data with placeholders when displaying it."
+      }
+    },
+    {
+      "t": {
+        "ja": "監査ログ",
+        "en": "Audit log"
+      },
+      "d": {
+        "ja": "誰が・いつ・何を見たかの記録。後から確認できるようにします。",
+        "en": "A record of who looked at what, and when, for later review."
+      }
+    },
+    {
+      "t": {
+        "ja": "HTTP/2・逆引き DNS",
+        "en": "HTTP/2 · reverse DNS"
+      },
+      "d": {
+        "ja": "HTTP/2 は新しい通信方式、逆引き DNS は IP アドレスからホスト名を調べる処理。Apache の重大 CVE はこの2つを併用した場合のみ。",
+        "en": "HTTP/2 is a newer web protocol; reverse DNS looks up a host name from an IP. Apache's critical CVE needs both."
+      }
+    },
+    {
+      "t": "TLS",
+      "d": {
+        "ja": "HTTPS の暗号化のしくみ。OpenSSL が担当します。",
+        "en": "The encryption behind HTTPS, provided by OpenSSL."
+      }
+    },
+    {
+      "t": {
+        "ja": "Dice 係数",
+        "en": "Dice coefficient"
+      },
+      "d": {
+        "ja": "2つの文字列がどれだけ似ているかを 0〜1 で表す値。2文字ずつの組の重なりで計算します。",
+        "en": "A 0–1 measure of how similar two strings are, based on shared two-character pairs."
+      }
+    }
+  ]
+}

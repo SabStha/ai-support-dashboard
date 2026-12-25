@@ -141,7 +141,7 @@
 .aisd-app [data-ad-switch] [aria-pressed=true] {background:white;color:var(--blue);font-weight:600;box-shadow:0 1px 3px #0f172a20}
 .aisd-app [data-ad-switch] button:disabled {color:#667385;cursor:default}
 .aisd-app .ad-trends .aisd-chart {padding:0;border:0;margin-top:12px}
-.aisd-app .ad-trends:has([data-ad-switch]:not([hidden])) .aisd-chart h3 {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.aisd-app .ad-trends .aisd-chart h3 {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
 .aisd-app .aisd-chart {--plot:114px;--offset:5rem;position:relative}
 .aisd-app .aisd-chart .aisd-bars {height:calc(var(--plot) + 23px);margin:0 0 6px var(--offset);background:none;border:0;position:relative}
 .aisd-app .aisd-bars::before,.aisd-app .aisd-bars::after {content:"";position:absolute;inset:0 0 23px;border-block:1px solid var(--line);pointer-events:none}
